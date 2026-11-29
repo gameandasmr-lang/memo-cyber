@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-11-28",
+  "maj": "2026-11-29",
   "paires": [
     {
       "id": "http-html",
@@ -860,6 +860,12 @@
           "phrase": "Le dossier qui contient les fichiers de configuration du système (par exemple /etc/hosts).",
           "image": "Le local technique de l’immeuble : les réglages de tout le bâtiment.",
           "en": "/etc (system configuration directory)"
+        },
+        {
+          "mot": "/var/log",
+          "phrase": "Le dossier des journaux (logs) du système : connexions, erreurs, tentatives refusées. /var = les données qui changent.",
+          "image": "Le registre de l'accueil, où tout est noté.",
+          "en": "/var/log (system logs)"
         }
       ],
       "piege": "« Pas connecté en root » ≠ « pas à la racine ». root est un compte, / est un dossier."
@@ -910,6 +916,12 @@
           "en": "shutdown port",
           "phrase": "Une prise en bon état, éteinte par un réglage : le câble est bon, mais rien ne passe.",
           "image": "L'interrupteur est sur « arrêt »."
+        },
+        {
+          "mot": "administratively down",
+          "phrase": "Ce qu'affiche un switch Cisco pour un port éteint volontairement par un humain (commande shutdown). no shutdown le rallume.",
+          "image": "Un guichet fermé avec la pancarte « fermé par la direction ».",
+          "en": "administratively down / no shutdown"
         }
       ],
       "piege": "Une mauvaise IP ne rend jamais un voyant rouge : le switch ne lit pas les adresses IP. Voyant rouge = étage physique."
@@ -1003,6 +1015,12 @@
           "phrase": "Un raccourci vers un autre fichier ou dossier. Sur Bazzite, /home est un lien vers /var/home.",
           "image": "Le panneau « accueil → par ici » : il ne contient rien, il renvoie ailleurs.",
           "en": "Symbolic link (symlink)"
+        },
+        {
+          "mot": "Dossier parent (..)",
+          "phrase": "Le dossier juste au-dessus de celui où tu es. cd .. y monte d'un niveau.",
+          "image": "Remonter d'un étage dans l'immeuble.",
+          "en": "Parent directory"
         }
       ],
       "piege": "Linux est sensible aux majuscules (Documents ≠ documents). cd /Documents cherche à la racine : erreur. pwd affiche toujours le chemin complet, qui commence par /."
@@ -1259,6 +1277,12 @@
           "phrase": "Changer par logiciel la MAC annoncée par sa carte pour copier celle d'un autre appareil. Une autre attaque.",
           "image": "Porter un uniforme copié pour passer pour quelqu'un d'autre.",
           "en": "MAC spoofing"
+        },
+        {
+          "mot": "Homme du milieu",
+          "phrase": "L'attaquant se place entre la victime et la passerelle (par exemple après un empoisonnement ARP) : il peut lire, modifier ou bloquer, et tout relayer sans être vu.",
+          "image": "Un faux guichet glissé entre toi et la poste, qui ouvre tes lettres puis les fait suivre.",
+          "en": "Man-in-the-middle (MITM)"
         }
       ],
       "piege": "Dans l'empoisonnement ARP, le pirate ne copie pas la MAC de la box : il met SA MAC en face de l'IP de la box."
@@ -1387,6 +1411,106 @@
         }
       ],
       "piege": "Les colonnes doublent : 1, 2, 4, 8, 16… sans en sauter (pas 1, 2, 4, 16)."
+    },
+    {
+      "id": "routage-nat-ip",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Routage",
+          "phrase": "Le routeur fait passer le paquet d'un réseau à l'autre sans toucher aux IP : la source et la destination restent les mêmes du début à la fin.",
+          "image": "Le facteur qui fait suivre ta lettre de bureau en bureau : l'adresse de l'expéditeur reste écrite au dos.",
+          "en": "Routing"
+        },
+        {
+          "mot": "NAT",
+          "phrase": "Le routeur remplace l'IP source privée par son IP publique, seulement pour sortir vers Internet, et note l'échange dans sa table.",
+          "image": "L'accueil d'un hôtel qui envoie ton courrier avec l'adresse de l'hôtel, puis te rend la réponse.",
+          "en": "NAT (Network Address Translation)"
+        },
+        {
+          "mot": "MAC réécrite à chaque saut",
+          "phrase": "À chaque routeur, la trame est refaite : MAC source = l'interface qui envoie, MAC destination = le prochain saut.",
+          "image": "Une nouvelle enveloppe de transport à chaque étape, la lettre dedans ne change pas.",
+          "en": "Frame rewrite at each hop"
+        }
+      ],
+      "piege": "Sans NAT, aucune IP ne change au passage d'un routeur : seules les MAC changent. Si l'IP source changeait, la réponse partirait vers le dernier routeur et serait perdue."
+    },
+    {
+      "id": "retenue-colonnes",
+      "theme": "Bases",
+      "items": [
+        {
+          "mot": "Retenue",
+          "phrase": "Quand une colonne dépasse son dernier chiffre, elle revient à 0 et ajoute 1 à la colonne de gauche (9 → 10 en décimal, 1 → 10 en binaire).",
+          "image": "Le compteur kilométrique : la roue de droite passe de 9 à 0 et fait tourner celle de gauche d'un cran.",
+          "en": "Carry"
+        },
+        {
+          "mot": "Puissances de 2",
+          "phrase": "1, 2, 4, 8, 16, 32, 64, 128 : chaque colonne binaire vaut le double de celle de droite (pas le carré).",
+          "image": "Des pièces de 1, 2, 4, 8… € : chacune vaut deux fois la précédente.",
+          "en": "Powers of two"
+        },
+        {
+          "mot": "Transistor",
+          "phrase": "Le minuscule interrupteur électronique d'un processeur : passant (1) ou bloqué (0). C'est pour ça que l'ordinateur compte en binaire.",
+          "image": "Un interrupteur de lampe, en des milliards d'exemplaires.",
+          "en": "Transistor"
+        }
+      ],
+      "piege": "Ce n'est pas une autre retenue qu'en décimal : c'est la même, avec seulement 2 chiffres. Et « double », pas « carré » ni « multiple de 2 »."
+    },
+    {
+      "id": "encodage",
+      "theme": "Bases",
+      "items": [
+        {
+          "mot": "Encodage",
+          "phrase": "L'accord qui dit quel nombre représente quel caractère. Il faut lire un fichier avec le même encodage que celui qui l'a écrit.",
+          "image": "Un dictionnaire partagé : 84 = T pour tout le monde.",
+          "en": "Character encoding"
+        },
+        {
+          "mot": "ASCII",
+          "phrase": "Le premier accord (1963) : 128 caractères anglais sur 7 bits. A = 65, T = 84.",
+          "image": "Un petit dictionnaire bilingue anglais ↔ nombres.",
+          "en": "ASCII (American Standard Code for Information Interchange)"
+        },
+        {
+          "mot": "Unicode",
+          "phrase": "Un numéro unique pour chaque caractère de toutes les langues, et les emoji (U+0041 = A).",
+          "image": "Le grand annuaire mondial des caractères.",
+          "en": "Unicode (code point)"
+        },
+        {
+          "mot": "UTF-8",
+          "phrase": "La façon la plus courante de ranger un numéro Unicode en octets : 1 à 4 octets, et 1 seul octet identique à l'ASCII pour les lettres anglaises.",
+          "image": "Des cartons de taille adaptée : petit carton pour un petit objet.",
+          "en": "UTF-8"
+        }
+      ],
+      "piege": "Unicode donne le numéro, UTF-8 / UTF-16 / UTF-32 le rangent en octets. « Ã© » à la place de « é » = de l'UTF-8 lu comme du Latin-1."
+    },
+    {
+      "id": "ip-fixe-dhcp",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "IP fixe",
+          "phrase": "Une adresse réglée à la main, qui ne change jamais : pour les appareils qu'on vient chercher (serveurs, passerelle, serveur DHCP, imprimantes).",
+          "image": "L'adresse d'un magasin : elle doit rester la même pour que les clients le trouvent.",
+          "en": "Static IP address"
+        },
+        {
+          "mot": "Adresse par DHCP",
+          "phrase": "Une adresse prêtée automatiquement : pour les appareils qui vont chercher les autres (PC, téléphones, tablettes).",
+          "image": "La chambre d'hôtel qu'on te donne à l'accueil : peu importe laquelle, tant que tu peux sortir.",
+          "en": "Dynamic IP address (DHCP)"
+        }
+      ],
+      "piege": "Le critère n'est pas « on s'en sert souvent », mais « les autres viennent le chercher à une adresse connue d'avance »."
     }
   ],
   "questions": [
@@ -5441,6 +5565,324 @@
       ],
       "bonne": 0,
       "pourquoi": "Le Discover est une diffusion et le PC n'a pas encore d'adresse : une connexion TCP (à deux, SYN, SYN-ACK, ACK) est impossible. UDP envoie sans connexion."
+    },
+    {
+      "id": "q291",
+      "paire": "routage-nat-ip",
+      "q": "PC-A (192.168.10.5) pingue PC-B à travers R1 puis R2, sans NAT. Quelle est l'IP source sur le câble entre R1 et R2 ?",
+      "choix": [
+        "192.168.10.5, celle de PC-A",
+        "L'IP de R1 côté câble 2",
+        "L'IP publique de R1",
+        "L'IP de R2 côté câble 2"
+      ],
+      "bonne": 0,
+      "pourquoi": "Sans NAT, aucune IP ne change au passage d'un routeur. Seules les MAC sont réécrites à chaque saut."
+    },
+    {
+      "id": "q292",
+      "paire": "routage-nat-ip",
+      "type": "erreur",
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "Sur chaque câble, la MAC source et la MAC destination changent,",
+        "l'IP destination reste celle de PC-B,",
+        "et chaque routeur met sa propre IP comme source."
+      ],
+      "faux": 2,
+      "pourquoi": "Un routeur ne met son IP comme source que s'il fait du NAT (vers Internet). Entre deux réseaux internes, l'IP source reste celle de PC-A."
+    },
+    {
+      "id": "q293",
+      "paire": "routage-nat-ip",
+      "type": "associer",
+      "q": "Relie chaque élément à ce qui lui arrive au passage d'un routeur (sans NAT).",
+      "couples": [
+        [
+          "MAC source",
+          "l'interface du routeur qui envoie"
+        ],
+        [
+          "MAC destination",
+          "le prochain saut"
+        ],
+        [
+          "IP source",
+          "ne change pas"
+        ],
+        [
+          "IP destination",
+          "ne change pas"
+        ]
+      ],
+      "pourquoi": "Les IP vont du début à la fin du trajet ; les MAC ne vont que d'un saut au suivant."
+    },
+    {
+      "id": "q294",
+      "paire": "routage-nat-ip",
+      "q": "Sans NAT, si chaque routeur mettait son IP comme source, que deviendrait la réponse de PC-B ?",
+      "choix": [
+        "Envoyée au dernier routeur, puis perdue",
+        "Renvoyée à PC-A par le plus court chemin",
+        "Corrigée par le switch avant la livraison",
+        "Retrouvée par le DNS grâce au nom de PC-A"
+      ],
+      "bonne": 0,
+      "pourquoi": "PC-B répond à l'IP source qu'il voit. Le routeur n'a pas de table NAT pour savoir à qui la rendre : le ping est perdu."
+    },
+    {
+      "id": "q295",
+      "paire": "binaire-hexa",
+      "type": "saisie",
+      "q": "Convertis l'octet 11000000 en décimal.",
+      "reponses": [
+        "192"
+      ],
+      "pourquoi": "Pièces 128 64 32 16 8 4 2 1 : 128 + 64 = 192, le 192 de 192.168.1.10."
+    },
+    {
+      "id": "q296",
+      "paire": "binaire-hexa",
+      "type": "saisie",
+      "q": "Convertis l'octet 10101000 en décimal.",
+      "reponses": [
+        "168"
+      ],
+      "pourquoi": "128 + 32 + 8 = 168, le 168 de 192.168."
+    },
+    {
+      "id": "q297",
+      "paire": "binaire-hexa",
+      "q": "Pourquoi un nombre d'une adresse IPv4 ne dépasse-t-il jamais 255 ?",
+      "choix": [
+        "C'est un octet : 8 bits à 1 donnent 255",
+        "Les routeurs refusent les nombres plus grands",
+        "Le masque coupe tout ce qui dépasse 255",
+        "Le DNS ne traduit pas au-delà de 255"
+      ],
+      "bonne": 0,
+      "pourquoi": "Chaque nombre d'une IPv4 est un octet (8 bits). Les 8 bits à 1 = 255, et il n'y a pas de 9ᵉ bit."
+    },
+    {
+      "id": "q298",
+      "paire": "binaire-hexa",
+      "type": "saisie",
+      "q": "Combien de bits à 1 compte le masque 255.255.255.0 ?",
+      "reponses": [
+        "24"
+      ],
+      "pourquoi": "255 = 11111111 (8 bits à 1), trois fois : 24. C'est le /24."
+    },
+    {
+      "id": "q299",
+      "paire": "binaire-hexa",
+      "type": "ordre",
+      "q": "Remets dans l'ordre les 3 gestes pour convertir un octet binaire en décimal.",
+      "etapes": [
+        "Écrire les pièces 128 à 1 au-dessus des bits, en partant de la droite avec 1",
+        "Garder les pièces qui ont un 1 en dessous",
+        "Additionner les pièces gardées"
+      ],
+      "pourquoi": "Sans la ligne des pièces alignée, on saute ou on décale une colonne (le 384 du 29/11)."
+    },
+    {
+      "id": "q300",
+      "paire": "retenue-colonnes",
+      "q": "En binaire, quel nombre vient juste après 101 ?",
+      "choix": [
+        "110",
+        "111",
+        "102",
+        "1000"
+      ],
+      "bonne": 0,
+      "longueurOk": true,
+      "pourquoi": "La colonne de droite dépasse 1 : elle revient à 0 et donne sa retenue au milieu (0 → 1). 101 → 110."
+    },
+    {
+      "id": "q301",
+      "paire": "retenue-colonnes",
+      "q": "Pourquoi les colonnes binaires valent-elles 1, 2, 4, 8… ?",
+      "choix": [
+        "Avec 2 chiffres, chacune vaut le double",
+        "Ce sont les carrés des nombres 1, 2, 3, 4",
+        "Ce sont les multiples de 2 dans l'ordre",
+        "C'est une convention choisie par Intel"
+      ],
+      "bonne": 0,
+      "pourquoi": "Comme en décimal (× 10 car 10 chiffres), une roue doit faire un tour complet de 2 chiffres pour faire avancer la suivante : × 2."
+    },
+    {
+      "id": "q302",
+      "paire": "encodage",
+      "q": "Un fichier affiche « rÃ©assort » au lieu de « réassort ». Que s'est-il passé ?",
+      "choix": [
+        "De l'UTF-8 lu comme du Latin-1",
+        "Du Latin-1 lu comme de l'ASCII",
+        "Le é n'existe pas dans Unicode",
+        "Un octet du fichier a été perdu"
+      ],
+      "bonne": 0,
+      "pourquoi": "En UTF-8, é prend 2 octets ; un lecteur Latin-1 lit un caractère par octet et affiche Ã puis ©."
+    },
+    {
+      "id": "q303",
+      "paire": "encodage",
+      "type": "associer",
+      "q": "Relie chaque encodage à ce qu'il fait.",
+      "couples": [
+        [
+          "ASCII",
+          "128 caractères anglais, 7 bits"
+        ],
+        [
+          "Unicode",
+          "un numéro unique par caractère"
+        ],
+        [
+          "UTF-8",
+          "de 1 à 4 octets selon le caractère"
+        ],
+        [
+          "UTF-32",
+          "toujours 4 octets"
+        ]
+      ],
+      "pourquoi": "Unicode donne le numéro (U+0041) ; les UTF le rangent en octets."
+    },
+    {
+      "id": "q304",
+      "paire": "encodage",
+      "lang": "en",
+      "q": "Which encoding stores every ASCII character in 1 byte and an emoji in 4 bytes?",
+      "choix": [
+        "UTF-8",
+        "UTF-32",
+        "ISO-8859-1",
+        "ASCII"
+      ],
+      "bonne": 0,
+      "longueurOk": true,
+      "pourquoi": "UTF-8 is variable (1 to 4 bytes) and backward compatible with ASCII. UTF-32 always uses 4 bytes."
+    },
+    {
+      "id": "q305",
+      "paire": "ip-fixe-dhcp",
+      "q": "Lequel de ces appareils doit avoir une IP fixe ?",
+      "choix": [
+        "Le serveur DHCP de l'entreprise",
+        "Le PC portable d'un commercial",
+        "Le téléphone d'un salarié",
+        "La tablette de la salle de pause"
+      ],
+      "bonne": 0,
+      "pourquoi": "On vient le chercher à une adresse connue, et il ne peut pas se donner une adresse par DHCP à lui-même (la poule et l'œuf)."
+    },
+    {
+      "id": "q306",
+      "paire": "ip-fixe-dhcp",
+      "q": "Quel critère décide qu'un appareil reçoit une IP fixe ?",
+      "choix": [
+        "Les autres viennent le chercher à une adresse connue",
+        "On s'en sert tous les jours au bureau",
+        "Il est branché par câble et pas en Wi-Fi",
+        "Il appartient au service informatique"
+      ],
+      "bonne": 0,
+      "pourquoi": "IP fixe = ceux qu'on vient chercher (serveurs, passerelle, imprimantes). Un PC va chercher les autres : son adresse peut changer."
+    },
+    {
+      "id": "q307",
+      "paire": "ports",
+      "type": "saisie",
+      "q": "Une question DNS ordinaire passe-t-elle en TCP ou en UDP ? (un seul mot)",
+      "reponses": [
+        "UDP",
+        "udp"
+      ],
+      "pourquoi": "DNS = UDP 53 : une question courte, sans poignée de main. TCP seulement pour les grosses réponses ou les copies de zone."
+    },
+    {
+      "id": "q308",
+      "paire": "chemins-linux",
+      "type": "terminal",
+      "invite": "arnaud@pc:~/Documents$",
+      "q": "Tu es dans ~/Documents. Monte au dossier parent.",
+      "reponses": [
+        "cd ..",
+        "cd ~",
+        "cd /home/arnaud"
+      ],
+      "sortie": "arnaud@pc:~$",
+      "casse": true,
+      "pourquoi": "cd .. monte d'un niveau, au dossier parent (ici, ton dossier personnel). « Revenir au dernier dossier visité », c'est cd -."
+    },
+    {
+      "id": "q309",
+      "paire": "chemins-linux",
+      "q": "Lequel est un chemin relatif ?",
+      "choix": [
+        "Documents/travail",
+        "/Documents/travail",
+        "/home/arnaud/Documents",
+        "/var/log"
+      ],
+      "bonne": 0,
+      "longueurOk": true,
+      "pourquoi": "Un chemin relatif ne commence jamais par /. Le piège du 29/11 : /document/travail commence par /, c'est donc un chemin absolu."
+    },
+    {
+      "id": "q310",
+      "paire": "root-racine",
+      "type": "terminal",
+      "invite": "arnaud@srv:~$",
+      "q": "Va dans le dossier où un serveur Linux range ses journaux.",
+      "reponses": [
+        "cd /var/log"
+      ],
+      "sortie": "arnaud@srv:/var/log$",
+      "casse": true,
+      "pourquoi": "/var/log : les journaux. Attention au / du début : var/log tout court chercherait ~/var/log."
+    },
+    {
+      "id": "q311",
+      "paire": "noyau-utilisateur",
+      "q": "Quelle phrase est juste ?",
+      "choix": [
+        "Root est un utilisateur ; le noyau fait le lien avec le matériel",
+        "Root est le noyau : il parle directement au matériel",
+        "Le noyau est un compte, comme root mais plus puissant",
+        "Root et le noyau sont deux noms du même dossier"
+      ],
+      "bonne": 0,
+      "pourquoi": "Root travaille dans l'espace utilisateur, comme toi, avec tous les droits sur le système. Le noyau est le cœur de l'OS, sous tous les comptes."
+    },
+    {
+      "id": "q312",
+      "paire": "attaques-lan",
+      "q": "Après un empoisonnement ARP, l'attaquant relaie tout vers la vraie passerelle. Comment s'appelle cette position ?",
+      "choix": [
+        "L'homme du milieu",
+        "Le faux serveur DHCP",
+        "La passerelle par défaut",
+        "Le prochain saut"
+      ],
+      "bonne": 0,
+      "longueurOk": true,
+      "pourquoi": "Homme du milieu (man-in-the-middle) : il voit, peut modifier ou bloquer, et la victime ne remarque rien. Le HTTPS l'empêche de lire le contenu."
+    },
+    {
+      "id": "q313",
+      "paire": "voyant-ip",
+      "type": "terminal",
+      "invite": "Switch(config-if)#",
+      "q": "Hors examen pour l'instant. Tu es dans la configuration du port éteint : rallume-le.",
+      "reponses": [
+        "no shutdown",
+        "no shut"
+      ],
+      "sortie": "%LINK-5-CHANGED: Interface FastEthernet0/3, changed state to up",
+      "pourquoi": "shutdown éteint le port (administratively down), no shutdown le rallume. Sur Cisco, no annule une commande."
     }
   ],
   "entretien": [
