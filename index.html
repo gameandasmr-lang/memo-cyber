@@ -2111,7 +2111,9 @@ function clicSession(b) {
     if (b.dataset.g !== undefined) { x.sel = +b.dataset.g; x.flash = null; afficher(); return true; }
     if (b.dataset.d !== undefined && x.sel !== null) {
       const j = +b.dataset.d;
-      if (j === x.sel) { x.trouves.push(j); x.flash = null; } else { x.fautes++; x.flash = j; }
+      // Deux réponses identiques (ex. deux « ne change pas ») sont interchangeables : idée d'Arnaud, 29/11/2026
+      const memeTexte = !x.trouves.includes(j) && x.couples[j][1] === x.couples[x.sel][1];
+      if (j === x.sel || memeTexte) { x.trouves.push(x.sel); if (j !== x.sel) { const k = x.droite.indexOf(j), l = x.droite.indexOf(x.sel); [x.droite[k], x.droite[l]] = [x.droite[l], x.droite[k]]; } x.flash = null; } else { x.fautes++; x.flash = j; }
       x.sel = null;
       if (x.trouves.length === x.couples.length) proposer({ ok: x.fautes === 0, rep: x.fautes ? `${x.fautes} erreur(s)` : "sans faute" });
       else afficher();
