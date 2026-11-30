@@ -468,14 +468,23 @@ function detailNiveau() {
     <table class="tableau"><tr><th>Niveau</th><th>Nouveau titre</th><th>XP à atteindre</th></tr>${lignes.join("")}</table>
     <p class="muted">Il faut de plus en plus d'XP pour monter. C'est l'XP de l'appli seule (le carnet de quête a ses propres niveaux).</p>`;
 }
+// Calendrier de la série : on remonte de 4 semaines en 4 semaines (idée d'Arnaud, 29/11/2026), jusqu'au début du journal (09/11/2026).
+let calDecal = 0;
+const DEBUT_JOURNAL = "2026-11-09";
+function questionsParJour() { const m = {}; for (const e of etat.journal) { if (e.passe || e.mode === "entretien") continue; if (e.mode !== "logique" && e.mode !== "simulation" && e.essai !== 1) continue; const j = jour(new Date(e.t)); m[j] = (m[j] || 0) + 1; } return m; }
 function detailSerie() {
-  const actifs = joursActifs(), auj = jour(), d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 21);   // lundi d'il y a 3 semaines
-  const cases = [];
-  for (let i = 0; i < 28; i++) { const j = jour(d); cases.push(`<span class="${[actifs.has(j) ? "fait" : "", j === auj ? "auj" : "", j > auj ? "futur" : ""].join(" ").trim()}" title="${j}">${d.getDate()}</span>`); d.setDate(d.getDate() + 1); }
+  const actifs = joursActifs(), auj = jour(), nq = questionsParJour(), d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 21 + 28 * calDecal);   // lundi d'il y a 3 semaines, décalé
+  const debut = jour(d), cases = [];
+  for (let i = 0; i < 28; i++) { const j = jour(d), n = nq[j] || 0; cases.push(`<span class="${[actifs.has(j) ? "fait" : "", j === auj ? "auj" : "", j > auj || j < DEBUT_JOURNAL ? "futur" : ""].join(" ").trim()}" title="${dateCourte(j)} : ${n} question${n > 1 ? "s" : ""}">${d.getDate()}</span>`); d.setDate(d.getDate() + 1); }
+  const fin = decaler(jour(d), -1), avant = debut > DEBUT_JOURNAL, apres = calDecal < 0;
+  const nPeriode = Object.entries(nq).filter(([j]) => j >= debut && j <= fin).reduce((a, [, n]) => a + n, 0);
+  const nav = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><button class="ghost" data-cal="-1" ${avant ? "" : "disabled"} aria-label="4 semaines plus tôt">‹ Avant</button><b style="font-size:.9rem">Du ${dateCourte(debut)} au ${dateCourte(fin)}</b><button class="ghost" data-cal="1" ${apres ? "" : "disabled"} aria-label="4 semaines plus tard">Après ›</button></div>`;
   const n28 = [...actifs].filter(j => j > decaler(auj, -28) && j <= auj).length, s = serieVisible();
   return `<h2 id="detail-titre">🔥 Série de ${s} jour${s > 1 ? "s" : ""}</h2>
     <div class="chiffres"><div><b>${s}</b><small>série actuelle</small></div><div><b>${recordSerie()}</b><small>record</small></div><div><b>${n28}</b><small>jours sur 28</small></div></div>
+    ${nav}
     <div class="cal">${["L", "M", "M", "J", "V", "S", "D"].map(x => `<span class="tete">${x}</span>`).join("")}${cases.join("")}</div>
+    <p class="muted" style="margin:0"><span id="cal-jour">Touche un jour pour voir son nombre de questions.</span> · ${nPeriode} question${nPeriode > 1 ? "s" : ""} sur ces 4 semaines.</p>
     <p class="${enDanger() ? "" : "muted"}">${etat.dernierJour === auj ? "Série tenue aujourd'hui ✓" : s ? "<b>Fais une session avant minuit pour garder ta série.</b>" : "Une session aujourd'hui relance la série."}</p>
     <p class="muted">Un jour compte dès qu'une session est terminée (Réviser, Logique ou oral). Le calendrier part du 09/11/2026, début du journal.</p>`;
 }
@@ -515,7 +524,8 @@ function detailSues() {
     <table class="tableau"><tr><th>Thème</th><th>Sues</th><th>Réussite</th></tr>${lignesT.map(t => `<tr><td>${esc(t.k)}</td><td>${t.sues}/${t.n}</td><td>${t.pct === null ? "–" : t.pct + " %"}</td></tr>`).join("")}</table>
     <p class="muted">Réussite = réponses justes du premier coup dans Réviser, depuis le 09/11/2026. Les thèmes les plus fragiles sont en haut.</p>`;
 }
-function ouvrirDetail(k) {
+function ouvrirDetail(k, garder) {
+  if (!garder) calDecal = 0;
   const d = document.getElementById("detail");
   document.getElementById("detail-corps").innerHTML = { niveau: detailNiveau, serie: detailSerie, xp: detailXP, sues: detailSues, logique: detailLogique, concours: detailConcours }[k]();
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
@@ -761,6 +771,30 @@ function semaines() {
 const dateCourte = cle => { const [, m, j] = cle.split("-"); return `${+j}/${+m}`; };
 const arrondiHaut = v => [5, 10, 20, 50, 100, 200, 500, 1000, 2000].find(x => x >= v) || Math.ceil(v / 1000) * 1000;
 
+// Les chiffres par période (idée d'Arnaud, 29/11/2026) : toutes les semaines depuis le début, puis par mois et par année.
+const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+function regrouper(cleDe) {
+  const m = {};
+  for (const e of etat.journal) {
+    if (e.passe || e.mode === "entretien") continue;
+    const logi = e.mode === "logique" || e.mode === "simulation"; if (!logi && e.essai !== 1) continue;
+    const k = cleDe(e.t), g = m[k] || (m[k] = { cle: k, n: 0, rOk: 0, rN: 0, lOk: 0, lN: 0 });
+    g.n++; if (logi) { g.lN++; if (e.ok) g.lOk++; } else { g.rN++; if (e.ok) g.rOk++; }
+  }
+  return Object.values(m).sort((a, b) => a.cle < b.cle ? 1 : -1);
+}
+function tableauPeriodes(pc) {
+  const bloc = (titre, col, L, nom) => `<b style="font-size:.9rem;display:block;margin-top:10px">${titre}</b>
+    <table class="tableau"><thead><tr><th>${col}</th><th>Questions</th><th>Révisions</th><th>Logique</th></tr></thead>
+    <tbody>${L.map(g => `<tr><td>${nom(g.cle)}</td><td>${g.n}</td><td>${pc(g.rOk, g.rN)}</td><td>${pc(g.lOk, g.lN)}</td></tr>`).join("")}</tbody></table>`;
+  const sem = regrouper(lundi), mois = regrouper(t => jour(new Date(t)).slice(0, 7)), ans = regrouper(t => jour(new Date(t)).slice(0, 4));
+  const tot = ans.reduce((a, g) => a + g.n, 0);
+  return `<p class="muted" style="margin:6px 0 0">Depuis le 09/11/2026 : <b>${tot}</b> questions. Révisions = justes du premier coup.</p>
+    ${bloc("Par semaine", "Semaine du", sem, dateCourte)}
+    ${bloc("Par mois", "Mois", mois, k => MOIS[+k.slice(5) - 1] + " " + k.slice(0, 4))}
+    ${bloc("Par année", "Année", ans, k => k)}`;
+}
+
 function courbe() {
   const S = semaines();
   if (!S.some(s => s.n)) return `<section class="card"><span class="label">Ta progression, semaine par semaine</span><p class="note" style="margin:0;text-align:left">La courbe apparaît après ta première session.</p></section>`;
@@ -802,9 +836,8 @@ function courbe() {
       <b style="font-size:.95rem">Justes du premier coup (%)</b>
       <div class="legende"><span><i style="background:var(--c1)"></i>Révisions</span><span><i style="background:var(--c2)"></i>Logique</span></div>
       ${svg2}
-      <details><summary>Voir les chiffres</summary>
-        <table class="tableau"><thead><tr><th>Semaine du</th><th>Questions</th><th>Révisions</th><th>Logique</th></tr></thead>
-        <tbody>${S.filter(s => s.n).reverse().map(s => `<tr><td>${dateCourte(s.cle)}</td><td>${s.n}</td><td>${pc(s.rOk, s.rN)}</td><td>${pc(s.lOk, s.lN)}</td></tr>`).join("")}</tbody></table>
+      <details><summary>Voir les chiffres : par semaine, par mois, par année</summary>
+        ${tableauPeriodes(pc)}
       </details>
     </section>`;
 }
@@ -2223,7 +2256,11 @@ document.getElementById("vue").addEventListener("input", e => {
   document.getElementById("liste-lexique").innerHTML = listeLexique();
 });
 document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("[data-detail]"); if (b && D) ouvrirDetail(b.dataset.detail); });
-document.getElementById("detail").addEventListener("click", e => { if (e.target.id === "detail") e.target.close(); });   // toucher le fond ferme la fenêtre
+document.getElementById("detail").addEventListener("click", e => {
+  if (e.target.id === "detail") return e.target.close();   // toucher le fond ferme la fenêtre
+  const c = e.target.closest("[data-cal]"); if (c && !c.disabled) { calDecal += +c.dataset.cal; ouvrirDetail("serie", true); return; }
+  const j = e.target.closest(".cal span[title]"); if (j) { const p = document.getElementById("cal-jour"); if (p) p.textContent = j.title; }
+});   // toucher le fond ferme la fenêtre
 document.getElementById("tab-reviser").addEventListener("click", () => { onglet = "reviser"; afficher(); });
 document.getElementById("tab-lexique").addEventListener("click", () => { onglet = "lexique"; afficher(); });
 document.getElementById("tab-logique").addEventListener("click", () => { onglet = "logique"; afficher(); });
