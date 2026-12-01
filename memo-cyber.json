@@ -1096,6 +1096,12 @@
           "phrase": "Le seul appareil qui répond à une demande ARP. Les autres l’ont reçue aussi, mais la jettent.",
           "image": "« Le propriétaire de la voiture grise est demandé à l’accueil » : un seul se lève.",
           "en": "Owner of the requested IP"
+        },
+        {
+          "mot": "Proxy ARP",
+          "phrase": "Un routeur qui répond à une demande ARP à la place d'une machine d'un autre réseau, avec sa propre MAC. Actif par défaut sur Cisco, souvent désactivé (hors examen).",
+          "image": "Le gardien qui répond « c'est moi qui transmets » quand tu appelles quelqu'un d'un autre immeuble.",
+          "en": "Proxy ARP"
         }
       ],
       "piege": "PC-Collegue jette la demande ARP parce qu’il n’est pas le PROPRIÉTAIRE de l’IP demandée. Il en était bien destinataire."
@@ -1545,9 +1551,52 @@
           "phrase": "Un morceau d'un réseau, obtenu en allongeant le masque ; un /25 coupe un /24 en deux.",
           "image": "Un gâteau coupé en parts : chaque service a la sienne.",
           "en": "Subnet (subnetting)"
+        },
+        {
+          "mot": "Règle graduée (taille d'un réseau)",
+          "phrase": "Taille d'un réseau = 256 − dernier nombre du masque : /25 → 128, /26 → 64. Chaque trait est une adresse de réseau ; la diffusion est juste avant le trait suivant.",
+          "image": "Une règle avec un trait tous les 64 : .0, .64, .128, .192.",
+          "en": "Block size (subnet increment)"
+        },
+        {
+          "mot": "Direct ou passerelle",
+          "phrase": "Le PC pose SON masque sur sa propre adresse et sur la destination : parties réseau identiques = direct, sinon passerelle. Il ne connaît jamais le masque des autres.",
+          "image": "Tu regardes si l'adresse est dans TA rue, avec TON plan ; tu ne demandes pas son plan au voisin.",
+          "en": "Local or remote (on-link / off-link)"
         }
       ],
       "piege": "La valeur du masque (128 pour un /25) n'est pas le nombre de machines (2ⁿ − 2, avec n = bits à 0). Et la dernière adresse est la diffusion, pas une machine."
+    },
+    {
+      "id": "script-bases",
+      "theme": "Scripts",
+      "items": [
+        {
+          "mot": "Script",
+          "phrase": "Un petit programme qui automatise une tâche répétitive d'administration (en PowerShell, Bash ou Python).",
+          "image": "Une recette écrite une fois, que la machine refait autant de fois qu'on veut.",
+          "en": "Script"
+        },
+        {
+          "mot": "Variable",
+          "phrase": "Une boîte avec un nom, qui garde une valeur (nombre, texte, liste) que le programme peut lire et changer.",
+          "image": "Une boîte étiquetée « échecs » où l'on met le compte du jour.",
+          "en": "Variable"
+        },
+        {
+          "mot": "Condition (if / else)",
+          "phrase": "Si la condition est vraie, on fait le bloc ; sinon (else), on fait autre chose ou rien.",
+          "image": "« S'il pleut, je prends le parapluie, sinon non. »",
+          "en": "Conditional statement (if / else)"
+        },
+        {
+          "mot": "Boucle (for / while)",
+          "phrase": "for = pour chaque élément d'une liste ; while = tant qu'une condition est vraie. La boucle refait le même bloc.",
+          "image": "for : passer chaque carton de la palette ; while : remplir tant que le rayon n'est pas plein.",
+          "en": "Loop (for / while)"
+        }
+      ],
+      "piege": "Une boucle « for » passe sur CHAQUE ligne, et c'est le if qui trie : on ne boucle pas sur les échecs déjà trouvés. Le compteur part de 0 AVANT la boucle."
     }
   ],
   "questions": [
@@ -5088,7 +5137,7 @@
         "cat /etc/hosts"
       ],
       "sortie": "127.0.0.1   localhost\n::1         localhost",
-      "pourquoi": "Chemin complet, car tu n’es pas dans /etc. Et pas d’extension : sous Linux, le fichier s’appelle hosts, tout court."
+      "pourquoi": "Chemin complet, car tu n’es pas dans /etc. Et pas d’extension : sous Linux, le fichier s’appelle hosts, tout court. Et c'est /etc, comme « et cetera » (pas /ect)."
     },
     {
       "id": "q252",
@@ -5875,11 +5924,12 @@
       "invite": "arnaud@srv:~$",
       "q": "Va dans le dossier où un serveur Linux range ses journaux.",
       "reponses": [
-        "cd /var/log"
+        "cd /var/log",
+        "cd /var/log/"
       ],
       "sortie": "arnaud@srv:/var/log$",
       "casse": true,
-      "pourquoi": "/var/log : les journaux. Attention au / du début : var/log tout court chercherait ~/var/log."
+      "pourquoi": "/var/log : les journaux. Le / final est accepté (cd /var/log/ marche aussi). Attention au / du début : var/log tout court chercherait ~/var/log."
     },
     {
       "id": "q311",
@@ -6083,6 +6133,87 @@
       ],
       "bonne": 0,
       "pourquoi": "Un petit message aller, un petit retour : 3 échanges TCP avant de poser la question seraient du temps perdu. Perdu ? On redemande. (Pour le DHCP, c'est différent : la poignée de main est impossible, faute d'adresse.)"
+    },
+    {
+      "id": "q326",
+      "paire": "sous-reseaux",
+      "type": "generateur",
+      "gen": "bornes",
+      "niveau": 2,
+      "q": "Bornes d'un sous-réseau"
+    },
+    {
+      "id": "q327",
+      "paire": "sous-reseaux",
+      "type": "generateur",
+      "gen": "bornes",
+      "niveau": 3,
+      "q": "Bornes d'un sous-réseau (2)"
+    },
+    {
+      "id": "q328",
+      "paire": "sous-reseaux",
+      "q": "PC-Stock1 (192.168.10.70) a reçu le masque /24 au lieu de /26. Il veut joindre 192.168.10.10, un PC de la Vente (autre /26, derrière le routeur). Que fait-il d'abord ?",
+      "choix": [
+        "Il demande en diffusion qui a .10 : il la croit chez lui",
+        "Il confie le paquet à la passerelle, qui le refuse",
+        "Il lit le masque de .10 et voit qu'elle est ailleurs",
+        "Il demande à la passerelle la MAC du PC .10 de la Vente"
+      ],
+      "bonne": 0,
+      "pourquoi": "Avec /24, la partie réseau est 192.168.10 pour les deux : il croit .10 chez lui, envoie une demande ARP en diffusion, qui s'arrête au routeur. Personne ne répond : pas de MAC, pas de ping. Un PC ne connaît jamais le masque des autres."
+    },
+    {
+      "id": "q329",
+      "paire": "proprietaire-destinataire",
+      "q": "PC-Stock1 envoie une demande ARP « qui a 192.168.10.10 ? » en diffusion sur le switch du Stock. Qui la reçoit, et qui répond ?",
+      "choix": [
+        "Tout le switch la reçoit ; seul le propriétaire de .10 répondrait",
+        "Seuls les PC de même masque la reçoivent ; .10 répond",
+        "Tout le switch la reçoit ; le routeur la passe à la Vente",
+        "Seul le routeur la reçoit ; il répond avec la MAC de .10"
+      ],
+      "bonne": 0,
+      "pourquoi": "Une diffusion arrive à tout ce qui est branché sur le switch (PC-Stock2, le routeur), quel que soit leur masque. Seul le propriétaire de l'IP demandée répond, et une diffusion ne traverse jamais un routeur : .10, dans la Vente, ne l'entend pas."
+    },
+    {
+      "id": "q330",
+      "paire": "sous-reseaux",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Adresse de diffusion de 172.16.5.128/26 ?",
+      "reponses": [
+        "172.16.5.191"
+      ],
+      "pourquoi": "/26 : réseaux tous les 64 (.0, .64, .128, .192). Le réseau .128 s'arrête juste avant le trait suivant (.192) : diffusion .191."
+    },
+    {
+      "id": "q331",
+      "paire": "script-bases",
+      "type": "ordre",
+      "q": "Remets dans l'ordre le script qui compte les connexions échouées d'un journal.",
+      "etapes": [
+        "echecs = 0",
+        "for ligne in journal:",
+        "    if \"failed\" in ligne:",
+        "        echecs = echecs + 1",
+        "print(echecs)"
+      ],
+      "pourquoi": "Le compteur part de 0 avant la boucle ; la boucle passe sur chaque ligne ; le if trie ; on affiche le total après la boucle."
+    },
+    {
+      "id": "q332",
+      "paire": "script-bases",
+      "lang": "en",
+      "q": "In a script, which loop means « for each item of a list » ?",
+      "choix": [
+        "for",
+        "while",
+        "if",
+        "else"
+      ],
+      "bonne": 0,
+      "pourquoi": "for = pour chaque élément ; while = tant que la condition est vraie ; if / else = conditions, pas des boucles."
     }
   ],
   "entretien": [

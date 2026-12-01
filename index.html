@@ -897,6 +897,35 @@ const GENERATEURS = {
     return { q, enonce: q, choix: ["Privée : elle ne sort jamais sur Internet", "Publique : unique au monde, visible sur Internet"], bonne: privee ? 0 : 1,
       pourquoi: `Les adresses privées commencent par 10, par 172.16 à 172.31, ou par 192.168. ${ip.join(".")} ${privee ? "en fait partie" : "n'en fait pas partie"}.` };
   },
+  // Bornes d'un sous-réseau (01/12/2026, demande d'Arnaud : « beaucoup d'exercices sur les limites d'un réseau découpé »).
+  // Méthode de la règle graduée : taille = 256 − dernier nombre du masque ; réseau = trait juste en dessous ; diffusion = juste avant le trait suivant.
+  // Quatre sortes : réseau d'une adresse, diffusion, machine possible ?, direct ou passerelle (le PC pose SON masque sur les deux adresses).
+  "bornes"(niveau) {
+    const m = niveau === 3 ? (Math.random() < .3 ? 25 : 26) : (Math.random() < .5 ? 25 : 26), taille = m === 25 ? 128 : 64, masque = 256 - taille;
+    const debut = [[192, 168, alea(0, 30)], [10, alea(0, 60), alea(0, 60)], [172, alea(16, 31), alea(0, 60)]][alea(0, 2)].join(".");
+    const reseauDe = x => Math.floor(x / taille) * taille, ip = x => `${debut}.${x}`;
+    const traits = []; for (let t = 0; t < 256; t += taille) traits.push("." + t);
+    const regle = `/${m} = masque 255.255.255.${masque}, réseaux tous les ${taille} (${traits.join(", ")}).`;
+    const choisir = (bonne, autres) => { const c = [bonne]; for (const a of autres) if (a >= 0 && a <= 255 && !c.includes(a)) c.push(a); for (let d = 2; c.length < 4; d++) { const a = (bonne + d) % 256; if (!c.includes(a)) c.push(a); } return c.slice(0, 4).map(ip); };
+    const sorte = alea(0, niveau === 3 ? 3 : 2);
+    if (sorte === 0 || sorte === 1) {
+      const x = alea(1, 254), r = reseauDe(x), d = r + taille - 1;
+      const q = sorte === 0 ? `${ip(x)}/${m} : dans quel réseau est cette adresse ?` : `${ip(x)}/${m} : quelle est l'adresse de diffusion de son réseau ?`;
+      const choix = sorte === 0 ? choisir(r, [r + 1, r + taille, r - taille, d]) : choisir(d, [d + 1, d - 1, r, d + taille]);
+      return { q, enonce: q, choix, bonne: 0,
+        pourquoi: `${regle} .${x} tombe à partir du trait .${r}${r + taille < 256 ? ` (avant .${r + taille})` : " (dernier réseau du bloc)"} : réseau ${ip(r)}, diffusion ${ip(d)} (juste avant le trait suivant). Relis toujours le début de l'adresse (${debut}).` };
+    }
+    if (sorte === 2) {
+      const r = reseauDe(alea(0, 255)), cas = alea(0, 2), x = cas === 0 ? r : cas === 1 ? r + taille - 1 : r + alea(1, taille - 2);
+      const q = `${ip(x)}/${m} : peut-on donner cette adresse à une machine ?`;
+      return { q, enonce: q, choix: ["Oui : c'est une adresse de machine", "Non : c'est l'adresse du réseau", "Non : c'est l'adresse de diffusion"], bonne: cas === 0 ? 1 : cas === 1 ? 2 : 0,
+        pourquoi: `${regle} Le réseau ${ip(r)} va de .${r} (son nom) à .${r + taille - 1} (sa diffusion) ; les machines sont entre les deux.` };
+    }
+    const a = alea(1, 254), b = alea(1, 254), meme = reseauDe(a) === reseauDe(b);
+    const q = `PC ${ip(a)}/${m} veut joindre ${ip(b)}. Il envoie…`;
+    return { q, enonce: q, choix: ["En direct : même réseau, demande ARP pour la machine", "À la passerelle : autre réseau, ARP pour le routeur"], bonne: meme ? 0 : 1,
+      pourquoi: `Le PC pose SON masque sur les deux adresses (il ne connaît pas celui de l'autre). ${regle} .${a} est dans le réseau .${reseauDe(a)}, .${b} dans le réseau .${reseauDe(b)} : ${meme ? "le même, donc en direct" : "différents, donc la passerelle"}.` };
+  },
   // Suis la trame (19/11/2026, demande d'Arnaud après l'exercice sur papier) : un PC regarde une vidéo, on suit la trame saut par saut,
   // aller (T1 à T3) et retour (R1 à R3), et on trouve une case du tableau. Nouvelles adresses à chaque fois.
   // Règles visées : IP de destination = le but final ; MAC de destination = le prochain saut ; le switch ne change rien ;
