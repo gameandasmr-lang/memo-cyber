@@ -1646,6 +1646,49 @@
         }
       ],
       "piege": "On désactive un compte suspect, on ne le supprime pas : réversible (faux positif) et les traces restent pour l'enquête."
+    },
+    {
+      "id": "mots-de-passe",
+      "theme": "Sécurité",
+      "items": [
+        {
+          "mot": "Credential stuffing (bourrage d'identifiants)",
+          "phrase": "L'attaquant prend un e-mail et un mot de passe volés sur un site, et les essaie automatiquement sur tous les autres. Parade : un mot de passe unique par compte.",
+          "image": "Un cambrioleur qui trouve la clé de ta cave et l'essaie sur ta maison, ta voiture et ton bureau.",
+          "en": "credential stuffing"
+        },
+        {
+          "mot": "Attaque par dictionnaire",
+          "phrase": "Essayer une liste toute prête de mots de passe courants et déjà fuités (123456, iloveyou, P@ssw0rd…).",
+          "image": "Le voleur qui regarde d'abord sous le paillasson, dans le pot de fleurs, au-dessus de la porte.",
+          "en": "dictionary attack"
+        },
+        {
+          "mot": "Force brute",
+          "phrase": "Essayer toutes les combinaisons possibles, une par une. Chaque caractère en plus multiplie le travail : la longueur est la meilleure défense.",
+          "image": "Un cadenas à chiffres essayé de 0000 à 9999.",
+          "en": "brute force"
+        },
+        {
+          "mot": "Gestionnaire de mots de passe / mot de passe maître",
+          "phrase": "Un coffre (Bitwarden, KeePass) qui génère et garde un mot de passe unique et aléatoire par compte. On ne retient qu'un seul mot de passe : le maître.",
+          "image": "Un trousseau rangé dans un coffre : une seule clé à garder sur soi, celle du coffre.",
+          "en": "password manager / master password"
+        },
+        {
+          "mot": "MFA (authentification multifacteur)",
+          "phrase": "Prouver qui on est avec des facteurs de catégories différentes : ce que je sais (mot de passe), ce que je possède (téléphone), ce que je suis (empreinte).",
+          "image": "Le distributeur de billets : la carte (je possède) et le code (je sais).",
+          "en": "multi-factor authentication (MFA)"
+        },
+        {
+          "mot": "Redirection de port",
+          "phrase": "Le routeur fait suivre un port de son IP publique vers une machine du réseau local : port public 2201 → 192.168.1.10:22. Un service peut aussi écouter sur un autre port que l'habituel (SSH sur 2222).",
+          "image": "L'accueil d'un immeuble : « porte 2201 ? c'est l'appartement 10 ».",
+          "en": "port forwarding"
+        }
+      ],
+      "piege": "Un mot de passe long et compliqué ne protège plus s'il est réutilisé : quand un site se fait voler, il est connu. Et P@ssw0rd! ne trompe personne : les outils essaient ces remplacements."
     }
   ],
   "questions": [
@@ -6442,6 +6485,118 @@
       ],
       "bonne": 0,
       "pourquoi": "Désactiver se défait en un clic si c'est un faux positif, et garde le compte pour l'enquête."
+    },
+    {
+      "id": "q347",
+      "paire": "mots-de-passe",
+      "q": "Le site de recettes d'une collègue se fait pirater. Le lendemain, quelqu'un se connecte à sa boîte mail avec le même mot de passe. Quelle attaque ?",
+      "choix": [
+        "Credential stuffing",
+        "Attaque par dictionnaire",
+        "Force brute",
+        "Hameçonnage"
+      ],
+      "bonne": 0,
+      "pourquoi": "Une paire e-mail + mot de passe volée sur un site, essayée sur les autres. Parade : un mot de passe unique par compte."
+    },
+    {
+      "id": "q348",
+      "paire": "mots-de-passe",
+      "type": "associer",
+      "q": "Relie chaque facteur à sa catégorie.",
+      "couples": [
+        [
+          "Mot de passe",
+          "Ce que je sais"
+        ],
+        [
+          "Appli sur le téléphone",
+          "Ce que je possède"
+        ],
+        [
+          "Empreinte digitale",
+          "Ce que je suis"
+        ]
+      ],
+      "pourquoi": "La MFA demande des facteurs de catégories différentes : en voler un ne suffit pas."
+    },
+    {
+      "id": "q349",
+      "paire": "mots-de-passe",
+      "type": "saisie",
+      "q": "Selon la salle de l'Advent of Cyber, quelle est la règle la plus importante pour un mot de passe solide ? (un mot)",
+      "reponses": [
+        "longueur",
+        "la longueur",
+        "long"
+      ],
+      "pourquoi": "Chaque caractère en plus multiplie les combinaisons. Le hasard ensuite, les symboles en dernier."
+    },
+    {
+      "id": "q350",
+      "paire": "mots-de-passe",
+      "q": "Après un piratage, quel compte sécuriser en premier ?",
+      "choix": [
+        "La boîte mail",
+        "Le compte du site piraté",
+        "Le compte de jeu",
+        "Le compte bancaire en ligne"
+      ],
+      "bonne": 0,
+      "pourquoi": "Avec la boîte mail, l'attaquant fait « mot de passe oublié » partout : c'est la clé de toutes les autres portes."
+    },
+    {
+      "id": "q351",
+      "paire": "mots-de-passe",
+      "q": "Dans un jeu, tu vois SSH sur le port 2222 au lieu du 22. Que faut-il en conclure ?",
+      "choix": [
+        "Rien d'anormal : le port est un choix de l'admin",
+        "Impossible : SSH écoute toujours sur le 22",
+        "Ce n'est sûrement pas SSH, mais du HTTP",
+        "C'est forcément une erreur de configuration"
+      ],
+      "bonne": 0,
+      "pourquoi": "22 est la convention. Un admin peut changer le port, ou le routeur peut rediriger un port public vers le 22 d'une machine locale."
+    },
+    {
+      "id": "q352",
+      "paire": "ports",
+      "type": "saisie",
+      "q": "DHCP : port du serveur, puis port du client (forme 67/68 attendue).",
+      "reponses": [
+        "67/68",
+        "67 / 68",
+        "67 et 68",
+        "udp 67/68",
+        "UDP 67/68"
+      ],
+      "pourquoi": "Serveur 67, client 68, en UDP : le client n'a pas encore d'IP et doit envoyer en diffusion, ce que TCP ne sait pas faire."
+    },
+    {
+      "id": "q353",
+      "paire": "noyau-utilisateur",
+      "type": "saisie",
+      "q": "Le noyau fait l'intermédiaire entre les logiciels et… (un mot)",
+      "reponses": [
+        "le matériel",
+        "materiel",
+        "matériel",
+        "le materiel"
+      ],
+      "pourquoi": "Le cœur du système d'exploitation : il parle au processeur, à la mémoire, au disque, au réseau à la place des logiciels."
+    },
+    {
+      "id": "q354",
+      "paire": "moindre-privilege",
+      "q": "Tu es administrateur et seul sur ton PC. Pourquoi la fenêtre UAC s'ouvre-t-elle quand même ?",
+      "choix": [
+        "Pour qu'un programme piégé ne prenne pas tous les droits à ton insu",
+        "Pour te rappeler que tu es connecté en administrateur",
+        "Pour vérifier que ta licence Windows est valide",
+        "Pour demander l'avis des autres comptes du PC"
+      ],
+      "bonne": 0,
+      "pourquoi": "Même admin, tu travailles avec des droits limités : l'UAC demande ton accord avant qu'un programme les élève."
     }
   ],
   "entretien": [
