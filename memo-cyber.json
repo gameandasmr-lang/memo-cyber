@@ -6562,7 +6562,7 @@
       "id": "q352",
       "paire": "ports",
       "type": "saisie",
-      "q": "DHCP : port du serveur, puis port du client (forme 67/68 attendue).",
+      "q": "DHCP : donne le numéro de port du serveur, puis celui du client, séparés par une barre (forme serveur/client).",
       "reponses": [
         "67/68",
         "67 / 68",
