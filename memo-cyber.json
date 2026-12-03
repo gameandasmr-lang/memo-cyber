@@ -727,6 +727,12 @@
           "phrase": "Une ligne de la table MAC est effacée si la MAC n'a rien envoyé depuis 300 s (5 min, Cisco). Débrancher le port ou éteindre le switch efface aussi.",
           "image": "Le gardien raye un nom de son carnet quand il n'a pas vu la personne depuis longtemps.",
           "en": "aging time"
+        },
+        {
+          "mot": "Inondation (flooding)",
+          "phrase": "Quand le switch ne connaît pas encore le port de la MAC de destination, il recopie la trame sur tous ses ports sauf celui d'entrée. Une diffusion est toujours inondée de la même façon.",
+          "image": "Le gardien qui ne sait pas où habite quelqu'un glisse la lettre sous toutes les portes, sauf celle de l'expéditeur.",
+          "en": "flooding (unknown unicast flooding)"
         }
       ],
       "piege": "Le switch ne se sert jamais du masque : le masque, c'est le PC (il décide). Et un switch couche 3 n'est pas un routeur : le routeur est à la sortie, vers Internet (NAT, opérateur)."
@@ -6597,6 +6603,75 @@
       ],
       "bonne": 0,
       "pourquoi": "Même admin, tu travailles avec des droits limités : l'UAC demande ton accord avant qu'un programme les élève."
+    },
+    {
+      "id": "q355",
+      "paire": "switch-couches",
+      "q": "Switch neuf, table MAC vide. PC-B (port 2) envoie une trame à PC-C (port 3). Par où sort-elle ?",
+      "choix": [
+        "Par tous les ports sauf celui d'entrée",
+        "Seulement par le port 3, celui de PC-C",
+        "Par tous les ports, celui d'entrée compris",
+        "Nulle part : le switch la jette"
+      ],
+      "bonne": 0,
+      "pourquoi": "La table est vide : le switch ne sait pas encore où est PC-C. Il inonde, sauf le port d'entrée. Il apprend juste « PC-B = port 2 »."
+    },
+    {
+      "id": "q356",
+      "paire": "switch-couches",
+      "type": "saisie",
+      "q": "Une diffusion arrive sur le port 1 d'un switch qui a des appareils sur les ports 1, 2, 3 et 24. Par quels ports ressort-elle ? (numéros séparés par des virgules)",
+      "reponses": [
+        "2, 3, 24",
+        "2,3,24",
+        "2 3 24",
+        "2, 3 et 24",
+        "2,3 et 24",
+        "2-3-24",
+        "2 - 3 - 24"
+      ],
+      "pourquoi": "Une diffusion sort par tous les ports sauf celui d'entrée : on ne renvoie jamais une trame à celui qui l'a envoyée."
+    },
+    {
+      "id": "q357",
+      "paire": "switch-couches",
+      "q": "Switch neuf. Trois trames passent : PC-B → PC-C, PC-C → PC-B, puis une diffusion ARP de PC-A. Combien de lignes dans la table MAC ?",
+      "choix": [
+        "3",
+        "4",
+        "2",
+        "6"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le switch n'apprend que la MAC SOURCE des trames qui passent : PC-B, PC-C, PC-A. Le routeur n'a rien envoyé, il n'y est pas."
+    },
+    {
+      "id": "q358",
+      "paire": "arp-icmp",
+      "q": "PC 172.16.8.20/16 veut joindre 172.16.200.5 (même réseau). Quelle IP sa demande ARP demande-t-elle ?",
+      "choix": [
+        "172.16.200.5",
+        "172.16.8.20",
+        "172.16.0.1",
+        "255.255.255.255"
+      ],
+      "bonne": 0,
+      "pourquoi": "L'ARP demande l'IP qu'on veut joindre (ou la passerelle si c'est un autre réseau), jamais sa propre IP. 255.255.255.255 est l'adresse de diffusion, pas la question."
+    },
+    {
+      "id": "q359",
+      "paire": "arp-icmp",
+      "lang": "en",
+      "q": "Why does an ARP request never reach another network?",
+      "choix": [
+        "Routers do not forward broadcasts",
+        "Switches drop it after one hop",
+        "ARP only works over Wi-Fi",
+        "The DNS server blocks broadcasts"
+      ],
+      "bonne": 0,
+      "pourquoi": "A broadcast stays inside the local network: the router does not forward it. To reach another network, the PC asks ARP for its gateway."
     }
   ],
   "entretien": [
