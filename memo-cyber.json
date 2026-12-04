@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-12-02",
+  "maj": "2026-12-04",
   "paires": [
     {
       "id": "http-html",
@@ -1566,7 +1566,7 @@
         },
         {
           "mot": "Adresse du réseau",
-          "phrase": "La partie machine toute à 0 : le nom du réseau, jamais donnée à une machine (192.168.1.0).",
+          "phrase": "La partie machine toute à 0 : l'adresse qui désigne le réseau entier (192.168.1.0). On dit « adresse réseau », jamais donnée à une machine.",
           "image": "Le panneau au nom de la rue : ce n'est pas une maison.",
           "en": "Network address"
         },
@@ -1593,6 +1593,24 @@
           "phrase": "Le PC pose SON masque sur sa propre adresse et sur la destination : parties réseau identiques = direct, sinon passerelle. Il ne connaît jamais le masque des autres.",
           "image": "Tu regardes si l'adresse est dans TA rue, avec TON plan ; tu ne demandes pas son plan au voisin.",
           "en": "Local or remote (on-link / off-link)"
+        },
+        {
+          "mot": "Domaine de diffusion",
+          "phrase": "La zone que touche une diffusion (ARP, Discover DHCP). Un réseau ou sous-réseau = un domaine de diffusion ; le routeur en est la frontière.",
+          "image": "La sonnerie d'un immeuble : tout l'immeuble l'entend, pas l'immeuble d'à côté.",
+          "en": "Broadcast domain"
+        },
+        {
+          "mot": "ACL (liste de contrôle d'accès)",
+          "phrase": "Une règle de filtrage posée sur le routeur : qui a le droit de passer d'un sous-réseau à l'autre. Sans elle, le routeur fait tout passer (router ≠ isoler).",
+          "image": "La liste du vigile à l'entrée : sans liste, il laisse entrer tout le monde.",
+          "en": "Access control list (ACL)"
+        },
+        {
+          "mot": "Dette technique",
+          "phrase": "Un choix rapide ou mal anticipé aujourd'hui, qu'on rembourse plus tard en travail (un /26 plein qu'il faut casser et redécouper). La réserve d'adresses l'évite.",
+          "image": "Un crédit : pas cher sur le moment, cher ensuite.",
+          "en": "Technical debt"
         }
       ],
       "piege": "La valeur du masque (128 pour un /25) n'est pas le nombre de machines (2ⁿ − 2, avec n = bits à 0). Et la dernière adresse est la diffusion, pas une machine."
@@ -6672,6 +6690,94 @@
       ],
       "bonne": 0,
       "pourquoi": "A broadcast stays inside the local network: the router does not forward it. To reach another network, the PC asks ARP for its gateway."
+    },
+    {
+      "id": "q360",
+      "paire": "attaques-lan",
+      "q": "Dans un empoisonnement ARP, que fait exactement le pirate ?",
+      "choix": [
+        "Il annonce sa propre MAC pour l'IP de la passerelle",
+        "Il recopie la MAC de la passerelle sur sa carte réseau",
+        "Il annonce l'IP de la passerelle par un faux serveur DHCP",
+        "Il envoie la MAC de la passerelle à tous les postes du réseau"
+      ],
+      "bonne": 0,
+      "pourquoi": "Il colle SA MAC sur l'IP de la passerelle (fausses réponses ARP). Les victimes notent « passerelle = MAC du pirate » et leurs trames partent chez lui : homme du milieu. Il ne vole pas la MAC de la passerelle."
+    },
+    {
+      "id": "q361",
+      "paire": "sous-reseaux",
+      "q": "Un pirate sur le Wi-Fi invités (.128/26) tente un empoisonnement ARP contre le serveur de paie (.10, dans le .0/26). Pourquoi échoue-t-il ?",
+      "choix": [
+        "Les demandes ARP de la paie restent dans leur domaine de diffusion",
+        "Le routeur bloque d'office tout trafic entre deux sous-réseaux",
+        "Le serveur de paie a une adresse fixe, que l'ARP ne touche pas",
+        "Le switch refuse les réponses ARP qui viennent du Wi-Fi invités"
+      ],
+      "bonne": 0,
+      "pourquoi": "L'ARP passe par la diffusion, et une diffusion ne sort pas de son domaine de diffusion (le routeur en est la frontière). Le pirate ne reçoit jamais les demandes ARP de la paie : il ne peut pas y répondre. Il lui faudrait un pied dans le sous-réseau de la paie."
+    },
+    {
+      "id": "q362",
+      "paire": "sous-reseaux",
+      "q": "Le livreur (.180/26) envoie un paquet au serveur de paie (.10/26). Aucune règle n'a été ajoutée au routeur. Que fait le routeur ?",
+      "choix": [
+        "Il le fait passer : router n'est pas isoler",
+        "Il le bloque : deux sous-réseaux sont isolés",
+        "Il le renvoie au livreur avec un message d'erreur",
+        "Il le livre seulement si la paie l'a d'abord demandé"
+      ],
+      "bonne": 0,
+      "pourquoi": "Par défaut, un routeur route vers tous ses réseaux. Le découpage crée un point de passage obligé ; pour filtrer, il faut y ajouter une règle (ACL ou pare-feu)."
+    },
+    {
+      "id": "q363",
+      "paire": "sous-reseaux",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "On coupe un /24 en deux /25. Combien de machines peut-on brancher en tout ?",
+      "reponses": [
+        "252"
+      ],
+      "pourquoi": "126 + 126 = 252. Chaque sous-réseau perd 2 adresses (réseau et diffusion) : .0 et .127, puis .128 et .255. Découper coûte toujours des adresses."
+    },
+    {
+      "id": "q364",
+      "paire": "sous-reseaux",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Adresse de diffusion de 192.168.1.64/27 ?",
+      "reponses": [
+        "192.168.1.95"
+      ],
+      "pourquoi": "/27 : blocs de 32 (.0, .32, .64, .96…). Le bloc .64 s'arrête juste avant .96 : diffusion .95."
+    },
+    {
+      "id": "q365",
+      "paire": "sous-reseaux",
+      "q": "La R&D est en /26 et passe de 62 à 63 postes. Qu'est-ce que la « dette technique » dans cette histoire ?",
+      "choix": [
+        "Le travail à payer plus tard : casser et redécouper le /26",
+        "Les adresses gardées en réserve pour les futurs postes",
+        "Les deux adresses perdues dans chaque sous-réseau",
+        "Le prix du nouveau routeur qu'il faut acheter"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un sous-réseau plein ne s'agrandit pas : on le casse et on redécoupe (masques, DHCP, passerelle, IP fixes). C'est le prix d'un découpage sans marge. La réserve, c'est ce qui évite la dette."
+    },
+    {
+      "id": "q366",
+      "paire": "sous-reseaux",
+      "lang": "en",
+      "q": "\"Routers do not forward broadcasts.\" What does each router interface mark the edge of?",
+      "choix": [
+        "A broadcast domain",
+        "A collision domain",
+        "A MAC address table",
+        "A DHCP lease"
+      ],
+      "bonne": 0,
+      "pourquoi": "Each router interface is the boundary of a broadcast domain (domaine de diffusion): an ARP request or a DHCP Discover never crosses it."
     }
   ],
   "entretien": [
