@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-12-04",
+  "maj": "2026-12-05",
   "paires": [
     {
       "id": "http-html",
@@ -1713,6 +1713,136 @@
         }
       ],
       "piege": "Un mot de passe long et compliqué ne protège plus s'il est réutilisé : quand un site se fait voler, il est connu. Et P@ssw0rd! ne trompe personne : les outils essaient ces remplacements."
+    },
+    {
+      "id": "plan-adressage",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Calcul inverse",
+          "phrase": "Partir du nombre de machines (postes + croissance + imprimantes + la passerelle), ajouter 2 (réseau et diffusion), prendre le plus petit bloc assez grand, puis en déduire le masque.",
+          "image": "Choisir la taille du carton d'après ce qu'on doit y ranger.",
+          "en": "Sizing a subnet"
+        },
+        {
+          "mot": "Plan à tailles différentes (VLSM)",
+          "phrase": "Donner à chaque service un sous-réseau de la taille qu'il lui faut : le plus gros d'abord, chaque bloc commence à un multiple de sa taille, ce qui reste est la réserve.",
+          "image": "Ranger les plus grosses valises dans le coffre en premier.",
+          "en": "Variable Length Subnet Masking"
+        },
+        {
+          "mot": "Réserve d'adresses",
+          "phrase": "Les adresses ou les blocs laissés libres exprès, pour grandir sans tout refaire. C'est un choix réfléchi, le contraire de la dette technique.",
+          "image": "Les places libres d'un parking.",
+          "en": "Address reserve / spare capacity"
+        },
+        {
+          "mot": "Un sous-réseau = une interface du routeur",
+          "phrase": "Tout ce qui est câblé derrière une même interface du routeur (un switch ou plusieurs reliés) forme un seul sous-réseau, donc un seul domaine de diffusion. Le câble décide dans quel sous-réseau est un PC.",
+          "image": "Une porte du bureau de poste par rue.",
+          "en": "One subnet per router interface"
+        }
+      ],
+      "piege": "Le calcul inverse oublie souvent la passerelle et les 2 adresses réservées : 30 postes + la passerelle ne tiennent PAS dans un /27 (30 machines). Et les +N prévus sont déjà la croissance, pas une marge en plus."
+    },
+    {
+      "id": "services-entreprise",
+      "theme": "Le métier",
+      "items": [
+        {
+          "mot": "Intranet",
+          "phrase": "Les sites et outils réservés aux salariés (planning, paie, fichiers partagés), sur des adresses privées, joignables seulement depuis le réseau de l'entreprise.",
+          "image": "Le panneau d'affichage de la salle de pause.",
+          "en": "Intranet"
+        },
+        {
+          "mot": "Service exposé (DMZ)",
+          "phrase": "Un serveur que des gens de l'extérieur doivent joindre (site web, messagerie, VPN). Il a besoin d'une adresse publique ; on l'isole dans une zone à part, la DMZ.",
+          "image": "Le guichet d'accueil, séparé des bureaux.",
+          "en": "Exposed service, demilitarized zone"
+        },
+        {
+          "mot": "VPN d'entreprise",
+          "phrase": "Un tunnel chiffré qui fait entrer un salarié en déplacement dans le réseau privé de l'entreprise, comme s'il était branché sur un switch du bureau.",
+          "image": "Un couloir secret de l'hôtel jusqu'au bureau.",
+          "en": "Remote-access VPN"
+        },
+        {
+          "mot": "Fenêtre de maintenance",
+          "phrase": "Le moment prévu (nuit, week-end) où l'on fait les travaux qui coupent le service, pour ne gêner personne.",
+          "image": "Les travaux de la route faits la nuit.",
+          "en": "Maintenance window"
+        },
+        {
+          "mot": "Astreinte",
+          "phrase": "Être joignable, à tour de rôle, la nuit ou le week-end, pour intervenir en cas de panne, souvent à distance par le VPN.",
+          "image": "La pharmacie de garde.",
+          "en": "On-call duty"
+        }
+      ],
+      "piege": "VPN grand public (paraître être ailleurs) ≠ VPN d'entreprise (entrer dans le réseau privé). Et un intranet n'a pas besoin d'adresse publique : seuls les services exposés en ont une."
+    },
+    {
+      "id": "osint",
+      "theme": "Sécurité",
+      "items": [
+        {
+          "mot": "OSINT",
+          "phrase": "Le renseignement en sources ouvertes : collecter ce qui est public (sites, réseaux sociaux, documents) sans rien forcer. Première étape d'un attaquant, et outil du défenseur.",
+          "image": "Lire les panneaux et les boîtes aux lettres d'une rue.",
+          "en": "Open Source Intelligence"
+        },
+        {
+          "mot": "robots.txt",
+          "phrase": "Un fichier qui demande poliment aux moteurs de recherche de ne pas indexer certaines pages. Ce n'est pas une protection : il montre même où regarder.",
+          "image": "Un mot « ne pas ouvrir » sur un tiroir sans serrure.",
+          "en": "robots.txt"
+        },
+        {
+          "mot": "Métadonnées",
+          "phrase": "Les informations cachées dans un fichier : auteur (souvent son nom d'utilisateur), logiciel, dates. À nettoyer avant de publier.",
+          "image": "L'étiquette cousue à l'intérieur d'un vêtement.",
+          "en": "Metadata"
+        }
+      ],
+      "piege": "robots.txt n'empêche personne de lire une page. Et l'OSINT n'est pas du piratage : tout est public, mais ça prépare l'attaque (noms, règle des identifiants)."
+    },
+    {
+      "id": "linux-inventaire",
+      "theme": "Commandes",
+      "items": [
+        {
+          "mot": "uptime -p",
+          "phrase": "Depuis combien de temps la machine tourne sans redémarrer (-p = en clair).",
+          "image": "Le compteur de jours sans accident.",
+          "en": "Uptime"
+        },
+        {
+          "mot": "systemctl status",
+          "phrase": "Montre si un service (par exemple apache2) tourne, et depuis quand. q pour sortir.",
+          "image": "Le voyant « en marche » d'un appareil.",
+          "en": "Service status"
+        },
+        {
+          "mot": "less",
+          "phrase": "Affiche un long texte page par page ; on défile avec les flèches du clavier et on quitte avec q.",
+          "image": "Une liseuse qu'on tourne page par page.",
+          "en": "Pager"
+        },
+        {
+          "mot": "Tube (|)",
+          "phrase": "Envoie la sortie de la commande de gauche à l'entrée de la commande de droite : cat fichier | less.",
+          "image": "Un tuyau entre deux machines d'une chaîne.",
+          "en": "Pipe"
+        },
+        {
+          "mot": "/var/www",
+          "phrase": "Le dossier où le serveur web Apache range les pages du site par défaut. /var = les contenus qui changent (variable) : journaux, sites, temporaires.",
+          "image": "La vitrine du magasin, qu'on change souvent.",
+          "en": "Web root"
+        }
+      ],
+      "piege": "/var est un DOSSIER, pas un fichier. Un .sh est un script (des commandes), pas une page HTML. less se lit au clavier, pas à la souris."
     }
   ],
   "questions": [
@@ -6778,6 +6908,163 @@
       ],
       "bonne": 0,
       "pourquoi": "Each router interface is the boundary of a broadcast domain (domaine de diffusion): an ARP request or a DHCP Discover never crosses it."
+    },
+    {
+      "id": "q367",
+      "paire": "plan-adressage",
+      "type": "saisie",
+      "niveau": 3,
+      "q": "L'atelier a 25 postes et en prévoit 5 de plus. Quel masque minimum lui donnes-tu (notation /) ?",
+      "reponses": [
+        "/26",
+        "26"
+      ],
+      "pourquoi": "25 + 5 = 30, + la passerelle = 31, + 2 (réseau et diffusion) = 33 adresses. Un bloc de 32 est trop petit d'une adresse : bloc de 64, donc /26."
+    },
+    {
+      "id": "q368",
+      "paire": "plan-adressage",
+      "q": "La compta : 12 postes, 3 prévus, 1 imprimante réseau. Quel masque minimum ?",
+      "choix": [
+        "/27 (bloc de 32)",
+        "/28 (bloc de 16)",
+        "/26 (bloc de 64)",
+        "/29 (bloc de 8)"
+      ],
+      "bonne": 0,
+      "pourquoi": "12 + 3 + 1 = 16 machines, + la passerelle = 17, + 2 = 19 adresses : le plus petit bloc assez grand est 32, donc /27. Un /28 ne donne que 14 machines."
+    },
+    {
+      "id": "q369",
+      "paire": "plan-adressage",
+      "type": "ordre",
+      "q": "Remets les gestes du calcul inverse dans l'ordre.",
+      "etapes": [
+        "Compter postes, croissance, imprimantes et la passerelle",
+        "Ajouter 2 (réseau et diffusion)",
+        "Prendre le plus petit bloc assez grand (16, 32, 64…)",
+        "Traduire la taille du bloc en masque (/28, /27, /26…)"
+      ],
+      "pourquoi": "On part du besoin réel, on ajoute les 2 adresses qu'on ne donne jamais à une machine, puis on choisit le bloc et son masque."
+    },
+    {
+      "id": "q370",
+      "paire": "plan-adressage",
+      "type": "saisie",
+      "niveau": 3,
+      "q": "Dans 192.168.1.0/24, un /28 doit être placé après l'adresse .40. Quel est le dernier octet de la première adresse réseau possible ?",
+      "reponses": [
+        "48",
+        ".48",
+        "192.168.1.48"
+      ],
+      "pourquoi": "Un /28 commence à un multiple de 16 : .32, .48, .64… Le premier après .40 est .48."
+    },
+    {
+      "id": "q371",
+      "paire": "plan-adressage",
+      "type": "erreur",
+      "q": "Touche le morceau faux de ce plan d'adressage dans 192.168.1.0/24.",
+      "texte": [
+        "Atelier /26 : .0 → .63,",
+        "Compta /27 : .64 → .95,",
+        "Direction /28 : .100 → .115,",
+        "réserve : le reste."
+      ],
+      "faux": 2,
+      "pourquoi": "Un /28 commence à un multiple de 16 : après .95, le prochain est .96 (→ .111). .100 n'est pas un début de bloc possible."
+    },
+    {
+      "id": "q372",
+      "paire": "plan-adressage",
+      "q": "Pourquoi place-t-on le plus gros sous-réseau en premier ?",
+      "choix": [
+        "Pour que les blocs s'enchaînent sans laisser de trou",
+        "Pour que le plus gros service ait la passerelle .1",
+        "Parce que le routeur lit les sous-réseaux dans l'ordre",
+        "Pour que le masque du plus gros soit le plus long"
+      ],
+      "bonne": 0,
+      "pourquoi": "Chaque bloc commence à un multiple de sa taille. En plaçant d'abord un /28 en .0, un /27 ne peut pas commencer en .16 : il saute à .32 et laisse un trou de .16 à .31."
+    },
+    {
+      "id": "q373",
+      "paire": "routage-nat-ip",
+      "q": "Une PME a 5 sous-réseaux derrière sa box. Combien d'adresses publiques faut-il pour que tout le monde navigue ?",
+      "choix": [
+        "Une seule, partagée grâce au NAT",
+        "Cinq, une par passerelle de sous-réseau",
+        "Six, une par passerelle et une pour la box",
+        "Aucune, les adresses privées suffisent"
+      ],
+      "bonne": 0,
+      "pourquoi": "Les passerelles des sous-réseaux sont privées. Le NAT du routeur de sortie remplace l'IP source privée par sa seule IP publique, et sa table NAT rend chaque réponse au bon PC."
+    },
+    {
+      "id": "q374",
+      "paire": "sous-reseaux",
+      "q": "Un switch « temporaire » posé il y a 6 ans, jamais remplacé ni documenté, c'est…",
+      "choix": [
+        "De la dette technique : un raccourci qu'on paie plus tard",
+        "De la réserve : de la place gardée pour grandir",
+        "Une fenêtre de maintenance prévue depuis longtemps",
+        "Un domaine de diffusion séparé du reste du réseau"
+      ],
+      "bonne": 0,
+      "pourquoi": "La dette technique, c'est un raccourci pris aujourd'hui qu'on paie plus tard avec des intérêts. Dans la vidéo Formip, c'est par ce vieux matériel que le pirate est entré. La réserve, elle, est un choix réfléchi."
+    },
+    {
+      "id": "q375",
+      "paire": "services-entreprise",
+      "q": "Un commercial à l'hôtel doit ouvrir un fichier du serveur de l'entreprise (adresse privée). Que lui faut-il ?",
+      "choix": [
+        "Le VPN de l'entreprise, qui le fait entrer dans le réseau privé",
+        "Un VPN grand public, pour paraître être en France",
+        "L'adresse publique du serveur de fichiers de l'entreprise",
+        "Le partage de connexion de son téléphone professionnel"
+      ],
+      "bonne": 0,
+      "pourquoi": "Une adresse privée n'est pas joignable depuis Internet. Le VPN d'entreprise ouvre un tunnel chiffré jusque dans le réseau privé, comme s'il était branché au bureau."
+    },
+    {
+      "id": "q376",
+      "paire": "osint",
+      "q": "Un site liste /docs-internes/ dans son robots.txt. Qu'est-ce que ça protège ?",
+      "choix": [
+        "Rien : ça demande seulement aux moteurs de ne pas l'indexer",
+        "Le dossier, qui devient illisible pour les visiteurs du site",
+        "Le dossier, que le serveur web chiffre automatiquement",
+        "Les fichiers, dont l'accès exige alors un mot de passe"
+      ],
+      "bonne": 0,
+      "pourquoi": "robots.txt est une demande polie aux moteurs de recherche, pas une serrure. Pire : il dit à tout le monde où regarder."
+    },
+    {
+      "id": "q377",
+      "paire": "linux-inventaire",
+      "type": "terminal",
+      "casse": true,
+      "invite": "admin@web01:~$",
+      "q": "Le site web ne répond plus ; tu soupçonnes un disque plein. Affiche l'espace des disques en unités lisibles.",
+      "reponses": [
+        "df -h"
+      ],
+      "sortie": "Filesystem  Size  Used Avail Use% Mounted on\n/dev/root    20G   20G     0 100% /",
+      "pourquoi": "df -h (disk free, human-readable). Ensuite, on cherche ce qui a grossi, en premier dans /var/log, où les journaux s'accumulent."
+    },
+    {
+      "id": "q378",
+      "paire": "linux-inventaire",
+      "lang": "en",
+      "q": "What does the pipe in \"cat notes.txt | less\" do?",
+      "choix": [
+        "It sends the output of cat into less",
+        "It saves the file notes.txt into less",
+        "It runs cat and less at different times",
+        "It deletes notes.txt after reading it"
+      ],
+      "bonne": 0,
+      "pourquoi": "The pipe (le tube) passes the output of the left command to the input of the right one: less receives the text and lets you scroll it with the arrow keys (q to quit)."
     }
   ],
   "entretien": [
