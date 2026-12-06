@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-12-05",
+  "maj": "2026-12-06",
   "paires": [
     {
       "id": "http-html",
@@ -571,6 +571,12 @@
           "phrase": "L’appareil à qui on remet la trame maintenant : la machine elle-même si elle est dans le réseau, sinon la passerelle. La MAC de destination vise le prochain saut ; l’IP de destination vise le but final.",
           "image": "Le relais suivant dans une course de relais.",
           "en": "next hop"
+        },
+        {
+          "mot": "Paquet",
+          "phrase": "L'enveloppe de la couche 3 : elle porte les IP de départ et d'arrivée, qui ne changent pas de tout le trajet. La trame, elle, change à chaque saut.",
+          "image": "L'adresse finale écrite sur la lettre.",
+          "en": "Packet"
         }
       ],
       "piege": "Une MAC peut être modifiée par logiciel (usurpée) et circule en clair : un filtrage par MAC n’est jamais une protection à lui seul. Et un serveur sur Internet ne voit jamais ta MAC."
@@ -1344,6 +1350,12 @@
           "phrase": "Le switch compare chaque réponse ARP à la table de liaisons et jette les réponses mensongères.",
           "image": "Le vigile vérifie l'étiquette avec le registre de l'hôtel.",
           "en": "Dynamic ARP Inspection (DAI)"
+        },
+        {
+          "mot": "ARP spoofing (usurpation ARP)",
+          "phrase": "L'ATTAQUE : le pirate annonce SA MAC pour l'IP de la passerelle, et les postes lui envoient leurs trames. Spoofing = l'attaque, snooping = la protection.",
+          "image": "Un imposteur qui se fait passer pour le facteur.",
+          "en": "ARP spoofing"
         }
       ],
       "piege": "Ces protections ne valent que si elles sont bien configurées : tous les ports en confiance = aucune protection."
@@ -1710,6 +1722,24 @@
           "phrase": "Le routeur fait suivre un port de son IP publique vers une machine du réseau local : port public 2201 → 192.168.1.10:22. Un service peut aussi écouter sur un autre port que l'habituel (SSH sur 2222).",
           "image": "L'accueil d'un immeuble : « porte 2201 ? c'est l'appartement 10 ».",
           "en": "port forwarding"
+        },
+        {
+          "mot": "Point unique de défaillance",
+          "phrase": "Un élément qui, s'il tombe, fait tout tomber (le coffre de mots de passe, par exemple). On réduit la probabilité (2FA, chiffrement) et on prévoit un secours pour l'impact (code de récupération sur papier).",
+          "image": "Le seul pont qui mène au village.",
+          "en": "Single point of failure"
+        },
+        {
+          "mot": "Coffre à secrets",
+          "phrase": "Un outil qui garde les mots de passe et les clés dont un script a besoin, au lieu de les écrire en clair dans le script.",
+          "image": "Le coffre-fort de l'entreprise, au lieu d'un post-it sur l'écran.",
+          "en": "Secrets vault"
+        },
+        {
+          "mot": "Analyse de risque",
+          "phrase": "Risque = probabilité × impact. On agit sur l'un ou l'autre : rendre l'incident moins probable, ou moins grave s'il arrive.",
+          "image": "Une assurance : on regarde la chance que ça arrive et ce que ça coûterait.",
+          "en": "Risk analysis"
         }
       ],
       "piege": "Un mot de passe long et compliqué ne protège plus s'il est réutilisé : quand un site se fait voler, il est connu. Et P@ssw0rd! ne trompe personne : les outils essaient ces remplacements."
@@ -1741,6 +1771,18 @@
           "phrase": "Tout ce qui est câblé derrière une même interface du routeur (un switch ou plusieurs reliés) forme un seul sous-réseau, donc un seul domaine de diffusion. Le câble décide dans quel sous-réseau est un PC.",
           "image": "Une porte du bureau de poste par rue.",
           "en": "One subnet per router interface"
+        },
+        {
+          "mot": "IPAM (registre d'adresses)",
+          "phrase": "Le document ou l'outil où l'admin note chaque bloc, chaque adresse fixe et à qui elle est donnée. C'est là qu'on vérifie qu'une passerelle est bien l'interface du routeur.",
+          "image": "Le cahier des places d'un parking, avec le nom de chaque voiture.",
+          "en": "IP Address Management"
+        },
+        {
+          "mot": "Espace d'adressage",
+          "phrase": "L'ensemble des adresses qu'on s'autorise à découper (par exemple 192.168.40.0/24). C'est un choix humain, pas un réglage du routeur.",
+          "image": "Le terrain qu'on a acheté avant de dessiner les lots.",
+          "en": "Address space"
         }
       ],
       "piege": "Le calcul inverse oublie souvent la passerelle et les 2 adresses réservées : 30 postes + la passerelle ne tiennent PAS dans un /27 (30 machines). Et les +N prévus sont déjà la croissance, pas une marge en plus."
@@ -1840,9 +1882,89 @@
           "phrase": "Le dossier où le serveur web Apache range les pages du site par défaut. /var = les contenus qui changent (variable) : journaux, sites, temporaires.",
           "image": "La vitrine du magasin, qu'on change souvent.",
           "en": "Web root"
+        },
+        {
+          "mot": "hostname",
+          "phrase": "Affiche le nom de la machine sur laquelle on est connecté. Premier geste sur une machine inconnue, avec whoami et pwd.",
+          "image": "Lire le nom sur la boîte aux lettres avant d'entrer.",
+          "en": "hostname"
+        },
+        {
+          "mot": "Apache",
+          "phrase": "Un logiciel de serveur web : c'est lui qui répond aux navigateurs sur le port 80 ou 443. Oublié et jamais mis à jour, c'est une porte ouverte.",
+          "image": "Le guichet d'accueil d'un bâtiment.",
+          "en": "Apache HTTP Server"
         }
       ],
       "piege": "/var est un DOSSIER, pas un fichier. Un .sh est un script (des commandes), pas une page HTML. less se lit au clavier, pas à la souris."
+    },
+    {
+      "id": "masque-decimal",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Masque en décimal = 256 − taille du bloc",
+          "phrase": "Le dernier octet utile du masque vaut 256 moins la taille du bloc : /26 → bloc de 64 → 256 − 64 = 192 → 255.255.255.192.",
+          "image": "Ce qui reste du gâteau quand on a ôté la part.",
+          "en": "Dotted decimal subnet mask"
+        },
+        {
+          "mot": "Les 9 valeurs d'un octet de masque",
+          "phrase": "0, 128, 192, 224, 240, 248, 252, 254, 255, et rien d'autre (les 1 sont toujours collés à gauche). Un masque commence toujours par 255.",
+          "image": "Une règle qu'on remplit de gauche à droite, sans trou.",
+          "en": "Valid mask octets"
+        },
+        {
+          "mot": "Passerelle dans le bloc du PC",
+          "phrase": "La passerelle est toujours dans le même bloc que le PC, parce que le PC doit la joindre en direct par une demande ARP. Hors du bloc : l'ARP reste sans réponse.",
+          "image": "Le bureau de poste de TA rue.",
+          "en": "Gateway must be on the local subnet"
+        },
+        {
+          "mot": "Diffusion = début du bloc suivant − 1",
+          "phrase": "Le bloc .128/26 s'arrête juste avant le bloc suivant (.192) : diffusion .191, dernière machine .190.",
+          "image": "La dernière maison avant le panneau de la rue suivante.",
+          "en": "Broadcast address"
+        }
+      ],
+      "piege": "Confondre le masque et l'adresse de réseau : 192.168.40.128 est une ADRESSE (début du 2e bloc /25) ; le masque /25 s'écrit 255.255.255.128."
+    },
+    {
+      "id": "cisco-console",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "enable",
+          "phrase": "Passe la console Cisco du mode utilisateur (>) au mode privilégié (#), où l'on peut tout lire.",
+          "image": "Montrer son badge pour entrer dans la salle technique.",
+          "en": "Privileged EXEC mode"
+        },
+        {
+          "mot": "configure terminal",
+          "phrase": "Entre dans le mode configuration (config)# : c'est là qu'on modifie le routeur. Abrégé conf t.",
+          "image": "Ouvrir le capot pour régler.",
+          "en": "Global configuration mode"
+        },
+        {
+          "mot": "no shutdown",
+          "phrase": "Allume une interface de routeur (elles sont éteintes par défaut). shutdown la remet en administratively down.",
+          "image": "Lever l'interrupteur d'une prise.",
+          "en": "no shutdown"
+        },
+        {
+          "mot": "show ip interface brief",
+          "phrase": "Résumé de toutes les interfaces : IP, Status (couche 1, le lien physique) et Protocol (couche 2).",
+          "image": "Le tableau des voyants d'un coup d'œil.",
+          "en": "show ip interface brief"
+        },
+        {
+          "mot": "show arp",
+          "phrase": "Affiche la table ARP du routeur (IP ↔ MAC) : la preuve qu'il a bien trouvé une machine.",
+          "image": "Le carnet d'adresses du routeur.",
+          "en": "show arp"
+        }
+      ],
+      "piege": "administratively down = éteinte par la commande shutdown (on la rallume avec no shutdown) ; down = problème de câble ou d'appareil en face."
     }
   ],
   "questions": [
@@ -7065,6 +7187,194 @@
       ],
       "bonne": 0,
       "pourquoi": "The pipe (le tube) passes the output of the left command to the input of the right one: less receives the text and lets you scroll it with the arrow keys (q to quit)."
+    },
+    {
+      "id": "q379",
+      "paire": "masque-decimal",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Un /26 donne des blocs de 64. Écris son masque en décimal (les 4 octets).",
+      "reponses": [
+        "255.255.255.192"
+      ],
+      "pourquoi": "256 − 64 = 192 : le masque /26 est 255.255.255.192."
+    },
+    {
+      "id": "q380",
+      "paire": "masque-decimal",
+      "q": "Lequel de ces nombres est un masque valide ?",
+      "choix": [
+        "255.255.255.224",
+        "255.255.255.208",
+        "192.168.40.128",
+        "255.255.255.100"
+      ],
+      "bonne": 0,
+      "pourquoi": "224 fait partie des 9 valeurs possibles (0, 128, 192, 224, 240, 248, 252, 254, 255). 208 a un trou dans ses 1 en binaire, 100 aussi, et 192.168.40.128 est une adresse : un masque commence toujours par 255."
+    },
+    {
+      "id": "q381",
+      "paire": "masque-decimal",
+      "q": "PC 192.168.40.140/26, passerelle 192.168.40.193. Il pingue 192.168.40.2 (un autre réseau). Que se passe-t-il ?",
+      "choix": [
+        "Échec : .193 est hors du bloc .128 à .191, sa demande ARP reste sans réponse",
+        "Réussite : le routeur reconnaît le PC à son adresse MAC et transmet quand même",
+        "Échec : le masque /26 interdit à ce PC de sortir de son propre sous-réseau",
+        "Réussite : une passerelle peut se trouver dans n'importe quel bloc du réseau"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le PC décide « passerelle » (bon choix) puis cherche la MAC de .193 par ARP dans son domaine de diffusion. Personne n'a .193 : pas de MAC, pas de trame, le paquet est jeté. La passerelle doit être dans le bloc du PC."
+    },
+    {
+      "id": "q382",
+      "paire": "masque-decimal",
+      "type": "saisie",
+      "niveau": 3,
+      "q": "Bloc 192.168.40.128/26 : quelle est l'adresse de diffusion ?",
+      "reponses": [
+        "192.168.40.191",
+        ".191",
+        "191"
+      ],
+      "pourquoi": "Bloc de 64 : le suivant commence à .192, donc la diffusion est .192 − 1 = .191."
+    },
+    {
+      "id": "q383",
+      "paire": "masque-decimal",
+      "q": "La passerelle d'une caisse est réglée sur .150, un autre poste du magasin. Que fait ce poste du paquet destiné à .2 ?",
+      "choix": [
+        "Il le jette : le paquet ne lui est pas adressé et un poste ne route pas",
+        "Il répond lui-même au ping à la place de la machine .2 de l'atelier",
+        "Il le fait suivre au vrai routeur, comme le ferait une passerelle",
+        "Il renvoie à la caisse un message d'erreur « passerelle invalide »"
+      ],
+      "bonne": 0,
+      "pourquoi": "La trame est pour la MAC de .150, mais le paquet reste pour .2. Le poste lit « pas pour moi » et le jette. Piège : un ping vers .150 répond, donc vérifier la passerelle dans le plan d'adressage."
+    },
+    {
+      "id": "q384",
+      "paire": "cisco-console",
+      "type": "terminal",
+      "niveau": 2,
+      "invite": "R1#",
+      "q": "Tu veux voir d'un coup l'IP et l'état de toutes les interfaces du routeur.",
+      "reponses": [
+        "show ip interface brief",
+        "sh ip int br",
+        "sh ip int brief",
+        "show ip int brief",
+        "show ip int br"
+      ],
+      "sortie": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     192.168.40.1    YES manual up                    up\nGigabitEthernet0/1     192.168.40.129  YES manual up                    up\nGigabitEthernet0/2     unassigned      YES unset  administratively down down",
+      "pourquoi": "show ip interface brief (abrégé sh ip int br) résume chaque interface : son IP, Status (couche 1) et Protocol (couche 2)."
+    },
+    {
+      "id": "q385",
+      "paire": "cisco-console",
+      "type": "terminal",
+      "niveau": 2,
+      "invite": "R1(config-if)#",
+      "q": "L'interface est en « administratively down ». Tu l'allumes.",
+      "reponses": [
+        "no shutdown",
+        "no shut"
+      ],
+      "sortie": "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up",
+      "pourquoi": "Les interfaces d'un routeur sont éteintes par défaut : no shutdown les allume."
+    },
+    {
+      "id": "q386",
+      "paire": "cisco-console",
+      "q": "Dans show ip interface brief, de quoi parle la colonne Status ?",
+      "choix": [
+        "De la couche 1 : le lien physique (câble, port allumé)",
+        "De la couche 2 : le protocole de liaison qui fonctionne",
+        "De la couche 3 : l'adresse IP réglée est-elle valide",
+        "De la couche 7 : le service qui répond sur ce port"
+      ],
+      "bonne": 0,
+      "pourquoi": "Status = couche 1 (le lien physique, ou administratively down si on a éteint le port), Protocol = couche 2."
+    },
+    {
+      "id": "q387",
+      "paire": "defenses-lan",
+      "q": "Parmi ces quatre noms, lequel est l'ATTAQUE (les autres sont des protections) ?",
+      "choix": [
+        "ARP spoofing",
+        "DHCP snooping",
+        "Inspection ARP dynamique",
+        "Table de liaisons"
+      ],
+      "bonne": 0,
+      "pourquoi": "Spoofing = usurper (l'attaque). Snooping = écouter pour surveiller (la protection). La DAI se sert de la table de liaisons construite par le DHCP snooping."
+    },
+    {
+      "id": "q388",
+      "paire": "linux-inventaire",
+      "type": "terminal",
+      "niveau": 2,
+      "invite": "arnaud@srv:~$",
+      "casse": true,
+      "q": "Tu arrives sur une machine inconnue : tu veux connaître son nom.",
+      "reponses": [
+        "hostname"
+      ],
+      "sortie": "ECTO1-WEB",
+      "pourquoi": "hostname affiche le nom de la machine ; whoami dit qui tu es, pwd où tu es."
+    },
+    {
+      "id": "q389",
+      "paire": "mots-de-passe",
+      "q": "Ton gestionnaire de mots de passe est un point unique de défaillance. Qu'est-ce qui réduit l'IMPACT si tu perds ton téléphone (et ton appli 2FA) ?",
+      "choix": [
+        "Le code de récupération rangé sur papier, hors de l'ordinateur",
+        "Un mot de passe maître encore plus long et plus compliqué",
+        "Le chiffrement du coffre sur ton PC avant tout envoi",
+        "La désactivation de la double authentification du coffre"
+      ],
+      "bonne": 0,
+      "pourquoi": "La 2FA et le chiffrement réduisent la probabilité d'une intrusion. Le code de récupération réduit l'impact d'une perte : il te laisse rentrer quand même."
+    },
+    {
+      "id": "q390",
+      "paire": "masque-decimal",
+      "type": "ordre",
+      "q": "Remets dans l'ordre la méthode de dépannage « un collègue n'arrive plus à joindre un autre service ».",
+      "etapes": [
+        "Reproduire le symptôme depuis le poste en panne",
+        "Comparer avec un poste témoin du même réseau",
+        "Monter l'échelle de ping : sa propre IP, la passerelle, la destination",
+        "S'arrêter au premier étage qui échoue et justifier la cause par le calcul",
+        "Réparer, puis rejouer le symptôme pour prouver"
+      ],
+      "pourquoi": "On constate d'abord, on compare, on cherche le premier étage qui échoue, on prouve la cause, puis on prouve la réparation."
+    },
+    {
+      "id": "q391",
+      "paire": "cisco-console",
+      "lang": "en",
+      "q": "A router interface shows \"administratively down\". What does it mean?",
+      "choix": [
+        "Someone turned it off with the shutdown command",
+        "The cable on this port is unplugged or broken",
+        "The IP address set on the interface is not valid",
+        "The device on the other side is powered off"
+      ],
+      "bonne": 0,
+      "pourquoi": "Administratively down = turned off on purpose (shutdown). Fix: no shutdown. Plain « down » points to the cable or the device on the other side."
+    },
+    {
+      "id": "q392",
+      "paire": "adresse-masque",
+      "q": "Un élève écrit : « masque du /25 = 192.168.40.128 ». Quelle est son erreur ?",
+      "choix": [
+        "C'est une adresse (début du 2e bloc) : le masque /25 s'écrit 255.255.255.128",
+        "Il fallait écrire 192.168.40.127, la dernière adresse du premier bloc",
+        "Rien : dans un /25, le masque et l'adresse de réseau sont la même chose",
+        "Le masque /25 s'écrit 255.255.255.0, le /25 ne change que le préfixe"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un masque commence toujours par 255. 192.168.40.128 est l'adresse de réseau du 2e bloc /25 ; le masque est 255.255.255.128."
     }
   ],
   "entretien": [
