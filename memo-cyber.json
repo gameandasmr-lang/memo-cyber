@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-12-07",
+  "maj": "2026-12-08",
   "paires": [
     {
       "id": "http-html",
@@ -1783,6 +1783,12 @@
           "phrase": "L'ensemble des adresses qu'on s'autorise à découper (par exemple 192.168.40.0/24). C'est un choix humain, pas un réglage du routeur.",
           "image": "Le terrain qu'on a acheté avant de dessiner les lots.",
           "en": "Address space"
+        },
+        {
+          "mot": "Alignement d'un bloc",
+          "phrase": "Un sous-réseau commence toujours à un multiple de sa taille : un /27 en .0, .32, .64, .96… jamais en .80.",
+          "image": "Les places de parking numérotées par 4 : une camionnette de 4 places se gare en 0, 4, 8, pas en 6.",
+          "en": "Subnet boundary (block alignment)"
         }
       ],
       "piege": "Le calcul inverse oublie souvent la passerelle et les 2 adresses réservées : 30 postes + la passerelle ne tiennent PAS dans un /27 (30 machines). Et les +N prévus sont déjà la croissance, pas une marge en plus."
@@ -7497,6 +7503,113 @@
       ],
       "bonne": 0,
       "pourquoi": "Comme la suggestion de mots du clavier du téléphone, mais entraîné sur d'énormes quantités de texte : il prédit le token suivant. Hors examen (Advent of Cyber, jour 6)."
+    },
+    {
+      "id": "q401",
+      "paire": "plan-adressage",
+      "niveau": 2,
+      "q": "Calcul inverse : 24 postes, 4 de plus prévus, 2 imprimantes. Quel sous-réseau ?",
+      "choix": [
+        "/26, car il faut compter la passerelle avant le + 2",
+        "/27, car 24 + 4 + 2 + 2 = 32 tient juste dans 32",
+        "/27, et un /26 seulement si on ajoute une passerelle",
+        "/28, car on ne compte pas la croissance prévue"
+      ],
+      "bonne": 0,
+      "pourquoi": "24 + 4 + 2 = 30, + 1 passerelle = 31, + 2 (réseau et diffusion) = 33 → bloc de 64 = /26. La passerelle n'est jamais en option : sans elle, le service ne sort pas de son sous-réseau. (Erreur de l'E3.)"
+    },
+    {
+      "id": "q402",
+      "paire": "plan-adressage",
+      "type": "erreur",
+      "q": "Touche l'étape fausse de ce calcul inverse.",
+      "texte": [
+        "Je compte les postes,",
+        "j'ajoute la croissance et les imprimantes,",
+        "j'ajoute 2 pour le réseau et la diffusion,",
+        "et je prends le plus petit bloc qui contient le total."
+      ],
+      "faux": 2,
+      "pourquoi": "Il manque la passerelle : postes + croissance + imprimantes + passerelle, PUIS + 2. Quatre gestes, la passerelle en fait partie."
+    },
+    {
+      "id": "q403",
+      "paire": "sous-reseaux",
+      "niveau": 2,
+      "q": "Derrière l'interface Gi0/1 du routeur, deux switchs sont reliés entre eux, chacun avec des PC. Combien de sous-réseaux ?",
+      "choix": [
+        "Un seul : une interface du routeur, un sous-réseau",
+        "Deux : un sous-réseau par switch branché",
+        "Deux, si chaque switch a son propre masque",
+        "Autant que de PC branchés sur les deux switchs"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un switch ne sépare rien : il prolonge le même domaine de diffusion. C'est l'interface du routeur qui fait la frontière. (Erreur de l'E3.)"
+    },
+    {
+      "id": "q404",
+      "paire": "sous-reseaux",
+      "niveau": 2,
+      "q": "« La compta est dans son sous-réseau derrière le routeur. » Pour vraiment l'isoler, que faut-il ?",
+      "choix": [
+        "Filtrer au routeur (ACL) ou au pare-feu",
+        "Une règle au switch sur les adresses MAC",
+        "Activer le DHCP snooping sur son switch",
+        "Rien : le routeur isole déjà par défaut"
+      ],
+      "bonne": 0,
+      "pourquoi": "Par défaut, le routeur route. On isole là où le trafic passe d'un sous-réseau à l'autre : ACL sur le routeur, ou pare-feu. Le DHCP snooping protège contre un faux serveur DHCP, pas entre sous-réseaux. (Erreur de l'E3.)"
+    },
+    {
+      "id": "q405",
+      "paire": "plan-adressage",
+      "niveau": 2,
+      "q": "Un collègue propose 10.50.0.80/27. Qu'est-ce qui ne va pas ?",
+      "choix": [
+        "80 n'est pas un multiple de 32 : un /27 commence en .64 ou .96",
+        "Rien, un /27 peut commencer à n'importe quelle adresse paire",
+        "80 est trop proche de la passerelle du réseau .64",
+        "Un /27 doit toujours commencer en .0 ou en .128"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un bloc commence toujours à un multiple de sa taille : 0, 32, 64, 96… .80 tombe au milieu du bloc .64-.95. (Erreur de l'E3.)"
+    },
+    {
+      "id": "q406",
+      "paire": "plan-adressage",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Plan dans 10.50.0.0/24 : les blocs utilisés vont de .0 à .111. La réserve va de .112 à … ? (le dernier nombre)",
+      "reponses": [
+        "255"
+      ],
+      "pourquoi": "La réserve va jusqu'au bout du /24 : .255. Une fois le /24 découpé, .255 sera la diffusion d'un futur petit bloc (par ex. .240-.255), pas une adresse perdue. (Erreur de l'E3 : .254.)"
+    },
+    {
+      "id": "q407",
+      "paire": "hyperviseurs",
+      "q": "Un hyperviseur de type 2, c'est…",
+      "choix": [
+        "Un logiciel installé sur un système, comme VirtualBox sur Windows",
+        "Un hyperviseur installé dans une machine virtuelle",
+        "Un hyperviseur posé directement sur le matériel du serveur",
+        "Le système qui tourne à l'intérieur de chaque VM créée"
+      ],
+      "bonne": 0,
+      "pourquoi": "Type 1 = directement sur le matériel (centre de données : ESXi, Proxmox). Type 2 = un logiciel sur un système déjà installé (VirtualBox). (Rappel raté à l'E3.)"
+    },
+    {
+      "id": "q408",
+      "paire": "codes",
+      "q": "Une page renvoie 403, une autre 404. Qui a répondu dans chaque cas ?",
+      "choix": [
+        "Le serveur les deux fois : il refuse (403) ou ne trouve pas (404)",
+        "Le navigateur pour le 404, et le serveur web pour le 403",
+        "Le pare-feu de l'entreprise pour le 403, le serveur pour le 404",
+        "Le résolveur DNS, qui n'a pas trouvé l'adresse du site demandé"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un code HTTP vient toujours du serveur web : il a bien reçu la requête. 403 = interdit, 404 = introuvable. (Rappel incomplet à l'E3.)"
     }
   ],
   "entretien": [
