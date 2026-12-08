@@ -1990,6 +1990,130 @@
         }
       ],
       "piege": "Un LLM ne « cherche » pas la réponse dans une base : il la fabrique mot par mot, d'où des erreurs dites avec assurance (hallucinations)."
+    },
+    {
+      "id": "osi-bas",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Couche 1 : Physique",
+          "phrase": "Faire passer les bits : signal électrique, lumière, onde radio. Exemples : câble Ethernet, fibre, Wi-Fi.",
+          "image": "La route elle-même, sans se soucier de qui roule dessus.",
+          "en": "Layer 1: Physical"
+        },
+        {
+          "mot": "Couche 2 : Liaison",
+          "phrase": "Livrer une trame à la bonne machine du même réseau, grâce à l'adresse MAC. Exemples : carte réseau, switch.",
+          "image": "Le facteur du quartier, qui ne sort jamais de sa tournée.",
+          "en": "Layer 2: Data Link"
+        },
+        {
+          "mot": "Couche 3 : Réseau",
+          "phrase": "Acheminer d'un réseau à un autre (le routage), grâce à l'adresse IP. Exemples : IP, routeur, ping.",
+          "image": "Le centre de tri qui choisit la route vers une autre ville.",
+          "en": "Layer 3: Network"
+        },
+        {
+          "mot": "Couche 4 : Transport",
+          "phrase": "Livrer au bon programme de la machine grâce au port, de façon fiable (TCP) ou rapide (UDP).",
+          "image": "Sur la même IP, le port dit si c'est pour Firefox ou pour Spotify.",
+          "en": "Layer 4: Transport"
+        }
+      ],
+      "piege": "3 = la bonne machine, n'importe où dans le monde (IP). 4 = le bon programme sur cette machine (port). « Naviguer d'un réseau à l'autre », c'est la 3, pas la 4."
+    },
+    {
+      "id": "osi-haut",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Modèle OSI",
+          "phrase": "Un modèle (pas un protocole) en 7 couches : chaque couche a un rôle et s'appuie sur celle du dessous. Sert de langage commun pour dépanner, et permet aux fabricants de ne concevoir que leur étage.",
+          "image": "Un immeuble de 7 étages : si le 3ᵉ s'effondre, tout ce qui est au-dessus tombe.",
+          "en": "OSI model"
+        },
+        {
+          "mot": "Couche 5 : Session",
+          "phrase": "Ouvrir, garder et fermer le dialogue entre deux machines.",
+          "image": "Décrocher, rester en ligne, raccrocher.",
+          "en": "Layer 5: Session"
+        },
+        {
+          "mot": "Couche 6 : Présentation",
+          "phrase": "Le traducteur : mettre les données dans un format commun et les chiffrer (TLS, le chiffrement de HTTPS).",
+          "image": "Traduire la lettre et la mettre sous scellé.",
+          "en": "Layer 6: Presentation"
+        },
+        {
+          "mot": "Couche 7 : Application",
+          "phrase": "Les protocoles des logiciels : là où le programme formule sa demande et reçoit la réponse. Exemples : HTTP, DNS, mail.",
+          "image": "Ce que tu écris dans la lettre : « je veux la page picard.fr ».",
+          "en": "Layer 7: Application"
+        }
+      ],
+      "piege": "6 = sous quelle forme et sous cadenas (format, chiffrement TLS). 7 = qu'est-ce qu'on demande (HTTP, DNS). La 6 n'a rien à voir avec l'affichage. Moyen mnémotechnique de 1 à 7 : « Pour Le Réseau, Tout Se Passe Automatiquement »."
+    },
+    {
+      "id": "netstat-etats",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "netstat -an",
+          "phrase": "Commande Windows qui liste les connexions et les ports de la machine (-a : toutes, y compris en écoute ; -n : en chiffres). Avec | findstr \":8443\" on ne garde que les lignes de ce port.",
+          "image": "Le tableau des lignes téléphoniques d'un standard : qui attend un appel, qui est en ligne.",
+          "en": "netstat"
+        },
+        {
+          "mot": "LISTENING",
+          "phrase": "Un programme attend des clients sur ce port : le service est ouvert.",
+          "image": "Le vendeur derrière son comptoir, boutique ouverte.",
+          "en": "Listening"
+        },
+        {
+          "mot": "ESTABLISHED",
+          "phrase": "Une conversation est en cours avec une autre machine.",
+          "image": "Le client est au comptoir, on se parle.",
+          "en": "Established"
+        },
+        {
+          "mot": "RST (connexion refusée)",
+          "phrase": "Réponse immédiate d'un serveur quand rien n'écoute sur le port demandé. Un pare-feu qui jette, lui, ne répond rien (silence, délai dépassé).",
+          "image": "Frapper à la porte et entendre « fermé ! », au lieu de n'entendre rien du tout.",
+          "en": "Reset (connection refused)"
+        }
+      ],
+      "piege": "Pas de ligne LISTENING sur le port = aucun service n'écoute = « connexion refusée ». Silence total = plutôt un pare-feu."
+    },
+    {
+      "id": "web-cache",
+      "theme": "Sécurité",
+      "items": [
+        {
+          "mot": "301 (redirection)",
+          "phrase": "Le serveur répond : « la page a déménagé, va à cette adresse ». Exemple : /admin → /admin/.",
+          "image": "Le panneau « nous avons déménagé » sur la vitrine.",
+          "en": "301 Moved Permanently"
+        },
+        {
+          "mot": "Caché ≠ protégé",
+          "phrase": "Une page sans lien qui y mène existe toujours : quiconque tape son adresse l'ouvre. Seule une vraie protection (mot de passe, MFA, accès réservé) protège.",
+          "image": "Le placard sans étiquette dans le couloir : il s'ouvre quand même si on tourne la poignée.",
+          "en": "Security through obscurity"
+        },
+        {
+          "mot": "Fichier .env",
+          "phrase": "Fichier de réglages que le code du site lit tout seul (identifiants de base de données, mots de passe). Il ne doit jamais être dans un dossier public.",
+          "image": "Le carnet des codes du magasin laissé sur le comptoir.",
+          "en": ".env file"
+        },
+        {
+          "mot": "Brute-force de répertoires",
+          "phrase": "Un outil (Gobuster) essaie des milliers de noms de pages d'une liste (attaque par dictionnaire) et garde ceux que le serveur ne répond pas en 404. Seulement avec autorisation (article 323-1).",
+          "image": "Essayer toutes les portes du couloir avec la liste des noms les plus courants.",
+          "en": "Directory brute-forcing"
+        }
+      ],
+      "piege": "Un 403 confirme qu'il y a quelque chose de protégé : c'est une cible pour un attaquant. 301 = déménagé ; 403 = existe mais interdit ; 404 = rien ici. Et c'est toujours le serveur qui répond."
     }
   ],
   "questions": [
@@ -7610,6 +7734,274 @@
       ],
       "bonne": 0,
       "pourquoi": "Un code HTTP vient toujours du serveur web : il a bien reçu la requête. 403 = interdit, 404 = introuvable. (Rappel incomplet à l'E3.)"
+    },
+    {
+      "id": "q409",
+      "paire": "osi-bas",
+      "type": "ordre",
+      "q": "Remets les couches du modèle OSI dans l'ordre, de la 1 à la 7.",
+      "etapes": [
+        "Physique",
+        "Liaison",
+        "Réseau",
+        "Transport",
+        "Session",
+        "Présentation",
+        "Application"
+      ],
+      "pourquoi": "De 1 à 7 : « Pour Le Réseau, Tout Se Passe Automatiquement ». Chaque couche s'appuie sur celle du dessous."
+    },
+    {
+      "id": "q410",
+      "paire": "osi-bas",
+      "type": "associer",
+      "q": "Relie chaque panne à la couche OSI où elle se trouve.",
+      "couples": [
+        [
+          "Câble débranché",
+          "1 Physique"
+        ],
+        [
+          "Switch qui ne connaît pas la MAC",
+          "2 Liaison"
+        ],
+        [
+          "Mauvaise passerelle sur le PC",
+          "3 Réseau"
+        ],
+        [
+          "Port 443 bloqué",
+          "4 Transport"
+        ]
+      ],
+      "pourquoi": "On dépanne du bas vers le haut : un étage cassé fait tomber tout ce qui est au-dessus."
+    },
+    {
+      "id": "q411",
+      "paire": "osi-bas",
+      "q": "Firefox et Spotify tournent sur ton PC, à la même adresse IP. Qui envoie la page à Firefox et la musique à Spotify ?",
+      "choix": [
+        "La couche 3, grâce à l'adresse IP",
+        "La couche 4, grâce au numéro de port",
+        "La couche 2, grâce à l'adresse MAC",
+        "La couche 7, grâce au protocole HTTP"
+      ],
+      "bonne": 1,
+      "pourquoi": "La couche 3 a fini son travail dès que les paquets arrivent à la bonne machine. Le port (couche 4) choisit le bon programme."
+    },
+    {
+      "id": "q412",
+      "paire": "osi-bas",
+      "type": "erreur",
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "La couche 4, Transport,",
+        "choisit le chemin d'un réseau à l'autre",
+        "en utilisant TCP ou UDP."
+      ],
+      "faux": 1,
+      "pourquoi": "Choisir le chemin d'un réseau à l'autre, c'est la couche 3 (routage, IP). La couche 4 livre au bon programme grâce au port."
+    },
+    {
+      "id": "q413",
+      "paire": "osi-bas",
+      "type": "saisie",
+      "q": "Voyant allumé, ping de la passerelle et du serveur OK, mais « connexion refusée sur le port 8443 ». Numéro de la couche OSI en panne ?",
+      "reponses": [
+        "4",
+        "couche 4"
+      ],
+      "pourquoi": "Les couches 1 à 3 sont prouvées par le voyant et les pings. Un port qui refuse, c'est la couche 4 (Transport)."
+    },
+    {
+      "id": "q414",
+      "paire": "osi-haut",
+      "q": "Le chiffrement de HTTPS (TLS), c'est quelle couche du modèle OSI ?",
+      "choix": [
+        "La couche 7, Application",
+        "La couche 6, Présentation",
+        "La couche 4, Transport",
+        "La couche 5, Session"
+      ],
+      "bonne": 1,
+      "pourquoi": "La 6 est le traducteur : format commun et chiffrement. La 7 formule la demande (HTTP)."
+    },
+    {
+      "id": "q415",
+      "paire": "osi-haut",
+      "q": "Le modèle OSI, c'est…",
+      "choix": [
+        "Un protocole qui transporte les données d'un PC à l'autre",
+        "Un modèle en 7 couches, langage commun pour dépanner",
+        "Un logiciel qui range chaque paquet dans son étage"
+      ],
+      "bonne": 1,
+      "pourquoi": "OSI est un modèle, pas un protocole. Les protocoles (IP, TCP, HTTP) sont les vraies règles, qu'on range dans ses étages."
+    },
+    {
+      "id": "q416",
+      "paire": "osi-haut",
+      "type": "associer",
+      "q": "Relie chaque couche à son rôle.",
+      "couples": [
+        [
+          "5 Session",
+          "Ouvrir, garder, fermer le dialogue"
+        ],
+        [
+          "6 Présentation",
+          "Format commun et chiffrement"
+        ],
+        [
+          "7 Application",
+          "La demande du logiciel (HTTP, DNS)"
+        ]
+      ],
+      "pourquoi": "La 6 n'affiche rien : elle traduit et chiffre. C'est la 7 qui porte la demande du logiciel."
+    },
+    {
+      "id": "q417",
+      "paire": "osi-bas",
+      "lang": "en",
+      "q": "At which OSI layer does a router mainly work?",
+      "choix": [
+        "Layer 2, Data Link",
+        "Layer 3, Network",
+        "Layer 4, Transport",
+        "Layer 7, Application"
+      ],
+      "bonne": 1,
+      "pourquoi": "A router forwards packets between networks using IP addresses: Layer 3 (Network). A switch works at Layer 2."
+    },
+    {
+      "id": "q418",
+      "paire": "netstat-etats",
+      "type": "terminal",
+      "invite": "C:\\Users\\admin>",
+      "q": "Sur le serveur Windows, tu veux voir si un programme écoute sur le port 8443 (toutes les connexions, en chiffres, filtrées sur ce port).",
+      "reponses": [
+        "netstat -an | findstr :8443",
+        "netstat -an | findstr \":8443\"",
+        "netstat -an|findstr :8443",
+        "netstat -an|findstr \":8443\"",
+        "netstat -an | findstr 8443",
+        "netstat -an | findstr \"8443\"",
+        "netstat -ano | findstr :8443"
+      ],
+      "sortie": "  TCP    0.0.0.0:8443           0.0.0.0:0              LISTENING",
+      "pourquoi": "netstat -an liste tout en chiffres, findstr garde les lignes du port. LISTENING : un service attend des clients sur 8443."
+    },
+    {
+      "id": "q419",
+      "paire": "netstat-etats",
+      "q": "Dans netstat, une ligne se termine par LISTENING. Cela veut dire…",
+      "choix": [
+        "Un programme attend des clients sur ce port",
+        "Une conversation est en cours avec un client",
+        "Le port est bloqué par le pare-feu Windows"
+      ],
+      "bonne": 0,
+      "pourquoi": "LISTENING = en écoute, le service est ouvert. ESTABLISHED = une conversation en cours. netstat ne montre pas le pare-feu."
+    },
+    {
+      "id": "q420",
+      "paire": "syn-ack",
+      "type": "erreur",
+      "q": "Touche le morceau faux de ce diagnostic.",
+      "texte": [
+        "Le PC envoie le SYN vers le port 443,",
+        "mais le ACK du serveur ne revient jamais :",
+        "le port est sans doute bloqué."
+      ],
+      "faux": 1,
+      "pourquoi": "Ce qui ne revient pas, c'est le SYN-ACK. Le ACK final vient du PC : il ne peut pas « revenir »."
+    },
+    {
+      "id": "q421",
+      "paire": "web-cache",
+      "type": "associer",
+      "q": "Gobuster affiche ces codes. Relie chacun à ce que dit le serveur.",
+      "couples": [
+        [
+          "200",
+          "Voilà la page"
+        ],
+        [
+          "301",
+          "Elle a déménagé, va là-bas"
+        ],
+        [
+          "403",
+          "Elle existe, mais c'est interdit"
+        ],
+        [
+          "404",
+          "Rien ici"
+        ]
+      ],
+      "pourquoi": "C'est toujours le serveur qui répond. Gobuster cache les 404 : ils ne disent rien d'utile."
+    },
+    {
+      "id": "q422",
+      "paire": "web-cache",
+      "q": "Pourquoi un 403 intéresse-t-il un attaquant plus qu'un 404 ?",
+      "choix": [
+        "Il confirme qu'il existe quelque chose de protégé",
+        "Il montre que le serveur va bientôt tomber en panne",
+        "Il donne l'adresse où la page a été déplacée"
+      ],
+      "bonne": 0,
+      "pourquoi": "403 = la ressource existe mais l'accès est interdit. L'adresse de déménagement, c'est le 301."
+    },
+    {
+      "id": "q423",
+      "paire": "web-cache",
+      "type": "erreur",
+      "q": "Touche le morceau faux de ce conseil donné à un client.",
+      "texte": [
+        "Votre page d'administration n'a aucun lien qui y mène,",
+        "donc personne ne pourra la trouver :",
+        "pas besoin de mot de passe fort."
+      ],
+      "faux": 1,
+      "pourquoi": "Caché ≠ protégé : un outil comme Gobuster essaie des milliers de noms. Seule une vraie protection protège (mot de passe fort, MFA, accès réservé)."
+    },
+    {
+      "id": "q424",
+      "paire": "masque-decimal",
+      "type": "erreur",
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "255.255.255.208 n'est pas un masque valide",
+        "parce que 208 n'est pas un multiple de 32."
+      ],
+      "faux": 1,
+      "pourquoi": "La règle : des 1 collés à gauche, sans trou. 208 = 1101 0000, il y a un trou. Contre-exemple : 240 n'est pas un multiple de 32 et pourtant .240 est valide (/28)."
+    },
+    {
+      "id": "q425",
+      "paire": "tcp-udp",
+      "q": "Le DNS répond « en UDP ». UDP, c'est…",
+      "choix": [
+        "Un numéro de port, comme 53",
+        "Un protocole de transport (couche 4)",
+        "Un protocole d'application (couche 7)"
+      ],
+      "bonne": 1,
+      "pourquoi": "UDP est un protocole de transport. Le DNS l'utilise et écoute sur le port 53 : protocole et port sont deux choses différentes."
+    },
+    {
+      "id": "q426",
+      "paire": "routage-nat-ip",
+      "type": "saisie",
+      "q": "Après un routeur sans NAT, la MAC source de la trame est celle de… (deux mots : l'interface de ?)",
+      "reponses": [
+        "sortie",
+        "l'interface de sortie",
+        "interface de sortie",
+        "de sortie"
+      ],
+      "pourquoi": "À chaque saut, le routeur fabrique une nouvelle trame : MAC source = sa propre interface de sortie, MAC destination = le prochain saut. Les IP ne changent pas."
     }
   ],
   "entretien": [
@@ -7840,6 +8232,20 @@
         "Expliquer le DORA en une phrase"
       ],
       "modele": "Une adresse en 169.254 veut dire que le PC s'est donné une adresse tout seul, faute de réponse d'un serveur DHCP. Je vérifie d'abord le lien (câble branché, voyant, bon Wi-Fi), puis si le serveur DHCP ou la box fonctionne, par exemple en regardant si les autres postes ont une adresse. Une fois réparé, je lance ipconfig /renew : le PC refait le DORA (Discover, Offer, Request, Acknowledge) et doit recevoir une adresse de la bonne plage. Je ne perds pas de temps sur le DNS : sans adresse valide, le problème est en dessous."
+    },
+    {
+      "id": "o18",
+      "partie": "Réseau",
+      "duree": 60,
+      "q": "Expliquez le modèle OSI à quelqu'un qui ne le connaît pas, et dites à quoi il vous sert au quotidien.",
+      "points": [
+        "Un modèle (pas un protocole) en 7 couches, chacune s'appuie sur celle du dessous",
+        "Citer les couches 1 à 4 et 7 avec un exemple (câble, MAC/switch, IP/routeur, TCP-UDP/port, HTTP-DNS)",
+        "Usage 1 : langage commun de dépannage (« c'est la couche 3 »)",
+        "Usage 2 : chaque fabricant ne conçoit que son étage, tout fonctionne ensemble",
+        "Un exemple de dépannage du bas vers le haut"
+      ],
+      "modele": "Le modèle OSI découpe une communication réseau en 7 couches, de la 1, physique (le câble), à la 7, application (HTTP, DNS). Chaque couche rend un service à celle du dessus : si une couche est cassée, tout ce qui est au-dessus tombe. Je m'en sers d'abord pour dépanner du bas vers le haut : le voyant pour la couche 1, le ping de la passerelle pour les couches 2 et 3, puis le port pour la 4, et enfin l'application. Il sert aussi de langage commun : dire « c'est un problème de couche 3 » suffit à un collègue pour regarder l'IP, le masque et la passerelle. Enfin, il permet aux fabricants de ne concevoir que leur étage, ce qui fait fonctionner ensemble du matériel de marques différentes."
     }
   ]
 }
