@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
+  "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ dossier (paire, facultatif) : le sous-dossier où la paire est rangée dans son thème, sur l’accueil (test ciblé) ; sans dossier, la paire est rangée directement dans le thème. Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
   "maj": "2026-12-09",
   "paires": [
     {
@@ -86,6 +86,7 @@
     {
       "id": "masque-passerelle",
       "theme": "Réseau",
+      "dossier": "Adressage IP",
       "items": [
         {
           "mot": "Masque",
@@ -105,6 +106,7 @@
     {
       "id": "ip-privee-publique",
       "theme": "Réseau",
+      "dossier": "Adressage IP",
       "items": [
         {
           "mot": "IP privée",
@@ -130,6 +132,7 @@
     {
       "id": "nat-sens",
       "theme": "Réseau",
+      "dossier": "Routage, NAT et ARP",
       "items": [
         {
           "mot": "NAT à l'aller",
@@ -155,6 +158,7 @@
     {
       "id": "ports",
       "theme": "Réseau",
+      "dossier": "Ports, TCP et UDP",
       "items": [
         {
           "mot": "Port serveur",
@@ -186,6 +190,7 @@
     {
       "id": "dns-port",
       "theme": "Réseau",
+      "dossier": "DNS",
       "items": [
         {
           "mot": "DNS",
@@ -205,6 +210,7 @@
     {
       "id": "resolveur-autorite",
       "theme": "Réseau",
+      "dossier": "DNS",
       "items": [
         {
           "mot": "Résolveur",
@@ -224,6 +230,7 @@
     {
       "id": "tcp-udp",
       "theme": "Réseau",
+      "dossier": "Ports, TCP et UDP",
       "items": [
         {
           "mot": "TCP",
@@ -243,6 +250,7 @@
     {
       "id": "fiable-securise",
       "theme": "Sécurité",
+      "dossier": "Défenses et bonnes pratiques",
       "items": [
         {
           "mot": "Fiable",
@@ -300,6 +308,7 @@
     {
       "id": "scan",
       "theme": "Sécurité",
+      "dossier": "Attaques et reconnaissance",
       "items": [
         {
           "mot": "Énumération (scan)",
@@ -357,6 +366,7 @@
     {
       "id": "reseau-abonnement",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Réseau (en informatique)",
@@ -376,6 +386,7 @@
     {
       "id": "switch-routeur",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Switch",
@@ -395,6 +406,7 @@
     {
       "id": "modem-routeur",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Routeur",
@@ -414,6 +426,7 @@
     {
       "id": "adresse-masque",
       "theme": "Réseau",
+      "dossier": "Adressage IP",
       "items": [
         {
           "mot": "Adresse IP",
@@ -433,6 +446,7 @@
     {
       "id": "passerelle-faces",
       "theme": "Réseau",
+      "dossier": "Adressage IP",
       "items": [
         {
           "mot": "Adresse privée du routeur (côté réseau local)",
@@ -452,6 +466,7 @@
     {
       "id": "recevoir-repondre",
       "theme": "Réseau",
+      "dossier": "Routage, NAT et ARP",
       "items": [
         {
           "mot": "Recevoir (sans passerelle)",
@@ -471,6 +486,7 @@
     {
       "id": "box-routeur",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Box (Wireless Router dans Packet Tracer)",
@@ -490,6 +506,7 @@
     {
       "id": "arp-icmp",
       "theme": "Réseau",
+      "dossier": "Routage, NAT et ARP",
       "items": [
         {
           "mot": "ARP",
@@ -540,6 +557,7 @@
     {
       "id": "decide-livre",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Le PC (il décide)",
@@ -559,6 +577,7 @@
     {
       "id": "ip-mac",
       "theme": "Réseau",
+      "dossier": "Adressage IP",
       "items": [
         {
           "mot": "Adresse IP",
@@ -596,6 +615,7 @@
     {
       "id": "internet-web",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Internet",
@@ -615,6 +635,7 @@
     {
       "id": "ping-service",
       "theme": "Réseau",
+      "dossier": "Dépannage et Packet Tracer",
       "items": [
         {
           "mot": "Le ping répond",
@@ -721,6 +742,7 @@
     {
       "id": "switch-couches",
       "theme": "Réseau",
+      "dossier": "Matériel et équipements",
       "items": [
         {
           "mot": "Switch couche 2",
@@ -758,6 +780,7 @@
     {
       "id": "syn-ack",
       "theme": "Réseau",
+      "dossier": "Ports, TCP et UDP",
       "items": [
         {
           "mot": "SYN",
@@ -802,6 +825,7 @@
     {
       "id": "ssh-telnet",
       "theme": "Réseau",
+      "dossier": "Ports, TCP et UDP",
       "items": [
         {
           "mot": "SSH (port 22)",
@@ -827,6 +851,7 @@
     {
       "id": "domaine-www",
       "theme": "Réseau",
+      "dossier": "DNS",
       "items": [
         {
           "mot": "picard.fr",
@@ -846,6 +871,7 @@
     {
       "id": "route-dns",
       "theme": "Réseau",
+      "dossier": "DNS",
       "items": [
         {
           "mot": "ping 8.8.8.8 échoue",
@@ -865,6 +891,7 @@
     {
       "id": "case-passerelle-dns",
       "theme": "Réseau",
+      "dossier": "DNS",
       "items": [
         {
           "mot": "Default Gateway (passerelle)",
@@ -921,6 +948,7 @@
     {
       "id": "moindre-privilege",
       "theme": "Sécurité",
+      "dossier": "Défenses et bonnes pratiques",
       "items": [
         {
           "mot": "Compte administrateur",
@@ -952,6 +980,7 @@
     {
       "id": "voyant-ip",
       "theme": "Réseau",
+      "dossier": "Dépannage et Packet Tracer",
       "items": [
         {
           "mot": "Voyant rouge",
@@ -983,6 +1012,7 @@
     {
       "id": "temoin-reparer",
       "theme": "Réseau",
+      "dossier": "Dépannage et Packet Tracer",
       "items": [
         {
           "mot": "PC témoin",
@@ -1144,6 +1174,7 @@
     {
       "id": "proprietaire-destinataire",
       "theme": "Réseau",
+      "dossier": "Routage, NAT et ARP",
       "items": [
         {
           "mot": "Destinataire de la trame",
@@ -1169,6 +1200,7 @@
     {
       "id": "inbound-outbound",
       "theme": "Réseau",
+      "dossier": "Dépannage et Packet Tracer",
       "items": [
         {
           "mot": "Inbound PDU",
@@ -1194,6 +1226,7 @@
     {
       "id": "dhcp-client-serveur",
       "theme": "Réseau",
+      "dossier": "DHCP",
       "items": [
         {
           "mot": "Client DHCP",
@@ -1225,6 +1258,7 @@
     {
       "id": "dhcp-adresses",
       "theme": "Réseau",
+      "dossier": "DHCP",
       "items": [
         {
           "mot": "0.0.0.0",
@@ -1256,6 +1290,7 @@
     {
       "id": "bail-portail",
       "theme": "Réseau",
+      "dossier": "DHCP",
       "items": [
         {
           "mot": "Bail DHCP",
@@ -1325,6 +1360,7 @@
     {
       "id": "attaques-lan",
       "theme": "Sécurité",
+      "dossier": "Attaques et reconnaissance",
       "items": [
         {
           "mot": "Faux serveur DHCP",
@@ -1356,6 +1392,7 @@
     {
       "id": "defenses-lan",
       "theme": "Sécurité",
+      "dossier": "Défenses et bonnes pratiques",
       "items": [
         {
           "mot": "DHCP snooping",
@@ -1387,6 +1424,7 @@
     {
       "id": "ip-fixe",
       "theme": "Réseau",
+      "dossier": "DHCP",
       "items": [
         {
           "mot": "IP statique",
@@ -1406,6 +1444,7 @@
     {
       "id": "lien-apipa",
       "theme": "Réseau",
+      "dossier": "DHCP",
       "items": [
         {
           "mot": "Média déconnecté",
@@ -1425,6 +1464,7 @@
     {
       "id": "certificat",
       "theme": "Sécurité",
+      "dossier": "Défenses et bonnes pratiques",
       "items": [
         {
           "mot": "Certificat",
@@ -1487,6 +1527,7 @@
     {
       "id": "routage-nat-ip",
       "theme": "Réseau",
+      "dossier": "Routage, NAT et ARP",
       "items": [
         {
           "mot": "Routage",
@@ -1568,6 +1609,7 @@
     {
       "id": "ip-fixe-dhcp",
       "theme": "Réseau",
+      "dossier": "DHCP",
       "items": [
         {
           "mot": "IP fixe",
@@ -1587,6 +1629,7 @@
     {
       "id": "sous-reseaux",
       "theme": "Réseau",
+      "dossier": "Sous-réseaux et calculs",
       "items": [
         {
           "mot": "Partie réseau / partie machine",
@@ -1685,6 +1728,7 @@
     {
       "id": "soc-journaux",
       "theme": "Sécurité",
+      "dossier": "Défenses et bonnes pratiques",
       "items": [
         {
           "mot": "Observateur d'événements",
@@ -1710,6 +1754,7 @@
     {
       "id": "mots-de-passe",
       "theme": "Sécurité",
+      "dossier": "Attaques et reconnaissance",
       "items": [
         {
           "mot": "Credential stuffing (bourrage d'identifiants)",
@@ -1771,6 +1816,7 @@
     {
       "id": "plan-adressage",
       "theme": "Réseau",
+      "dossier": "Sous-réseaux et calculs",
       "items": [
         {
           "mot": "Calcul inverse",
@@ -1857,6 +1903,7 @@
     {
       "id": "osint",
       "theme": "Sécurité",
+      "dossier": "Attaques et reconnaissance",
       "items": [
         {
           "mot": "OSINT",
@@ -1931,6 +1978,7 @@
     {
       "id": "masque-decimal",
       "theme": "Réseau",
+      "dossier": "Sous-réseaux et calculs",
       "items": [
         {
           "mot": "Masque en décimal = 256 − taille du bloc",
@@ -1962,6 +2010,7 @@
     {
       "id": "cisco-console",
       "theme": "Réseau",
+      "dossier": "Dépannage et Packet Tracer",
       "items": [
         {
           "mot": "enable",
@@ -2018,6 +2067,7 @@
     {
       "id": "osi-bas",
       "theme": "Réseau",
+      "dossier": "Modèles OSI et TCP/IP",
       "items": [
         {
           "mot": "Couche 1 : Physique",
@@ -2049,6 +2099,7 @@
     {
       "id": "osi-haut",
       "theme": "Réseau",
+      "dossier": "Modèles OSI et TCP/IP",
       "items": [
         {
           "mot": "Modèle OSI",
@@ -2080,6 +2131,7 @@
     {
       "id": "netstat-etats",
       "theme": "Réseau",
+      "dossier": "Ports, TCP et UDP",
       "items": [
         {
           "mot": "netstat -an",
@@ -2111,6 +2163,7 @@
     {
       "id": "web-cache",
       "theme": "Sécurité",
+      "dossier": "Attaques et reconnaissance",
       "items": [
         {
           "mot": "301 (redirection)",
@@ -2142,6 +2195,7 @@
     {
       "id": "encapsulation",
       "theme": "Réseau",
+      "dossier": "Modèles OSI et TCP/IP",
       "items": [
         {
           "mot": "Encapsulation",
@@ -2167,6 +2221,7 @@
     {
       "id": "modele-tcpip",
       "theme": "Réseau",
+      "dossier": "Modèles OSI et TCP/IP",
       "items": [
         {
           "mot": "Modèle TCP/IP",
@@ -2186,6 +2241,7 @@
     {
       "id": "classes-ip",
       "theme": "Réseau",
+      "dossier": "Adressage IP",
       "items": [
         {
           "mot": "Classes A, B, C",
