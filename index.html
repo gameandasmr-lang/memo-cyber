@@ -1504,7 +1504,7 @@ function demarrer(bonus) {
 
 // Explications écrites (règle d'Arnaud, 27/11/2026) : le Mémo est un Duolingo rapide, les explications longues se font en cours.
 // Au plus MAX_EXPLIQUE explication(s) par session ; les autres sont remplacées par des questions rapides (leur carte ne bouge pas, elles reviendront).
-const MAX_EXPLIQUE = 1;
+const MAX_EXPLIQUE = 0; // 09/12/2026 : plus aucune question à rédiger (demande d'Arnaud), elles passent à l'oral en séance
 function limiterExplications(liste, mode) {
   let vues = 0; const garde = []; let manque = 0;
   for (const x of liste) { if ((x.type || "qcm") === "explique" && ++vues > MAX_EXPLIQUE) manque++; else garde.push(x); }

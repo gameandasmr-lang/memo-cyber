@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-12-08",
+  "maj": "2026-12-09",
   "paires": [
     {
       "id": "http-html",
@@ -17,6 +17,12 @@
           "phrase": "Le document que le serveur renvoie. Il décrit la page : titres, textes, boutons.",
           "image": "L'assiette qui arrive sur ta table.",
           "en": "HTML (HyperText Markup Language)"
+        },
+        {
+          "mot": "304 Not Modified",
+          "phrase": "« Tu l'as déjà en cache » : une réponse HTTP sans le HTML. Ctrl+Maj+R recharge sans le cache et donne un 200.",
+          "image": "Une enveloppe vide : la lettre, tu l'as déjà.",
+          "en": "304 Not Modified"
         }
       ],
       "piege": "HTTP n'est pas « la requête » : la réponse aussi est du HTTP. Le « 200 OK » en première ligne, c'est du HTTP."
@@ -167,6 +173,12 @@
           "phrase": "Le DHCP, en UDP : 67 côté serveur, 68 côté client (fixe lui aussi, pour recevoir les réponses en diffusion).",
           "image": "Le guichet 67 de l'accueil, et la boîte 68 de chaque nouveau client.",
           "en": "DHCP ports (67 server, 68 client)"
+        },
+        {
+          "mot": "Port éphémère",
+          "phrase": "Le port client tiré au hasard par le PC pour chaque connexion (ex. 37806). À l'aller c'est la source, au retour la destination.",
+          "image": "Le ticket qu'on prend au guichet : un nouveau à chaque passage.",
+          "en": "Ephemeral port"
         }
       ],
       "piege": "3 onglets vers le même site = 3 ports différents de mon côté, sur la même machine."
@@ -758,6 +770,12 @@
           "en": "acknowledgement",
           "phrase": "Un « oui, bien reçu ». Le serveur le met dans son SYN-ACK, le PC l'envoie en dernier.",
           "image": "Au téléphone : « Oui, je t'entends. »"
+        },
+        {
+          "mot": "Numéro de séquence",
+          "phrase": "Le numéro de chaque segment TCP. Sans ACK pour ce numéro, l'émetteur renvoie seulement ce segment-là, pas tout le fichier.",
+          "image": "Des cartons numérotés : il manque le n° 7, on renvoie seulement le 7.",
+          "en": "Sequence number"
         }
       ],
       "piege": "SYN = une question, ACK = un oui. Ordre : SYN (PC) → SYN-ACK (serveur : oui + question) → ACK (PC : oui). Le GET part APRÈS, tout seul : il n'est pas dans la poignée de main."
@@ -796,6 +814,12 @@
           "en": "teletype network",
           "phrase": "L'ancêtre : la même chose, mais tout passe EN CLAIR, mots de passe compris.",
           "image": "Un coup de fil sur haut-parleur, dans un couloir plein de monde."
+        },
+        {
+          "mot": "RDP (port 3389)",
+          "phrase": "Le bureau à distance de Windows, sur TCP 3389. Exposé sur Internet, c'est une porte d'entrée des rançongiciels : on passe par un VPN.",
+          "image": "Prendre la souris et l'écran d'un PC à distance.",
+          "en": "Remote Desktop Protocol"
         }
       ],
       "piege": "La rue des anciens outils : 20-21 FTP, 22 SSH, 23 Telnet. SSH a pris le 22, juste avant Telnet qu'il remplace. Et le DNS, c'est 53 (pas 20, qui est FTP)."
@@ -2114,6 +2138,69 @@
         }
       ],
       "piege": "Un 403 confirme qu'il y a quelque chose de protégé : c'est une cible pour un attaquant. 301 = déménagé ; 403 = existe mais interdit ; 404 = rien ici. Et c'est toujours le serveur qui répond."
+    },
+    {
+      "id": "encapsulation",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Encapsulation",
+          "phrase": "À l'envoi, chaque couche colle son en-tête devant les données ; à la réception, chaque couche lit et retire le sien, puis passe le reste sans l'ouvrir.",
+          "image": "Des cartons emboîtés : chaque service colle son étiquette, et ne lit que la sienne à l'arrivée.",
+          "en": "Encapsulation"
+        },
+        {
+          "mot": "Segment",
+          "phrase": "L'unité de la couche 4 : les données + l'en-tête TCP ou UDP (ports source et destination).",
+          "image": "Le carton avec l'étiquette du guichet (le port).",
+          "en": "Segment"
+        },
+        {
+          "mot": "FCS",
+          "phrase": "Code de contrôle collé à la fin de la trame par la carte réseau. À la réception, même calcul : trame abîmée = jetée en silence. Il détecte, il ne renvoie rien (le renvoi, c'est TCP).",
+          "image": "Le réceptionnaire recompte les cartons : si le compte ne colle pas, il refuse la palette.",
+          "en": "Frame Check Sequence"
+        }
+      ],
+      "piege": "Ordre des colis : Données → Segment → Paquet → Trame → Bits (« Des Sardines Pour Tous Bien »). Le colis ≠ l'adresse écrite dessus : segment ↔ port, paquet ↔ IP, trame ↔ MAC. Chaque couche ne lit que son en-tête : la carte réseau ne lit jamais l'IP."
+    },
+    {
+      "id": "modele-tcpip",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Modèle TCP/IP",
+          "phrase": "Le plan en 4 couches d'Internet (Accès réseau, Internet, Transport, Application). Il contient des dizaines de protocoles : HTTP, DNS, TCP, UDP, IP, ICMP, Ethernet…",
+          "image": "L'album entier, qui porte le nom de sa chanson la plus connue.",
+          "en": "TCP/IP model (Internet protocol suite)"
+        },
+        {
+          "mot": "Protocole TCP",
+          "phrase": "Un seul protocole, de la couche 4 (Transport) : connexion SYN / SYN-ACK / ACK, numéros de séquence, renvoi de ce qui se perd.",
+          "image": "Une seule chanson de l'album.",
+          "en": "TCP (Transmission Control Protocol)"
+        }
+      ],
+      "piege": "Le DNS (UDP) et le ping (ICMP) font partie du modèle TCP/IP sans utiliser le protocole TCP. Le nom vient de 1974, quand un seul programme « TCP » faisait tout ; coupé en TCP + IP en 1978."
+    },
+    {
+      "id": "classes-ip",
+      "theme": "Réseau",
+      "items": [
+        {
+          "mot": "Classes A, B, C",
+          "phrase": "Ancien découpage fixe des IPv4 selon le 1er nombre : A 1-126 (/8), B 128-191 (/16), C 192-223 (/24) ; D = multicast, E = essais, 127 = boucle locale. Abandonné en 1993.",
+          "image": "Des cartons de trois tailles seulement, même pour ranger cinq objets.",
+          "en": "Classful addressing (classes A, B, C)"
+        },
+        {
+          "mot": "CIDR",
+          "phrase": "Le découpage à la taille voulue, noté /N (depuis 1993) : on n'est plus coincé dans une classe, on gaspille moins d'adresses.",
+          "image": "Des cartons sur mesure.",
+          "en": "CIDR (Classless Inter-Domain Routing)"
+        }
+      ],
+      "piege": "On dit encore « une classe C » pour un /24 par habitude, mais le découpage réel se lit au masque (/N), pas au premier nombre. Niveau Comprendre."
     }
   ],
   "questions": [
@@ -2915,24 +3002,6 @@
       "pourquoi": "L’imprimante est dans son réseau : il lui parle directement. Internet est ailleurs : il faut la passerelle, et il n’en a pas."
     },
     {
-      "id": "q65",
-      "paire": "dns-port",
-      "type": "explique",
-      "niveau": 3,
-      "q": "Explique à un collègue de Picard ce qui se passe entre le moment où tu tapes picard.fr et l’affichage de la page.",
-      "modele": "1) Le PC demande au DNS l’adresse IP de picard.fr. 2) Il se connecte au port 443 de cette adresse (https). 3) Le navigateur envoie la demande HTTP « GET / ». 4) Le serveur répond « 200 OK », avec ses en-têtes. 5) Après une ligne vide arrive le corps : le HTML, que le navigateur affiche.",
-      "pourquoi": "Claude relira ton texte dans le bilan."
-    },
-    {
-      "id": "q66",
-      "paire": "masque-passerelle",
-      "type": "explique",
-      "niveau": 3,
-      "q": "Explique avec tes mots à quoi servent le masque et la passerelle, et comment ils travaillent ensemble.",
-      "modele": "Le masque dit quelle partie de l’adresse est le réseau. Le PC compare la partie réseau de la destination avec la sienne : si c’est pareil, il envoie directement ; sinon, il envoie à la passerelle, la porte de sortie (le routeur, la box), qui transmet vers l’autre réseau.",
-      "pourquoi": "Claude relira ton texte dans le bilan."
-    },
-    {
       "id": "q67",
       "paire": "modem-routeur",
       "niveau": 1,
@@ -3160,15 +3229,6 @@
         "rien du tout"
       ],
       "pourquoi": "Sa configuration est en mémoire vive : il faut l’enregistrer (dans Packet Tracer, Config → Settings → NVRAM : Save), sinon elle est perdue."
-    },
-    {
-      "id": "q83",
-      "paire": "switch-routeur",
-      "type": "explique",
-      "niveau": 3,
-      "q": "Explique la différence entre un switch et un routeur, sans utiliser le mot « distribuer ».",
-      "modele": "Le switch transmet les paquets entre les machines d’un même réseau. Le routeur relie des réseaux différents : il a une adresse dans chacun, et fait passer les paquets de l’un à l’autre. Vu depuis un PC, c’est la passerelle.",
-      "pourquoi": "Claude relira ton texte dans le bilan."
     },
     {
       "id": "q84",
@@ -3460,15 +3520,6 @@
       ],
       "bonne": 0,
       "pourquoi": "Il n’y a pas de seuil « au-dessus de 170 » : il y a trois plages exactes à savoir par cœur. 192.212.x.x, par exemple, est publique."
-    },
-    {
-      "id": "q106",
-      "paire": "modem-routeur",
-      "type": "explique",
-      "niveau": 3,
-      "q": "Explique pourquoi, dans la box, le routeur passe avant le modem.",
-      "modele": "D’abord on décide : le routeur (la passerelle) lit les adresses IP et décide que le paquet sort du réseau. Ensuite seulement on traduit pour le câble de la rue : le modem, branché sur la ligne, transforme le paquet en signal pour la fibre ou l’ADSL. C’est la dernière porte de la box.",
-      "pourquoi": "Claude relira ton texte dans le bilan."
     },
     {
       "id": "q107",
@@ -4513,13 +4564,6 @@
       "pourquoi": "nslookup = name server lookup : « consulter un serveur de noms »."
     },
     {
-      "id": "q165",
-      "paire": "commandes-windows",
-      "type": "explique",
-      "q": "Un utilisateur n'a plus Internet, mais ses collègues, oui. Explique ce que tu vérifies, et dans quel ordre.",
-      "modele": "Ses collègues ont Internet : la box, l'accès et le DNS de l'entreprise marchent, donc la panne est de son côté. Je pars du bas : (1) le physique, câble et Wi-Fi ; (2) ipconfig : adresse, masque, passerelle (169.254 = pas d'adresse reçue) ; (3) ping vers sa passerelle, puis 8.8.8.8 : le réseau sans les noms ; (4) nslookup picard.fr : les noms se traduisent-ils ? (5) le service, avec le navigateur ou curl, et je compare avec un collègue. Le premier étage qui échoue, c'est la panne."
-    },
-    {
       "id": "q166",
       "paire": "route-dns",
       "q": "La passerelle répond au ping, mais ping 8.8.8.8 → « Request timed out » 4 fois. Où est la panne ?",
@@ -4557,13 +4601,6 @@
         "ping 9.9.9.9"
       ],
       "pourquoi": "Un ping vers une IP connue : la route seule. ping picard.fr mélangerait la route et le DNS."
-    },
-    {
-      "id": "q169",
-      "paire": "route-dns",
-      "type": "explique",
-      "q": "Pourquoi, à l'étage du réseau, pingue-t-on une adresse IP et jamais un nom ?",
-      "modele": "Une commande ne doit tester qu'un seul étage à la fois. Avec un nom, le PC doit d'abord demander l'adresse au DNS : si ça échoue, je ne sais pas si c'est le DNS ou la route. Avec une IP comme 8.8.8.8, le DNS n'intervient pas : un échec veut dire que la route est coupée, un succès que la route marche et que je peux monter à l'étage des noms."
     },
     {
       "id": "q170",
@@ -4974,14 +5011,6 @@
       "pourquoi": "Panne commune, au-delà de la box (étage réseau). On ne touche pas aux PC. Chez Picard, la box sert aussi les caisses : on prévient avant de redémarrer."
     },
     {
-      "id": "q199",
-      "paire": "box-routeur",
-      "type": "explique",
-      "q": "Explique le trajet de ta demande, de ton téléphone en Wi-Fi jusqu'au serveur de YouTube et retour, appareil par appareil, avec le rôle de chacun.",
-      "modele": "1) Le téléphone compare l'adresse de YouTube avec son masque : autre réseau, donc il envoie à sa passerelle. 2) Par ondes, à la borne Wi-Fi de la box, qui fait entrer la demande dans le réseau local. 3) Le routeur de la box remplace l'adresse privée du téléphone par l'adresse publique de la box (NAT) et l'envoie vers Internet. 4) Le modem traduit le signal pour la ligne (fibre ou cuivre) jusqu'à l'opérateur. 5) Les routeurs d'Internet la font suivre jusqu'au serveur de YouTube. 6) Le serveur répond par le chemin inverse ; la box remet l'adresse privée du téléphone.",
-      "pourquoi": "Claude relira ton texte dans le bilan. Le DNS se fait AVANT ce trajet : il donne seulement l'adresse, jamais la page."
-    },
-    {
       "id": "q200",
       "paire": "nat-sens",
       "q": "Ton téléphone envoie une demande à YouTube. Au passage, le routeur de la box applique le NAT. Que remplace-t-il ?",
@@ -5106,14 +5135,6 @@
       ],
       "bonne": 0,
       "pourquoi": "NAT = Network Address Translation, une traduction faite par le routeur. Un protocole est une règle de conversation entre deux machines (HTTP, DNS). Celui qui donne les adresses, c'est DHCP."
-    },
-    {
-      "id": "q209",
-      "paire": "nat-sens",
-      "type": "explique",
-      "q": "Un collègue de Picard : « Mon téléphone et celui de ma copine sortent sur Internet avec la même adresse, et chacun reçoit quand même ses vidéos. Comment ? » Réponds en trois phrases.",
-      "modele": "1) Le routeur de la box remplace l'adresse privée de chaque téléphone par l'unique adresse publique de la box : c'est le NAT. 2) Il note chaque connexion dans sa table NAT, avec un numéro de port différent. 3) Quand une réponse revient, il lit le port, retrouve le bon téléphone et remet son adresse privée en destination.",
-      "pourquoi": "Trois idées : remplacer (la source), noter (table et port), rendre (la destination au retour). Claude relira ton texte dans le bilan."
     },
     {
       "id": "q210",
@@ -5422,15 +5443,6 @@
       ],
       "faux": 2,
       "pourquoi": "Autre réseau : MAC de destination = celle du routeur (la passerelle), trouvée par ARP. Le switch n’a pas de MAC qu’on vise."
-    },
-    {
-      "id": "q234",
-      "paire": "ip-mac",
-      "type": "explique",
-      "niveau": 3,
-      "q": "PC-Vente1 (192.168.30.10) pingue PC-Stock1 (192.168.40.10) à travers le routeur R1. Explique ce qui change et ce qui ne change pas entre la trame avant R1 et la trame après R1.",
-      "modele": "L’IP de destination ne change pas : 192.168.40.10, le but final (et la source reste 192.168.30.10). La MAC de destination, elle, est le prochain saut : avant R1, c’est la MAC de R1 (Gi0/0), source PC-Vente1 ; après R1, le routeur fabrique une nouvelle trame : source R1 (Gi0/1), destination PC-Stock1. Les switchs n’apparaissent dans aucune adresse.",
-      "pourquoi": "Claude relira ton texte dans le bilan."
     },
     {
       "id": "q235",
@@ -5775,13 +5787,6 @@
       "pourquoi": "Absolute path = starts with /. Relative path = starts from where you are."
     },
     {
-      "id": "q261",
-      "paire": "cloud-types",
-      "type": "explique",
-      "q": "Un boulanger veut garder son logiciel de caisse Windows réglé à la main, sans racheter de serveur. Explique ce que tu lui conseilles, et pourquoi pas un PaaS.",
-      "modele": "IaaS : il loue une VM, y installe son Windows Server et son logiciel, et garde la main sur l’OS (ou paie une infogérance pour qu’on l’administre). Pas de PaaS : la plateforme est la même pour tous, sans session admin ni installateur ; elle ne lance que du code fait pour elle. Penser aussi à une connexion Internet de secours, car les caisses passeront par Internet."
-    },
-    {
       "id": "q262",
       "paire": "dhcp-client-serveur",
       "type": "ordre",
@@ -5854,14 +5859,6 @@
       ],
       "sortie": "   IPv4 Address. . . . . . . . . . : 0.0.0.0",
       "pourquoi": "/release envoie un seul message (Release) au serveur ; le PC repasse à 0.0.0.0. Puis ipconfig /renew relance le DORA. N'oublie pas l'espace avant le /."
-    },
-    {
-      "id": "q268",
-      "paire": "bail-portail",
-      "type": "explique",
-      "q": "À l'hôtel, après avoir tapé ton numéro de chambre, la page affiche « connexion accordée pour 24 h ». Explique ce que le DHCP a fait, et ce que fait cette page.",
-      "modele": "Le DHCP m'a donné mon adresse (avec masque, passerelle et DNS) en silence, dès que je me suis connecté au Wi-Fi, pour la durée d'un bail. La page, c'est le portail captif : il autorise ou bloque l'accès à Internet de mon appareil, ici pendant 24 h. L'adresse d'un côté, l'autorisation d'accès de l'autre.",
-      "pourquoi": "Deux mécanismes distincts, même s'ils ont tous les deux une durée."
     },
     {
       "id": "q269",
@@ -8002,6 +7999,247 @@
         "de sortie"
       ],
       "pourquoi": "À chaque saut, le routeur fabrique une nouvelle trame : MAC source = sa propre interface de sortie, MAC destination = le prochain saut. Les IP ne changent pas."
+    },
+    {
+      "id": "q427",
+      "paire": "syn-ack",
+      "q": "Poignée de main TCP : qui envoie le 3ᵉ message, et lequel ?",
+      "choix": [
+        "Le PC, avec un ACK",
+        "Le PC, avec un SYN",
+        "Le serveur, avec un ACK"
+      ],
+      "bonne": 0,
+      "pourquoi": "SYN (PC) → SYN-ACK (serveur) → ACK (PC) : le PC accuse réception du SYN-ACK. Ton piège du 09/12 : « SYN » répondu trois fois."
+    },
+    {
+      "id": "q428",
+      "paire": "ping-service",
+      "type": "erreur",
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "Le SYN part et reste sans réponse,",
+        "donc le serveur ne répond pas au ping."
+      ],
+      "faux": 1,
+      "pourquoi": "Le ping est un outil qui utilise ICMP (couche 3), pas TCP. Dire : la connexion TCP ne s'établit pas. Un serveur peut répondre au ping et refuser le port 443."
+    },
+    {
+      "id": "q429",
+      "paire": "encapsulation",
+      "type": "ordre",
+      "q": "Remets les colis dans l'ordre de l'encapsulation, de Chrome au câble.",
+      "etapes": [
+        "Données",
+        "Segment",
+        "Paquet",
+        "Trame",
+        "Bits"
+      ],
+      "pourquoi": "« Des Sardines Pour Tous Bien » : données (7-5), segment (4), paquet (3), trame (2), bits (1)."
+    },
+    {
+      "id": "q430",
+      "paire": "encapsulation",
+      "q": "Une trame arrive sur la carte réseau du serveur. Que lit la carte réseau ?",
+      "choix": [
+        "Le FCS et la MAC de destination",
+        "La MAC puis l'IP de destination",
+        "L'IP de destination et le port"
+      ],
+      "bonne": 0,
+      "pourquoi": "Chaque couche ne lit que son en-tête. La carte réseau vérifie le FCS, lit la MAC, puis passe le paquet au noyau, qui lit l'IP. Ton piège du 09/12 : « la couche 2 lit l'IP »."
+    },
+    {
+      "id": "q431",
+      "paire": "encapsulation",
+      "type": "erreur",
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "Grâce au FCS, la carte réseau voit que la trame est abîmée,",
+        "puis elle redemande la trame à l'émetteur."
+      ],
+      "faux": 1,
+      "pourquoi": "La trame abîmée est jetée en silence : la couche 2 ne redemande rien. C'est TCP (couche 4) qui renvoie le segment, faute d'ACK. En UDP, rien n'est renvoyé."
+    },
+    {
+      "id": "q432",
+      "paire": "ports",
+      "type": "saisie",
+      "q": "Le serveur web répond à ton PC, qui avait le port client 37806. Port de DESTINATION du segment de réponse ?",
+      "reponses": [
+        "37806"
+      ],
+      "pourquoi": "La réponse fait le trajet inverse : source 443, destination 37806. Suis la flèche : la destination est celui qui reçoit ce segment-là."
+    },
+    {
+      "id": "q433",
+      "paire": "encapsulation",
+      "type": "associer",
+      "q": "Relie chaque colis à ce qui est écrit dessus.",
+      "couples": [
+        [
+          "Segment",
+          "Ports source et destination"
+        ],
+        [
+          "Paquet",
+          "IP source et destination"
+        ],
+        [
+          "Trame",
+          "MAC source et destination + FCS"
+        ],
+        [
+          "Bits",
+          "Rien : des 0 et des 1 sur le câble"
+        ]
+      ],
+      "pourquoi": "L'unité, c'est le nom du colis ; port, IP, MAC, c'est l'adresse écrite dessus. Ton piège du 09/12 : « port, IP, carte réseau » donnés comme noms d'unités."
+    },
+    {
+      "id": "q434",
+      "paire": "modele-tcpip",
+      "q": "Le ping (ICMP) et le protocole TCP : que dire ?",
+      "choix": [
+        "Le ping est dans le modèle TCP/IP, sans utiliser TCP",
+        "Le ping est hors du modèle TCP/IP, car il est sans TCP",
+        "Le ping est dans le modèle TCP/IP, car il passe par TCP"
+      ],
+      "bonne": 0,
+      "pourquoi": "ICMP est rangé directement dans le paquet IP (couche 3) : ni segment, ni port, ni poignée de main. Il fait pourtant partie du modèle TCP/IP, qui contient bien plus que TCP."
+    },
+    {
+      "id": "q435",
+      "paire": "tcp-udp",
+      "q": "Un lien saturé à 97 % : la visio hache et l'ERP des bons de livraison bloque. Pourquoi l'ERP bloque-t-il ?",
+      "choix": [
+        "TCP renvoie les segments sans ACK, ce qui charge encore le lien",
+        "UDP renvoie les paquets perdus, ce qui charge encore le lien",
+        "TCP est saturé et refuse toutes les nouvelles connexions"
+      ],
+      "bonne": 0,
+      "pourquoi": "C'est le lien qui est saturé, pas TCP. L'ERP est en TCP : il renvoie ce qui se perd. La visio est en UDP : rien n'est renvoyé, d'où les trous dans le son."
+    },
+    {
+      "id": "q436",
+      "paire": "syn-ack",
+      "q": "En TCP, un segment se perd en route. Que renvoie l'émetteur ?",
+      "choix": [
+        "Seulement le segment resté sans ACK",
+        "Tout le fichier, depuis le premier segment",
+        "Rien : le FCS renvoie le segment lui-même"
+      ],
+      "bonne": 0,
+      "pourquoi": "Chaque segment a un numéro de séquence. Sans ACK pour ce numéro, seul ce segment repart. Ton piège du 09/12 : « TCP renvoie le document »."
+    },
+    {
+      "id": "q437",
+      "paire": "ssh-telnet",
+      "type": "saisie",
+      "q": "Le bureau à distance de Windows (RDP) écoute sur quel port TCP ?",
+      "reponses": [
+        "3389"
+      ],
+      "pourquoi": "RDP = TCP 3389. Ton piège du 09/12 : « UDP, port 80 ». Exposé sur Internet, RDP est une porte d'entrée des rançongiciels : on passe par un VPN."
+    },
+    {
+      "id": "q438",
+      "paire": "ssh-telnet",
+      "q": "Un prestataire veut administrer le serveur Linux en Telnet : « on reste en interne ». Ta réponse ?",
+      "choix": [
+        "Refusé, même en interne : SSH sur TCP 22",
+        "Accepté, car le réseau interne est fiable",
+        "Refusé : RDP sur TCP 3389 à la place"
+      ],
+      "bonne": 0,
+      "pourquoi": "Telnet passe tout en clair, même en interne (un appareil pirate branché sur le réseau lirait le mot de passe). SSH chiffre la session. RDP, c'est le bureau à distance de Windows."
+    },
+    {
+      "id": "q439",
+      "paire": "masque-decimal",
+      "type": "erreur",
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "255.255.255.96 est un masque valide,",
+        "parce que 96 = 64 + 32."
+      ],
+      "faux": 0,
+      "pourquoi": "96 = 0110 0000 : le premier bit est à 0, puis il y a des 1. Les 1 doivent former une seule rangée collée à gauche, sans trou. Valides : 128, 192, 224, 240, 248, 252, 254, 255."
+    },
+    {
+      "id": "q440",
+      "paire": "osi-haut",
+      "lang": "en",
+      "q": "At which OSI layer does TLS encryption (the S in HTTPS) belong?",
+      "choix": [
+        "Layer 6, Presentation",
+        "Layer 7, Application",
+        "Layer 5, Session"
+      ],
+      "bonne": 0,
+      "pourquoi": "Layer 6 translates and encrypts (TLS). Layer 7 carries the request itself (HTTP GET). Your 09/12 trap: the Presentation layer was forgotten."
+    },
+    {
+      "id": "q441",
+      "paire": "http-html",
+      "q": "Dans F12 → Network, la page répond « 304 Not Modified ». Que contient la réponse ?",
+      "choix": [
+        "Les en-têtes seulement : la page vient du cache",
+        "Le HTML complet de la page, mis à jour",
+        "Une erreur : la page a été supprimée"
+      ],
+      "bonne": 0,
+      "pourquoi": "304 = « tu l'as déjà en cache » : une enveloppe sans lettre, du HTTP sans HTML. Ctrl+Maj+R recharge sans le cache et donne un 200."
+    },
+    {
+      "id": "q442",
+      "paire": "http-html",
+      "type": "saisie",
+      "q": "Une page affiche « erreur », mais le code est 200. Où lit-on ce code ? (la … de statut)",
+      "reponses": [
+        "ligne",
+        "ligne de statut",
+        "la ligne de statut",
+        "ligne de statut http"
+      ],
+      "pourquoi": "Sur la ligne de statut, la 1re ligne de la réponse HTTP (l'en-tête), pas dans la page. C'est le code qui fait foi."
+    },
+    {
+      "id": "q443",
+      "paire": "hyperviseurs",
+      "q": "Un serveur de PME, sans écran, fait tourner 5 VM en production. Quel hyperviseur ?",
+      "choix": [
+        "Type 1 (bare metal), comme Proxmox",
+        "Type 2, installé sur un Windows",
+        "Aucun : un serveur physique par VM"
+      ],
+      "bonne": 0,
+      "pourquoi": "Type 1 = installé directement sur le matériel : performance, stabilité, moins de surface d'attaque ; géré par une page web. Type 2 (VirtualBox) = tester sur son PC."
+    },
+    {
+      "id": "q444",
+      "paire": "classes-ip",
+      "q": "192.168.1.10 : dans l'ancien système des classes, c'est une adresse de classe…",
+      "choix": [
+        "C (192 à 223, /24)",
+        "B (128 à 191, /16)",
+        "A (1 à 126, /8)"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le 1er nombre donne la classe : A 1-126, B 128-191, C 192-223. Les classes ont été abandonnées en 1993 pour le CIDR, mais le mot « classe C » est resté. Niveau Comprendre."
+    },
+    {
+      "id": "q445",
+      "paire": "classes-ip",
+      "q": "Pourquoi a-t-on abandonné les classes A, B, C en 1993 ?",
+      "choix": [
+        "Elles gaspillaient les adresses : le CIDR coupe sur mesure",
+        "Elles étaient trop lentes : le CIDR accélère le routage",
+        "Elles étaient trop petites : le CIDR passe à IPv6"
+      ],
+      "bonne": 0,
+      "pourquoi": "Une entreprise de 300 machines devait prendre une classe B (65 534 adresses) : énorme gaspillage. Le CIDR (/N) découpe à la taille voulue. IPv6 est une autre histoire."
     }
   ],
   "entretien": [
