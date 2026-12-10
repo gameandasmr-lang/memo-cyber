@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600&display=swap">
 <style>
-/* Mise en page : une appli de poche, une seule colonne de 560px max. En haut la série et l'XP, puis la session du jour (QCM un par un, correction immédiate) et un onglet Lexique avec les paires de mots à ne pas confondre. */
+/* Mise en page : une appli de poche, une seule colonne de 560px max. En haut la série et l'XP, puis les révisions récentes (QCM un par un, correction immédiate) et un onglet Lexique avec les paires de mots à ne pas confondre. */
 :root {
   --bg: #f2f4f9;
   --surface: #ffffff;
@@ -330,10 +330,11 @@ const BOITE_MAX = INTERVALLES.length - 1;
 const BOITE_SUE = 4;   // une question est « sue » à partir de la boîte 4 (revue tous les 8 jours ou plus)
 const TAILLES = [10, 15, 20];   // taille d'une session au choix (10 pour une pause, 20 à la maison) ; le choix est retenu
 const taille = () => TAILLES.includes(etat.taille) ? etat.taille : 20;
-// Places réservées (plan validé par Arnaud le 10/12/2026) : sur 20, 8 nouvelles ou ratées, 8 anciennes en retard, 4 rappels de questions sues.
-// Même proportion sur 10 (4 + 4 + 2) et sur 15 (6 + 6 + 3). Sans cela, les nouvelles questions de chaque séance prenaient toute la place
-// et les anciennes s'accumulaient en retard.
-const places = () => { const n = taille(), nouv = Math.round(n * .4), anc = Math.round(n * .4); return { nouv, anc, rap: n - nouv - anc }; };
+// Places réservées (plan validé par Arnaud le 10/12/2026, revu le 11/12) : sur 20, 8 nouvelles ou ratées, 4 récentes à consolider (boîtes 1-2),
+// 4 anciennes en retard, 4 rappels de questions sues. Même proportion sur 10 (4 + 2 + 2 + 2) et sur 15 (6 + 3 + 3 + 3).
+// But : la session reste centrée sur ce qui vient d'être vu (on oublie le plus vite les premiers jours), avec un peu d'ancien chaque jour ;
+// le gros du stock ancien se vide par le bouton Rattrapage.
+const places = () => { const n = taille(), nouv = Math.round(n * .4), cons = Math.round(n * .2), anc = Math.round(n * .2); return { nouv, cons, anc, rap: n - nouv - cons - anc }; };
 const RETOUR_LONG = 14;   // jours : une ancienne question réussie, sûr de soi, après une si longue absence monte directement en boîte 4
 const CAP_GENERATEUR = 2;   // un générateur (calcul, trame) donne de nouveaux chiffres à chaque fois : c'est un entraînement, il revient au plus tous les 2 jours
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -387,18 +388,23 @@ function tirerPondere(pool, n) {
 function derniereVue() { const vue = {}; for (const e of etat.journal) if (!e.passe) vue[e.q] = e.t; return vue; }
 const joursDepuis = t => t ? (Date.now() - Date.parse(t)) / 864e5 : Infinity;
 
-// Les trois réserves de la session du jour (10/12/2026).
+// Les réserves de la session « Révisions récentes » (10/12/2026, revu le 11/12).
 // 1. Nouvelles ou ratées : boîte 0 (jamais vues, ou ratées la dernière fois) ; les ratées d'abord.
 function nouvellesOuRatees(exclus = new Set()) {
   const qs = aRevoir().filter(q => !exclus.has(q.id) && carte(q.id).boite === 0);
   return [...melanger(qs.filter(q => etat.cartes[q.id])), ...melanger(qs.filter(q => !etat.cartes[q.id]))];
 }
-// 2. Anciennes en retard : déjà réussies au moins une fois (boîte 1 et +) et dues ; les plus en retard d'abord, puis les plus fragiles.
+// 2. Récentes à consolider : réussies une ou deux fois (boîtes 1 et 2) et dues ; la boîte 1 d'abord (le plus fraîchement appris).
+function recentesAConsolider(exclus = new Set()) {
+  return aRevoir().filter(q => !exclus.has(q.id) && carte(q.id).boite >= 1 && carte(q.id).boite <= 2)
+    .sort((a, b) => carte(a.id).boite - carte(b.id).boite || carte(a.id).due.localeCompare(carte(b.id).due));
+}
+// 3. Anciennes en retard : déjà réussies au moins une fois (boîte 1 et +) et dues ; les plus en retard d'abord, puis les plus fragiles (aussi le Rattrapage).
 function anciennesDues(exclus = new Set()) {
   return aRevoir().filter(q => !exclus.has(q.id) && carte(q.id).boite >= 1)
     .sort((a, b) => carte(a.id).due.localeCompare(carte(b.id).due) || carte(a.id).boite - carte(b.id).boite);
 }
-// 3. Rappels : des questions sues (boîte 4 et +), dues ou pas, pour vérifier qu'elles ne s'effacent pas.
+// 4. Rappels : des questions sues (boîte 4 et +), dues ou pas, pour vérifier qu'elles ne s'effacent pas.
 // Plus la dernière fois qu'on l'a vue est ancienne, plus elle a de chances de revenir (jusqu'à 60 jours).
 // S'il n'y a pas assez de questions sues, on complète avec les autres questions pas encore dues.
 function rappels(n, exclus) {
@@ -410,16 +416,20 @@ function rappels(n, exclus) {
   }
   return r;
 }
-// Composition de la session du jour : les places réservées ; une réserve qui manque laisse ses places à l'autre réserve de questions dues,
-// puis aux rappels ; s'il manque encore des rappels, le reste des questions dues complète.
+// Composition d'une session « Révisions récentes » : les places réservées ; une réserve qui manque laisse ses places aux autres réserves
+// de questions dues (dans l'ordre : nouvelles, récentes, anciennes), puis aux rappels ; s'il manque encore des rappels, le reste des dues complète.
+// Relancer la session prend les suivantes : une question réussie n'est plus due aujourd'hui ; une ratée, si (elle revient en tête).
 function sessionDuJour() {
-  const P = places(), n = taille(), nouv = nouvellesOuRatees(), anc = anciennesDues();
-  const na0 = Math.min(nouv.length, P.nouv), nb0 = Math.min(anc.length, P.anc);
-  const na = Math.min(nouv.length, na0 + P.anc - nb0), nb = Math.min(anc.length, nb0 + P.nouv - na0);
-  const dus = [...nouv.slice(0, na), ...anc.slice(0, nb)];
-  const r = rappels(n - dus.length, new Set(dus.map(q => q.id)));
-  dus.push(...[...nouv.slice(na), ...anc.slice(nb)].slice(0, n - dus.length - r.length));
-  return { dus, rappels: r, nouv: dus.filter(q => carte(q.id).boite === 0).length, anc: dus.filter(q => carte(q.id).boite >= 1).length };
+  const P = places(), n = taille(), pris = new Set(), cat = {};
+  const L = [nouvellesOuRatees(), recentesAConsolider(), anciennesDues()], Q = [P.nouv, P.cons, P.anc];
+  const prendre = (i, k) => { const out = L[i].filter(q => !pris.has(q.id)).slice(0, Math.max(0, k)); for (const q of out) { pris.add(q.id); cat[q.id] = i; } return out; };
+  const dus = L.flatMap((_, i) => prendre(i, Q[i]));
+  for (let i = 0; i < 3; i++) dus.push(...prendre(i, Q[0] + Q[1] + Q[2] - dus.length));
+  const r = rappels(n - dus.length, pris);
+  for (const q of r) pris.add(q.id);
+  for (let i = 0; i < 3; i++) dus.push(...prendre(i, n - dus.length - r.length));
+  const nb = i => dus.filter(q => cat[q.id] === i).length;
+  return { dus, rappels: r, nouv: nb(0), cons: nb(1), anc: nb(2) };
 }
 function serieVisible() {
   if (!etat.dernierJour) return 0;
@@ -591,7 +601,7 @@ const choixTaille = () => `<div class="segment" role="group" aria-label="Nombre 
 function accueil() {
   // Même calcul que demarrer() : la composition de la session du jour.
   const S = sessionDuJour(), r = S.rappels.length, n = S.dus.length + r, fermees = D.questions.length - ouvertes().length, retard = anciennesDues().length;
-  const morceaux = [S.nouv && `${S.nouv} nouvelle${S.nouv > 1 ? "s" : ""} ou ratée${S.nouv > 1 ? "s" : ""}`, S.anc && `${S.anc} ancienne${S.anc > 1 ? "s" : ""} en retard`, r && `${r} rappel${r > 1 ? "s" : ""}`].filter(Boolean);
+  const morceaux = [S.nouv && `${S.nouv} nouvelle${S.nouv > 1 ? "s" : ""} ou ratée${S.nouv > 1 ? "s" : ""}`, S.cons && `${S.cons} récente${S.cons > 1 ? "s" : ""} à consolider`, S.anc && `${S.anc} ancienne${S.anc > 1 ? "s" : ""} en retard`, r && `${r} rappel${r > 1 ? "s" : ""}`].filter(Boolean);
   const lignes = D.paires.filter(p => D.questions.some(q => q.paire === p.id)).map(p => {
     const qs = D.questions.filter(q => q.paire === p.id);
     const pct = Math.round(100 * qs.reduce((s, q) => s + Math.min(carte(q.id).boite, 4), 0) / (qs.length * 4));
@@ -599,12 +609,12 @@ function accueil() {
   }).sort((a, b) => a.pct - b.pct);
   return `
     <section class="card hero">
-      <span class="label">Session du jour</span>
+      <span class="label">Révisions récentes</span>
       ${choixTaille()}
       <h2>${n - r ? morceaux.join(" + ") : `Tout est à jour : ${r} rappels`}</h2>
-      <p>${n - r ? "Chaque session garde des places pour les nouvelles questions, pour les anciennes en retard (les plus en retard d'abord) et pour quelques questions sues, pour vérifier qu'elles ne s'effacent pas." : "Rien n'est dû aujourd'hui : une session de rappels sur ce que tu sais déjà."} Réponds à voix haute avant de toucher un choix. Pas le temps pour une question ? « Passer » la remplace par une autre.</p>
+      <p>${n - r ? "Ce que tu as vu récemment : les nouvelles et les ratées, puis celles réussies une ou deux fois, à consolider. Plus un peu d'ancien et quelques questions sues, pour qu'elles ne s'effacent pas. Relance autant de fois que tu veux : chaque session prend les suivantes, et tes ratées reviennent en tête." : "Rien n'est dû aujourd'hui : une session de rappels sur ce que tu sais déjà."} Réponds à voix haute avant de toucher un choix. Pas le temps pour une question ? « Passer » la remplace par une autre.</p>
       <button class="big" id="go" ${n ? "" : "disabled"}>Commencer</button>
-      <button class="big ghost" id="rattrapage" ${retard ? "" : "disabled"}>${retard ? `Rattrapage : ${retard} ancienne${retard > 1 ? "s" : ""} question${retard > 1 ? "s" : ""} en retard` : "Rattrapage : aucune ancienne question en retard"}</button>
+      <button class="big ghost" id="rattrapage" ${retard ? "" : "disabled"}>${retard ? `Rattrapage : ${Math.min(taille(), retard)} question${Math.min(taille(), retard) > 1 ? "s" : ""} (${retard} en retard)` : "Rattrapage : aucune ancienne question en retard"}</button>
       <button class="big ghost" id="bonus">Test aléatoire (${taille()} questions, les plus fragiles sortent plus souvent)</button>
       ${fermees ? `<p class="cadenas">🔒 ${fermees} question${fermees > 1 ? "s" : ""} plus difficile${fermees > 1 ? "s" : ""} (réponse à taper, mise en situation) se débloque${fermees > 1 ? "nt" : ""} quand les plus simples de la même notion sont sues.</p>` : ""}
     </section>
@@ -1014,7 +1024,7 @@ const nbCiblees = () => ouvertes().filter(q => ciblees().includes(q.paire)).leng
 
 const fragiles = exclus => aRevoir().filter(q => !exclus.has(q.id)).sort((a, b) => carte(a.id).boite - carte(b.id).boite || Math.random() - .5);
 
-// Session du jour : les places réservées de sessionDuJour() (nouvelles ou ratées, anciennes en retard, rappels de questions sues).
+// Révisions récentes (mode "jour" dans le journal) : les places réservées de sessionDuJour() (nouvelles ou ratées, récentes à consolider, anciennes en retard, rappels).
 // bonus = true : test aléatoire ; "cible" : test aléatoire limité aux paires cochées ; "rattrapage" : seulement les anciennes en retard, les plus en retard d'abord.
 function demarrer(bonus) {
   const mode = bonus === "cible" || bonus === "rattrapage" ? bonus : bonus ? "aleatoire" : "jour";
