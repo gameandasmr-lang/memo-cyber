@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ dossier (paire, facultatif) : le sous-dossier où la paire est rangée dans son thème, sur l’accueil (test ciblé) ; sans dossier, la paire est rangée directement dans le thème. Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour.",
-  "maj": "2026-12-11",
+  "maj": "2026-12-12",
   "paires": [
     {
       "id": "http-html",
@@ -263,6 +263,18 @@
           "phrase": "Personne ne peut lire en route. C'est TLS, le « S » de HTTPS.",
           "image": "Une lettre dans une enveloppe scellée.",
           "en": "secure (encrypted)"
+        },
+        {
+          "mot": "TLS",
+          "phrase": "Le protocole qui chiffre la connexion : le S de HTTPS. Il se met en place juste après la poignée de main TCP, avant la requête HTTP.",
+          "image": "On ferme l'enveloppe avant d'y glisser la lettre.",
+          "en": "TLS (Transport Layer Security)"
+        },
+        {
+          "mot": "Chiffrement (≠ chiffrage)",
+          "phrase": "Rendre des données illisibles sans la clé. Le chiffrage, c'est estimer un coût (un devis) : rien à voir.",
+          "image": "Un cadenas sur le colis, pas une étiquette de prix.",
+          "en": "Encryption"
         }
       ],
       "piege": "TCP est fiable, pas sécurisé. HTTPS protège le trajet, pas la page une fois arrivée : le visiteur peut lire tout le HTML."
@@ -2406,9 +2418,46 @@
           "phrase": "Sur un équipement en production, toucher le moins possible : insérer la bonne règle avec un numéro libre (les trous de 10 en 10), puis retirer l'ancienne, sans jamais ouvrir le serveur, même quelques secondes. Puis vérifier.",
           "image": "Changer une roue sans démonter le vélo.",
           "en": "Minimal change"
+        },
+        {
+          "mot": "Numéro de liste (110)",
+          "phrase": "Dans access-list 110, le 110 est le nom de la liste : toutes les lignes qui portent 110 forment la même ACL. Ce n'est pas un numéro de ligne.",
+          "image": "Le numéro d'un classeur : toutes ses pages portent le même numéro.",
+          "en": "ACL number"
+        },
+        {
+          "mot": "Numéro de séquence (10, 20, 30)",
+          "phrase": "Le rang d'une ligne À L'INTÉRIEUR de la liste, visible dans show access-lists. Une ligne numéro 5 se place avant la ligne 10.",
+          "image": "Le numéro de page dans le classeur.",
+          "en": "Sequence number"
         }
       ],
       "piege": "On n'« inverse » pas deux lignes : on insère au-dessus avec un numéro libre. Un doublon est ignoré sans message : toujours relire avec show access-lists."
+    },
+    {
+      "id": "navigateur-node",
+      "theme": "Scripts",
+      "items": [
+        {
+          "mot": "Navigateur (exécute le JS d'une page)",
+          "phrase": "Le JavaScript d'une page web s'exécute chez l'internaute, dans son navigateur : c'est lui qui fait réagir les boutons.",
+          "image": "Chrome sur le PC de Karim fait passer le compteur du panier à 1.",
+          "en": "Browser"
+        },
+        {
+          "mot": "Node.js",
+          "phrase": "Permet d'exécuter du JavaScript hors du navigateur, sur un PC ou un serveur, comme un script Python (créé en 2009).",
+          "image": "node importer-bilan.js : du JavaScript lancé dans le terminal, sans page web.",
+          "en": "Node.js"
+        },
+        {
+          "mot": "Java ≠ JavaScript",
+          "phrase": "Deux langages sans rapport : le nom JavaScript a été choisi en 1995 pour profiter de la mode de Java.",
+          "image": "Deux villes qui ont le même nom dans deux pays différents.",
+          "en": "Java vs JavaScript"
+        }
+      ],
+      "piege": "JavaScript n'a pas besoin d'un navigateur : avec Node.js il tourne sur un serveur. Et Java n'est pas JavaScript."
     }
   ],
   "questions": [
@@ -8876,6 +8925,148 @@
       "faux": 1,
       "pourquoi": "L'en-tête IP n'a que l'IP source et l'IP de destination finale. La passerelle n'apparaît qu'en MAC, dans la trame (trouvée par ARP). Erreur de la vidéo Cookie connecté.",
       "id": "q475"
+    },
+    {
+      "paire": "dns-port",
+      "type": "ordre",
+      "niveau": 3,
+      "q": "Karim allume son PC, ouvre Chrome et tape https://picard.fr. Remets les 6 étapes dans l'ordre.",
+      "etapes": [
+        "DHCP : le PC reçoit IP, masque, passerelle et DNS",
+        "ARP : le PC trouve la MAC de la passerelle",
+        "DNS : le serveur DNS donne l'IP de picard.fr",
+        "TCP : SYN, SYN-ACK, ACK sur le port 443",
+        "TLS : le chiffrement se met en place",
+        "HTTP : GET / puis la réponse 200 OK"
+      ],
+      "pourquoi": "Chaque étape a besoin de la précédente : pas de trame sans MAC de passerelle, pas de connexion sans IP du serveur, et on chiffre AVANT d'envoyer la requête (ton erreur du 12/12 : HTTP avant TLS).",
+      "id": "q476"
+    },
+    {
+      "paire": "encapsulation",
+      "niveau": 3,
+      "q": "Karim ouvre le site de sa banque (hors de son réseau). Dans la trame qui SORT de sa carte réseau, quelles MAC ?",
+      "choix": [
+        "Source : la carte de Karim ; destination : la passerelle",
+        "Source : le routeur côté Internet ; destination : le routeur suivant",
+        "Source : la carte de Karim ; destination : le switch du bureau",
+        "Source : la carte de Karim ; destination : le serveur de la banque"
+      ],
+      "bonne": 0,
+      "pourquoi": "Celui qui envoie écrit sa MAC ; la destination est la passerelle (trouvée par ARP). Le switch est transparent, et la banque est hors du réseau local. Le routeur côté Internet, c'est la trame SUIVANTE (ton erreur du 12/12).",
+      "id": "q477"
+    },
+    {
+      "paire": "dhcp-client-serveur",
+      "niveau": 2,
+      "q": "Quels sont les 4 réglages que DHCP donne au PC pour qu'il puisse communiquer ?",
+      "choix": [
+        "IP, masque, passerelle et serveur DNS",
+        "IP, passerelle, serveur DNS et adresse du serveur DHCP",
+        "IP, adresse MAC, passerelle et serveur DNS",
+        "IP, masque, passerelle et MAC du routeur"
+      ],
+      "bonne": 0,
+      "pourquoi": "Sans le masque, le PC ne sait pas si la destination est dans son réseau ou s'il faut passer par la passerelle (masque oublié le 12/12).",
+      "id": "q478"
+    },
+    {
+      "paire": "fiable-securise",
+      "niveau": 3,
+      "q": "Wi-Fi d'un café : si Chrome envoyait le GET AVANT TLS, que lirait un pirate dans la requête ?",
+      "choix": [
+        "La page demandée, les cookies et un éventuel mot de passe",
+        "Le HTML de la page, puisque la requête GET le transporte",
+        "Rien du tout, puisque TCP chiffre déjà toute la connexion",
+        "Seulement l'IP du serveur, le reste est caché par le port"
+      ],
+      "bonne": 0,
+      "pourquoi": "La requête porte la page demandée et les cookies ; le HTML est dans la RÉPONSE. TCP ne chiffre rien : c'est le rôle de TLS, mis en place avant HTTP.",
+      "id": "q479"
+    },
+    {
+      "paire": "acl-lecture",
+      "niveau": 2,
+      "q": "Dans « access-list 110 deny ip any host 192.168.40.130 », que veut dire 110 ?",
+      "choix": [
+        "Le numéro de la liste : chaque ligne avec 110 est dans la même ACL",
+        "Le numéro de la ligne : la ligne 110 est lue après la ligne 50",
+        "Le port visé : le trafic vers le port 110 du serveur est refusé",
+        "La priorité : plus le nombre est petit, plus la règle compte"
+      ],
+      "bonne": 0,
+      "pourquoi": "110 est le nom de la liste. Le rang d'une ligne, c'est son numéro de séquence (10, 20, 30) dans show access-lists (ton erreur du 12/12).",
+      "id": "q480"
+    },
+    {
+      "paire": "acl-lecture",
+      "niveau": 3,
+      "q": "Karim est masqué par un deny en tête de l'ACL 110. L'admin ajoute « access-list 50 permit ip host 192.168.10.25 host 192.168.40.130 ». Karim passe-t-il ?",
+      "choix": [
+        "Non : c'est une autre liste ; il faut réordonner la 110 (ou une séquence 5)",
+        "Oui : la liste 50 a un plus petit numéro, elle est lue avant la 110",
+        "Oui : un permit l'emporte toujours sur un deny, quelle que soit la liste",
+        "Non : il faut d'abord supprimer le permit any any en bas de la 110"
+      ],
+      "bonne": 0,
+      "pourquoi": "Changer le numéro crée une nouvelle liste (et 1 à 99 = ACL standard, qui ne filtre pas la destination). On remet le permit de Karim AU-DESSUS du deny, dans la même liste.",
+      "id": "q481"
+    },
+    {
+      "paire": "navigateur-node",
+      "niveau": 2,
+      "q": "Un admin : « Cette nuit, mon script JavaScript a vérifié les serveurs, aucun navigateur n'était ouvert. » Possible ?",
+      "choix": [
+        "Oui, grâce à Node.js, qui exécute JavaScript hors du navigateur",
+        "Non, JavaScript ne s'exécute que dans une page web ouverte",
+        "Oui, mais seulement après l'avoir converti en script Python",
+        "Non, côté serveur il faut Java, la version serveur de JavaScript"
+      ],
+      "bonne": 0,
+      "pourquoi": "Node.js (2009) sort JavaScript du navigateur. Java n'a aucun rapport avec JavaScript (ton erreur du 12/12).",
+      "id": "q482"
+    },
+    {
+      "paire": "html-js",
+      "niveau": 2,
+      "q": "Sur picard.fr, le compteur du panier passe à 1 sans recharger la page. Qui fait ça, et où ?",
+      "choix": [
+        "JavaScript, exécuté dans le navigateur de l'internaute",
+        "JavaScript, exécuté sur le serveur web de Picard",
+        "HTML, exécuté par le navigateur de l'internaute",
+        "Python, exécuté sur le serveur web de Picard"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le HTML décrit, il ne s'exécute pas. Le JS d'une page tourne chez l'internaute, dans son navigateur.",
+      "id": "q483"
+    },
+    {
+      "paire": "web-cache",
+      "niveau": 2,
+      "q": "Karim tape http://picard.fr (sans s). Le serveur répond 301. Que se passe-t-il ?",
+      "choix": [
+        "Le serveur donne la nouvelle adresse en HTTPS, et Chrome la suit",
+        "Chrome décide seul de passer en HTTPS, le serveur n'y est pour rien",
+        "La page a été supprimée, Chrome affiche une page d'erreur",
+        "Le serveur refuse l'accès tant que Karim n'est pas connecté"
+      ],
+      "bonne": 0,
+      "pourquoi": "301 = redirection PERMANENTE : c'est le serveur qui redirige, Chrome suit, puis refait TCP et TLS sur le port 443.",
+      "id": "q484"
+    },
+    {
+      "paire": "modele-tcpip",
+      "niveau": 3,
+      "q": "En HTTPS, qui ouvre la connexion et qui porte la requête ?",
+      "choix": [
+        "TCP ouvre la connexion ; HTTP porte la requête",
+        "HTTP ouvre la connexion ; TLS porte la requête",
+        "TLS ouvre la connexion ; TCP porte la requête",
+        "HTTP ouvre la connexion et porte aussi la requête"
+      ],
+      "bonne": 0,
+      "pourquoi": "Connexion = TCP (SYN, SYN-ACK, ACK). Puis TLS chiffre. Puis la requête HTTP. « Connexion HTTP » était ton mot imprécis du 12/12.",
+      "id": "q485"
     }
   ],
   "entretien": [
