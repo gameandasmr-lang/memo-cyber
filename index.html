@@ -221,6 +221,9 @@ textarea.recherche { resize: vertical; line-height: 1.45; }
 
 /* Taille de session */
 .segment { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.segment.deux { grid-template-columns: 1fr 1fr; margin-bottom: 8px; }
+.programme { margin: 4px 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: .9rem; line-height: 1.45; }
+.programme b { display: block; margin-bottom: 2px; }
 .segment button { border: 0; background: none; border-radius: 9px; padding: 7px 4px; font-size: .88rem; color: var(--muted); }
 .segment button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 15%, transparent); }
 .bascule { justify-self: start; color: var(--muted); font-size: .9rem; text-decoration: none; }
@@ -626,7 +629,11 @@ function accueil() {
     ${courbe()}
     <section class="card">
       <span class="label">Tes paires, rangées par dossier</span>
-      <p class="note" style="text-align:left;margin:0">Ouvre un dossier, puis touche une ou plusieurs paires (ou « tout cocher ») pour faire un test seulement sur elles. Dans chaque dossier, les plus fragiles d'abord.</p>
+      <div class="segment deux" role="group" aria-label="Ranger les paires">${[["theme", "Par thème"], ["examen", "Par examen"]].map(([v, t]) =>
+        `<button data-vue="${v}" aria-pressed="${vuePaires() === v}">${t}</button>`).join("")}</div>
+      <p class="note" style="text-align:left;margin:0">${vuePaires() === "examen"
+        ? "Pour réviser un examen : ouvre son dossier, « tout cocher », puis lance le test. Seules ses questions tombent. Coche plusieurs examens pour réviser tout le cumul. Une paire qui sert à plusieurs examens est dans chacun de leurs dossiers."
+        : "Ouvre un dossier, puis touche une ou plusieurs paires (ou « tout cocher ») pour faire un test seulement sur elles. Dans chaque dossier, les plus fragiles d'abord."}</p>
       <div class="paires">${arbrePaires(lignes)}</div>
       ${panneauSelection()}
     </section>
@@ -651,7 +658,20 @@ function blocDossier(cle, nom, lignes, contenu) {
 }
 
 // Regroupe les lignes par thème puis par sous-dossier, dans l'ordre du fichier ; les paires sans sous-dossier restent à la racine du thème.
+const vuePaires = () => etat.vuePaires === "examen" && (D.examens || []).length ? "examen" : "theme";
+// Par examen : l'examen à venir d'abord, puis les passés dans l'ordre, puis les paires hors examen.
+function arbreExamens(lignes) {
+  const auj = new Date().toISOString().slice(0, 10), parFragilite = (a, b) => a.pct - b.pct;
+  const exs = [...D.examens].sort((a, b) => ((a.date < auj) - (b.date < auj)) || a.date.localeCompare(b.date));
+  const bloc = (e, ls) => blocDossier("examen/" + e.id, `${e.id} · ${e.titre}${e.date >= auj ? " 🎯" : ""}`, ls, () =>
+    `<div class="programme"><b>${esc(e.quand)}</b>${esc(e.programme)}<br><i>${esc(D.examensMaitriser || "")}</i></div>` + [...ls].sort(parFragilite).map(ligneCible).join(""));
+  const html = exs.map(e => { const ls = lignes.filter(l => (l.p.examens || []).includes(e.id)); return ls.length ? bloc(e, ls) : ""; }).join("");
+  const hors = lignes.filter(l => !(l.p.examens || []).length);
+  return html + (hors.length ? blocDossier("examen/hors", "Hors examen pour l'instant", hors, () => [...hors].sort(parFragilite).map(ligneCible).join("")) : "");
+}
+
 function arbrePaires(lignes) {
+  if (vuePaires() === "examen") return arbreExamens(lignes);
   const parFragilite = (a, b) => a.pct - b.pct, groupe = (ls, cle) => {
     const m = new Map(); for (const l of ls) { const k = cle(l); m.has(k) || m.set(k, []); m.get(k).push(l); } return m; };
   const ordre = new Map(D.paires.map((p, i) => [p.id, i])), dansOrdre = ls => [...ls].sort((a, b) => ordre.get(a.p.id) - ordre.get(b.p.id));
@@ -1449,6 +1469,7 @@ document.getElementById("vue").addEventListener("click", e => {
   else if (b.id === "go-cible") demarrer("cible");
   else if (b.id === "rattrapage") demarrer("rattrapage");
   else if (b.dataset.cible) { const c = ciblees(), i = c.indexOf(b.dataset.cible); i < 0 ? c.push(b.dataset.cible) : c.splice(i, 1); etat.ciblees = c; sauver(); afficher(); }
+  else if (b.dataset.vue) { etat.vuePaires = b.dataset.vue; sauver(); afficher(); }
   else if (b.id === "cible-vider") { etat.ciblees = []; sauver(); afficher(); }
   else if (b.dataset.dossier) { const k = b.dataset.dossier; dossiersOuverts.has(k) ? dossiersOuverts.delete(k) : dossiersOuverts.add(k); afficher(); }
   else if (b.dataset.tout) { const ids = b.dataset.tout.split(" "), c = ciblees(), tout = ids.every(id => c.includes(id));
