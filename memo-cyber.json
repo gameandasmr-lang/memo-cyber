@@ -2013,10 +2013,7 @@
           "en": "Risk analysis"
         }
       ],
-      "piege": "Un mot de passe long et compliqué ne protège plus s'il est réutilisé : quand un site se fait voler, il est connu. Et P@ssw0rd! ne trompe personne : les outils essaient ces remplacements.",
-      "examens": [
-        "E4"
-      ]
+      "piege": "Un mot de passe long et compliqué ne protège plus s'il est réutilisé : quand un site se fait voler, il est connu. Et P@ssw0rd! ne trompe personne : les outils essaient ces remplacements."
     },
     {
       "id": "plan-adressage",
