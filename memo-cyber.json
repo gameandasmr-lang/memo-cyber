@@ -2662,6 +2662,12 @@
           "phrase": "Le rang d'une ligne À L'INTÉRIEUR de la liste, visible dans show access-lists. Une ligne numéro 5 se place avant la ligne 10.",
           "image": "Le numéro de page dans le classeur.",
           "en": "Sequence number"
+        },
+        {
+          "mot": "Refus implicite",
+          "phrase": "Ligne invisible à la fin de chaque ACL : un paquet qui ne correspond à aucune ligne est refusé.",
+          "image": "Le videur : pas sur la liste, pas d'entrée.",
+          "en": "implicit deny"
         }
       ],
       "piege": "On n'« inverse » pas deux lignes : on insère au-dessus avec un numéro libre. Un doublon est ignoré sans message : toujours relire avec show access-lists.",
@@ -2814,6 +2820,18 @@
           "phrase": "Renvoie vers un autre nom, dont on demande ensuite l'IP (store.tryhackme.com → shops.shopify.com).",
           "image": "« Voir aussi » dans un dictionnaire.",
           "en": "CNAME record (canonical name)"
+        },
+        {
+          "mot": "Zone (DNS)",
+          "phrase": "La liste de tous les enregistrements d'un domaine, remplie par l'admin sur le serveur qui fait autorité. Une ligne = un enregistrement : nom, TTL, type, valeur.",
+          "image": "Le répertoire du domaine : une ligne par nom.",
+          "en": "DNS zone"
+        },
+        {
+          "mot": "Priorité (MX)",
+          "phrase": "Le nombre devant chaque serveur de courrier : le plus petit est essayé en premier, les autres servent de secours.",
+          "image": "Le podium : la 1re place passe avant la 2e.",
+          "en": "MX preference (priority)"
         }
       ],
       "piege": "Le site marche mais pas les mails ? Ce sont deux enregistrements indépendants : A pour le site, MX pour le courrier.",
@@ -9940,6 +9958,173 @@
       ],
       "bonne": 0,
       "pourquoi": "Docker est le moteur ; le conteneur, c'est ce qu'il lance. Il n'est pas un hyperviseur : il isole des processus qui partagent le noyau de l'hôte."
+    },
+    {
+      "id": "q515",
+      "paire": "panne-dns-source-cache",
+      "niveau": 2,
+      "q": "Qui fixe le TTL d'un enregistrement DNS ?",
+      "choix": [
+        "L'admin du domaine, dans l'enregistrement de sa zone",
+        "Le PC, selon la place libre dans son cache DNS",
+        "Le résolveur, selon le nombre de questions du jour",
+        "Le serveur racine, pour tous les domaines du monde"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le TTL est une colonne de l'enregistrement, écrite par l'admin sur le serveur qui fait autorité. Les caches (résolveur, PC) le reçoivent et le respectent. Ton erreur du 14/12 : « le TTL est sur le PC »."
+    },
+    {
+      "id": "q516",
+      "paire": "panne-dns-source-cache",
+      "type": "erreur",
+      "niveau": 3,
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "Avant de déménager l'intranet,",
+        "l'admin baisse le TTL le jour même du changement d'IP,",
+        "pour que les caches oublient vite l'ancienne réponse."
+      ],
+      "faux": 1,
+      "pourquoi": "Trop tard le jour même : les caches ont déjà l'ancienne ligne avec l'ancien TTL. On le baisse quelques jours avant (au moins un ancien TTL d'avance), pendant que la ligne porte encore l'ancienne IP."
+    },
+    {
+      "id": "q517",
+      "paire": "panne-dns-source-cache",
+      "type": "ordre",
+      "niveau": 2,
+      "q": "L'intranet change de serveur. Remets les gestes de l'admin dans l'ordre.",
+      "etapes": [
+        "Baisser le TTL de la ligne A (ex. 300 s), quelques jours avant",
+        "Changer l'IP dans l'enregistrement A, le jour J",
+        "Attendre que les caches aient oublié l'ancienne réponse",
+        "Remonter le TTL à sa valeur habituelle"
+      ],
+      "pourquoi": "Le TTL baissé d'avance garantit que, le jour J, l'ancienne réponse ne reste que quelques minutes dans les caches."
+    },
+    {
+      "id": "q518",
+      "paire": "dns-enregistrements",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Comment s'appelle la liste de tous les enregistrements d'un domaine, sur son serveur qui fait autorité ? (un mot)",
+      "reponses": [
+        "zone",
+        "la zone",
+        "zone dns",
+        "zone DNS"
+      ],
+      "pourquoi": "La zone : une ligne par enregistrement (nom, TTL, type, valeur). Un « enregistrement A », c'est une ligne de type A."
+    },
+    {
+      "id": "q519",
+      "paire": "dns-enregistrements",
+      "niveau": 3,
+      "q": "mail1 (MX 10) est en panne, mail2 (MX 20) marche. Qui décide d'essayer mail2 ?",
+      "choix": [
+        "Le serveur de mail de l'expéditeur, après l'échec de mail1",
+        "Le serveur DNS, qui surveille l'état de chaque serveur",
+        "Le résolveur, qui retire mail1 de sa réponse au client",
+        "Le serveur mail2, qui remarque tout seul la panne de mail1"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le DNS ne sait rien des pannes : il renvoie les deux lignes MX telles qu'écrites. L'expéditeur essaie la priorité 10, n'a pas de réponse, puis essaie la 20 (ton erreur du 14/12 : « il voit que 10 est en panne »)."
+    },
+    {
+      "id": "q520",
+      "paire": "dns-enregistrements",
+      "niveau": 2,
+      "q": "Un mail part vers karim@entreprise.fr. Que demande d'abord le serveur expéditeur au DNS ?",
+      "choix": [
+        "Le MX de entreprise.fr",
+        "Le A de karim.entreprise.fr",
+        "Le A de entreprise.fr",
+        "Le CNAME de karim"
+      ],
+      "bonne": 0,
+      "pourquoi": "Il lit le domaine après le @ et demande qui reçoit son courrier (MX). Le MX donne un nom (mail1.entreprise.fr) : il faut ensuite son A pour avoir l'IP. Le site web et les mails sont souvent sur des serveurs différents."
+    },
+    {
+      "id": "q521",
+      "paire": "ip-mac",
+      "type": "saisie",
+      "niveau": 2,
+      "extrait": "Ethernet II, Src: a4:bb:6d:3a:5f:10, Dst: f4:ca:e5:12:34:56\nInternet Protocol Version 4, Src: 192.168.1.42, Dst: 1.1.1.1",
+      "q": "Capture prise sur ton PC (192.168.1.42). Quelle est l'IP de destination ?",
+      "reponses": [
+        "1.1.1.1"
+      ],
+      "pourquoi": "Lis le mot avant les deux-points : Dst = destination. 192.168.1.42 est la source (ton PC). Src et Dst inversés le 14/12, deux fois."
+    },
+    {
+      "id": "q522",
+      "paire": "ip-mac",
+      "niveau": 3,
+      "extrait": "Ethernet II, Src: a4:bb:6d:3a:5f:10, Dst: f4:ca:e5:12:34:56\nInternet Protocol Version 4, Src: 192.168.1.42, Dst: 1.1.1.1",
+      "q": "À qui appartient la MAC de destination f4:ca:e5:12:34:56 ?",
+      "choix": [
+        "À ta box, la passerelle : le prochain saut",
+        "Au serveur 1.1.1.1, la destination finale",
+        "À ton PC, qui envoie cette trame-là",
+        "Au switch, qui relaie la trame au réseau"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le PC applique son masque aux deux IP : 1.1.1.1 est sur un autre réseau, donc la trame va à la passerelle (MAC trouvée par ARP). L'IP de destination reste 1.1.1.1."
+    },
+    {
+      "id": "q523",
+      "paire": "acl-lecture",
+      "niveau": 3,
+      "q": "L'ACL 110 ne contient que « deny tcp any host 10.0.0.5 eq 80 ». Que devient un ping vers 10.0.0.9 ?",
+      "choix": [
+        "Refusé : le refus implicite bloque tout le reste",
+        "Autorisé : il ne correspond à aucune ligne écrite",
+        "Autorisé : seule la ligne du port 80 s'applique",
+        "Refusé : une ligne deny bloque tout l'ICMP aussi"
+      ],
+      "bonne": 0,
+      "pourquoi": "À la fin de chaque ACL, une ligne invisible refuse tout. Une ACL faite seulement de deny bloque donc tout : on ajoute un permit à la fin."
+    },
+    {
+      "id": "q524",
+      "paire": "osi-haut",
+      "type": "erreur",
+      "niveau": 2,
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "La couche 6, Présentation,",
+        "met en forme le paquet IP",
+        "pour que l'application puisse le lire."
+      ],
+      "faux": 1,
+      "pourquoi": "À la couche 6, on parle de données (encoder, compresser, chiffrer). Le paquet, c'est la couche 3 (IP). Ton mot du 14/12."
+    },
+    {
+      "id": "q525",
+      "paire": "vm-conteneur",
+      "niveau": 3,
+      "q": "Une appli Windows doit tourner sur un serveur Linux. Que choisir ?",
+      "choix": [
+        "Une VM : elle apporte son propre noyau Windows",
+        "Un conteneur : il est plus léger qu'une VM",
+        "Un conteneur : Docker imite le noyau Windows",
+        "Une VM : elle partage le noyau de l'hôte"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un conteneur utilise le noyau de l'hôte, ici Linux. Une appli Windows a besoin d'un noyau Windows : seule une VM l'apporte."
+    },
+    {
+      "id": "q526",
+      "paire": "wireshark",
+      "niveau": 3,
+      "q": "Wi-Fi public : tu ouvres https://www.mabanque.fr/compte. Que lit un espion avec Wireshark ?",
+      "choix": [
+        "Le nom mabanque.fr, mais ni /compte ni ton mot de passe",
+        "Rien du tout : HTTPS cache aussi le nom et l'IP",
+        "L'URL complète avec /compte, mais pas ton mot de passe",
+        "Ton mot de passe, car ce Wi-Fi n'a pas de mot de passe"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le nom passe en clair dans la requête DNS et dans le Client Hello (SNI), avec les IP, les MAC et le port 443. Le chemin, les cookies et le contenu sont chiffrés."
     }
   ],
   "entretien": [
