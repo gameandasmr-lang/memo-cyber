@@ -1686,6 +1686,12 @@
           "phrase": "Un faux site qui imite le vrai pour voler identifiants et mots de passe.",
           "image": "Un faux guichet de banque.",
           "en": "Phishing"
+        },
+        {
+          "mot": "Clé de session",
+          "phrase": "Clé fabriquée ensemble par le navigateur et le serveur pendant la poignée de main TLS : les deux ont la même, personne d'autre. Elle chiffre toute la suite de la conversation.",
+          "image": "Un code de cadenas choisi à deux, en secret, juste pour cette conversation.",
+          "en": "Session key"
         }
       ],
       "piege": "On peut recopier un certificat (il est public) ; on ne peut pas prouver qu'on détient la clé privée.",
@@ -2995,6 +3001,84 @@
         }
       ],
       "piege": "L'injection HTML injecte du HTML (affiché) ; c'est le XSS qui injecte du JS (exécuté). Confondu le 18/12 dans le résumé de How Websites Work."
+    },
+    {
+      "id": "smb-rdp",
+      "theme": "Réseau",
+      "dossier": "Ports, TCP et UDP",
+      "examens": [
+        "PC1"
+      ],
+      "items": [
+        {
+          "mot": "Lecteur réseau (SMB, port 445)",
+          "phrase": "Un dossier du serveur qui apparaît sur ton PC comme un disque (Z:) : on y ouvre des fichiers partagés, jamais l'écran du serveur.",
+          "image": "Le classeur commun de la boutique : chacun vient y prendre ou ranger des factures.",
+          "en": "Network drive (SMB file sharing)"
+        },
+        {
+          "mot": "Bureau à distance (RDP, port 3389)",
+          "phrase": "L'écran d'une autre machine s'affiche chez toi et tu la pilotes avec ta souris, comme si tu étais devant.",
+          "image": "Prendre le volant d'une voiture garée ailleurs, avec une télécommande.",
+          "en": "Remote Desktop (RDP)"
+        },
+        {
+          "mot": "WannaCry",
+          "phrase": "Rançongiciel de mai 2017 qui se propageait tout seul de PC en PC par une faille de SMB (port 445).",
+          "image": "Un virus qui passe par la porte du classeur commun pour entrer dans tous les bureaux.",
+          "en": "WannaCry ransomware"
+        }
+      ],
+      "piege": "SMB = des FICHIERS partagés (445). RDP = un ÉCRAN à distance (3389). Aucun des deux ne doit être ouvert sur Internet : on passe par un VPN."
+    },
+    {
+      "id": "serveur-web-pile",
+      "theme": "Web",
+      "items": [
+        {
+          "mot": "Serveur web (logiciel)",
+          "phrase": "Programme qui écoute sur les ports 80 et 443, déchiffre le HTTPS, sert lui-même les fichiers statiques, confie les .php à PHP, renvoie la réponse et note chaque requête dans son journal. Exemples : Apache, Nginx, IIS.",
+          "image": "L'accueil et le guichet du serveur.",
+          "en": "Web server software"
+        },
+        {
+          "mot": "Interpréteur PHP",
+          "phrase": "PHP est à la fois un langage et le programme du serveur qui exécute les fichiers .php pour fabriquer une page HTML. Le navigateur ne voit jamais le PHP, seulement le HTML produit.",
+          "image": "L'atelier à qui l'accueil confie les commandes sur mesure.",
+          "en": "PHP interpreter"
+        },
+        {
+          "mot": "SGBD (MySQL)",
+          "phrase": "Logiciel qui stocke les données (clients, paniers) dans des tables, dans ses propres fichiers, et répond en SQL à PHP. Port 3306, jamais ouvert sur Internet.",
+          "image": "La réserve gardée : seul l'atelier peut y demander des articles.",
+          "en": "DBMS (Database Management System)"
+        },
+        {
+          "mot": "Site statique",
+          "phrase": "Les mêmes fichiers sont envoyés tels quels à tout le monde ; ils changent seulement quand l'admin les modifie. Apache travaille seul.",
+          "image": "Une affiche : tout le monde lit la même.",
+          "en": "Static website"
+        },
+        {
+          "mot": "Site dynamique",
+          "phrase": "La page est fabriquée au moment de la demande, pour ce client-là (PHP + base de données). Exemple : ton panier.",
+          "image": "Un plat cuisiné à la commande.",
+          "en": "Dynamic website"
+        },
+        {
+          "mot": "Journal d'accès (access.log)",
+          "phrase": "Fichier où le serveur web écrit une ligne par requête (date, IP, chemin, code). C'est ce que lit un analyste SOC après une attaque.",
+          "image": "Le registre des visiteurs à l'accueil.",
+          "en": "Access log"
+        },
+        {
+          "mot": "Pile LAMP",
+          "phrase": "Linux + Apache + MySQL + PHP : l'ensemble classique installé sur un serveur pour faire tourner un site dynamique.",
+          "image": "Les quatre étages d'une même boutique.",
+          "en": "LAMP stack"
+        }
+      ],
+      "piege": "Le client n'envoie jamais de PHP : il demande un CHEMIN (GET /panier.php). Le fichier est sur le disque du serveur. En statique, ni PHP ni MySQL ne travaillent."
     }
   ],
   "questions": [
@@ -10782,6 +10866,212 @@
       ],
       "bonne": 0,
       "pourquoi": "Supprimer l'avis ou bloquer une IP traite un cas, pas la faille. HTTPS chiffre le trajet mais ne filtre pas le contenu. La règle : ne jamais faire confiance à ce que tape l'utilisateur."
+    },
+    {
+      "id": "q564",
+      "paire": "smb-rdp",
+      "type": "associer",
+      "niveau": 1,
+      "q": "Relie chaque port à son service.",
+      "couples": [
+        [
+          "445",
+          "SMB : partage de fichiers"
+        ],
+        [
+          "3389",
+          "RDP : bureau à distance"
+        ],
+        [
+          "22",
+          "SSH : console à distance"
+        ],
+        [
+          "53",
+          "DNS : noms de domaine"
+        ]
+      ],
+      "pourquoi": "445 = les fichiers partagés, 3389 = l'écran à distance. Retiens l'usage d'abord, le numéro s'y accroche."
+    },
+    {
+      "id": "q565",
+      "paire": "smb-rdp",
+      "niveau": 2,
+      "q": "La comptable de Cycles Garrigue ouvre Z:\\Factures, un dossier rangé sur le serveur. Quel service et quel port ?",
+      "choix": [
+        "SMB, port 445",
+        "RDP, port 3389",
+        "HTTP, port 80",
+        "SSH, port 22"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un lecteur réseau = des fichiers partagés = SMB (445). Elle ne voit pas l'écran du serveur, seulement des dossiers."
+    },
+    {
+      "id": "q566",
+      "paire": "smb-rdp",
+      "niveau": 3,
+      "q": "Karim, chez lui, doit voir l'écran du serveur de la boutique pour relancer un logiciel. Quelle solution ?",
+      "choix": [
+        "RDP (3389), mais à travers le VPN du magasin",
+        "RDP (3389), ouvert directement sur Internet",
+        "SMB (445), à travers le VPN du magasin",
+        "SMB (445), ouvert directement sur Internet"
+      ],
+      "bonne": 0,
+      "pourquoi": "Voir et piloter un écran = RDP. Un RDP ouvert sur Internet est la porte d'entrée n° 1 des rançongiciels : on passe par le VPN."
+    },
+    {
+      "id": "q567",
+      "paire": "smb-rdp",
+      "type": "erreur",
+      "niveau": 2,
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "Le service du port 445 s'appelle RDP,",
+        "il sert à partager des dossiers et des imprimantes,",
+        "et il ne doit jamais être ouvert sur Internet."
+      ],
+      "faux": 0,
+      "pourquoi": "Le 445, c'est SMB (fichiers partagés). RDP, c'est le 3389 (bureau à distance)."
+    },
+    {
+      "id": "q568",
+      "paire": "smb-rdp",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "WannaCry (2017) se propageait de PC en PC par quel protocole de partage de fichiers ? (sigle)",
+      "reponses": [
+        "SMB",
+        "smb"
+      ],
+      "pourquoi": "WannaCry exploitait une faille de SMB (port 445) : c'est pour ça que le 445 ne s'ouvre jamais sur Internet."
+    },
+    {
+      "id": "q569",
+      "paire": "serveur-web-pile",
+      "type": "ordre",
+      "niveau": 2,
+      "q": "Tu ouvres ton panier (GET /panier.php). Remets dans l'ordre ce qui se passe dans le serveur.",
+      "etapes": [
+        "Apache reçoit la requête sur le port 443 et la déchiffre",
+        "Apache confie panier.php à l'interpréteur PHP",
+        "PHP demande les articles du client à MySQL, en SQL",
+        "PHP fabrique la page HTML avec ces données",
+        "Apache renvoie la page et note la requête dans access.log"
+      ],
+      "pourquoi": "Apache est l'accueil (il reçoit et renvoie), PHP fabrique, MySQL garde les données."
+    },
+    {
+      "id": "q570",
+      "paire": "serveur-web-pile",
+      "niveau": 2,
+      "q": "Le navigateur demande GET /logo.jpg. Qui travaille dans le serveur ?",
+      "choix": [
+        "Apache seul : il lit l'image sur le disque",
+        "Apache, puis PHP qui prépare l'image",
+        "PHP, puis MySQL qui fournit l'image",
+        "MySQL seul : il stocke toutes les images"
+      ],
+      "bonne": 0,
+      "pourquoi": "Un fichier statique est servi tel quel par Apache. PHP et MySQL ne se réveillent que pour une page dynamique."
+    },
+    {
+      "id": "q571",
+      "paire": "serveur-web-pile",
+      "niveau": 2,
+      "q": "Où s'exécute le code PHP d'un site ?",
+      "choix": [
+        "Sur le serveur : le navigateur ne reçoit que du HTML",
+        "Dans le navigateur, juste comme le JavaScript",
+        "Dans MySQL, qui exécute les scripts du site",
+        "Dans le pare-feu, avant d'arriver au serveur"
+      ],
+      "bonne": 0,
+      "pourquoi": "PHP s'exécute sur le serveur, JavaScript dans le navigateur, et le HTML ne s'exécute pas : il décrit la page."
+    },
+    {
+      "id": "q572",
+      "paire": "serveur-web-pile",
+      "type": "erreur",
+      "niveau": 2,
+      "q": "Touche le morceau faux.",
+      "texte": [
+        "Le client envoie le fichier panier.php au serveur,",
+        "Apache le confie à l'interpréteur PHP,",
+        "qui demande les données à MySQL."
+      ],
+      "faux": 0,
+      "pourquoi": "Le client n'envoie qu'un chemin (GET /panier.php). Le fichier PHP est sur le disque du serveur, écrit par les développeurs."
+    },
+    {
+      "id": "q573",
+      "paire": "serveur-web-pile",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Statique ou dynamique : la page « Mes commandes » de picard.fr ?",
+      "reponses": [
+        "dynamique",
+        "Dynamique",
+        "site dynamique"
+      ],
+      "pourquoi": "Elle est fabriquée pour toi à chaque demande, avec tes commandes lues dans la base de données."
+    },
+    {
+      "id": "q574",
+      "paire": "serveur-web-pile",
+      "niveau": 3,
+      "q": "Un scan montre le port 3306 (MySQL) du serveur ouvert sur Internet. Ta réponse ?",
+      "choix": [
+        "Le fermer : seul PHP, sur le serveur, doit parler à MySQL",
+        "Le laisser : MySQL demande toujours un mot de passe",
+        "Le laisser : sans MySQL, le site ne fonctionnerait plus",
+        "Le passer sur le port 443 pour qu'il soit chiffré"
+      ],
+      "bonne": 0,
+      "pourquoi": "Les clients parlent à Apache (443), jamais à MySQL. Un port inutile ouvert = surface d'attaque en plus."
+    },
+    {
+      "id": "q575",
+      "paire": "certificat",
+      "niveau": 2,
+      "q": "Comment Apache peut-il lire une requête HTTPS chiffrée ?",
+      "choix": [
+        "Il est le destinataire : il a la clé privée du site",
+        "Il casse le chiffrement avec sa puissance de calcul",
+        "Le TLS ne chiffre pas ce qui va vers un serveur",
+        "Le navigateur lui envoie la clé privée du client"
+      ],
+      "bonne": 0,
+      "pourquoi": "Le TLS protège le trajet. Le serveur, destinataire légitime, prouve son identité avec sa clé privée et partage une clé de session avec le navigateur."
+    },
+    {
+      "id": "q576",
+      "paire": "certificat",
+      "niveau": 2,
+      "q": "Après la poignée de main TLS, qui possède la clé de session ?",
+      "choix": [
+        "Le navigateur et le serveur, la même clé entière",
+        "Chacun en garde une moitié différente de l'autre",
+        "Seul le serveur, qui la garde toujours secrète",
+        "L'autorité de certification qui a signé le site"
+      ],
+      "bonne": 0,
+      "pourquoi": "Navigateur et serveur fabriquent ensemble une clé de session commune : les deux ont la même, personne d'autre."
+    },
+    {
+      "id": "q577",
+      "paire": "cloud-types",
+      "niveau": 3,
+      "q": "Karim passe sur un constructeur de site en ligne (SaaS). Son mot de passe « velo2024 », sans MFA, est deviné. Qui est responsable ?",
+      "choix": [
+        "Karim : les accès restent toujours au client",
+        "Le fournisseur : en SaaS, il gère absolument tout",
+        "L'hébergeur : il aurait dû bloquer la connexion",
+        "Personne : en SaaS, la sécurité n'est pas un sujet"
+      ],
+      "bonne": 0,
+      "pourquoi": "Responsabilité partagée : même en SaaS, comptes, mots de passe et MFA restent au client."
     }
   ],
   "entretien": [
