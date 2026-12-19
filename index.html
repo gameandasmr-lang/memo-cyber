@@ -660,12 +660,15 @@ function blocDossier(cle, nom, lignes, contenu) {
 // Regroupe les lignes par thème puis par sous-dossier, dans l'ordre du fichier ; les paires sans sous-dossier restent à la racine du thème.
 const vuePaires = () => etat.vuePaires === "examen" && (D.examens || []).length ? "examen" : "theme";
 // Par examen : l'examen à venir d'abord, puis les passés dans l'ordre, puis les paires hors examen.
+// Un examen cumulatif (point de contrôle) déclare « reprend » : il contient ses paires et celles des examens repris, de proche en proche (20/12/2026).
+const idsExamen = (id, vus = new Set()) => { if (vus.has(id)) return vus; vus.add(id); ((D.examens || []).find(x => x.id === id)?.reprend || []).forEach(r => idsExamen(r, vus)); return vus; };
+const dansExamen = (p, id) => { const ids = idsExamen(id); return (p.examens || []).some(x => ids.has(x)); };
 function arbreExamens(lignes) {
   const auj = new Date().toISOString().slice(0, 10), parFragilite = (a, b) => a.pct - b.pct;
   const exs = [...D.examens].sort((a, b) => ((a.date < auj) - (b.date < auj)) || a.date.localeCompare(b.date));
   const bloc = (e, ls) => blocDossier("examen/" + e.id, `${e.id} · ${e.titre}${e.date >= auj ? " 🎯" : ""}`, ls, () =>
     `<div class="programme"><b>${esc(e.quand)}</b>${esc(e.programme)}<br><i>${esc(D.examensMaitriser || "")}</i></div>` + [...ls].sort(parFragilite).map(ligneCible).join(""));
-  const html = exs.map(e => { const ls = lignes.filter(l => (l.p.examens || []).includes(e.id)); return ls.length ? bloc(e, ls) : ""; }).join("");
+  const html = exs.map(e => { const ls = lignes.filter(l => dansExamen(l.p, e.id)); return ls.length ? bloc(e, ls) : ""; }).join("");
   const hors = lignes.filter(l => !(l.p.examens || []).length);
   return html + (hors.length ? blocDossier("examen/hors", "Hors examen pour l'instant", hors, () => [...hors].sort(parFragilite).map(ligneCible).join("")) : "");
 }

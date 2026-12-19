@@ -11352,7 +11352,13 @@
       "titre": "Point de contrôle n° 1 : les fondations du réseau",
       "date": "2026-12-21",
       "quand": "Lundi 21/12/2026, après Picard (repli : mercredi 23/12)",
-      "programme": "Tout le module réseau, examens E1 à E4 : appareils, IP, masque, passerelle, NAT ; DHCP, MAC, ARP ; sous-réseaux à la main ; OSI, TCP et UDP, ports, pare-feu ; chemin d’une requête web, DNS et codes HTTP ; dépannage Packet Tracer. Pre Security à 100 %."
+      "programme": "Tout le module réseau, examens E1 à E4 : appareils, IP, masque, passerelle, NAT ; DHCP, MAC, ARP ; sous-réseaux à la main ; OSI, TCP et UDP, ports, pare-feu ; chemin d’une requête web, DNS et codes HTTP ; dépannage Packet Tracer. Pre Security à 100 %.",
+      "reprend": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
     }
   ],
   "examensMaitriser": "À maîtriser : l'expliquer seul, à l'oral, sans notes ni IA, avec le mot exact, et l'appliquer dans une mise en situation."
