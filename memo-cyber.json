@@ -9959,11 +9959,11 @@
       "paire": "codes",
       "type": "saisie",
       "niveau": 2,
-      "q": "curl -s -o /dev/null -w \"%{http_code}\" http://picard.fr (en http, sans s). Quel code s'affiche ?",
+      "q": "Tu demandes http://picard.fr (sans le s). Le serveur répond : « cette adresse a changé pour de bon, va sur la version https ». Quel code de réponse HTTP (3 chiffres) envoie-t-il ?",
       "reponses": [
         "301"
       ],
-      "pourquoi": "301 = redirection permanente vers https://www.picard.fr/ : sans TLS, cookies et mot de passe passeraient en clair. Ta prédiction du 13/12 était juste.",
+      "pourquoi": "301 = redirection permanente vers https://www.picard.fr/ : sans TLS, cookies et mot de passe passeraient en clair. Ne pas confondre avec 80, qui est le port de http. Pour voir le code dans le terminal : curl -I http://picard.fr (première ligne de la réponse).",
       "id": "q489"
     },
     {
