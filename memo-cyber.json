@@ -874,7 +874,7 @@
       ],
       "piege": "ls montre les NOMS des fichiers, cat montre ce qu'il y a DANS un fichier. cd ne montre rien : il déplace. Sous Linux, les majuscules comptent : Documents ≠ documents.",
       "examens": [
-        "PC2"
+        "E5"
       ]
     },
     {
@@ -1108,7 +1108,7 @@
       ],
       "piege": "« Pas connecté en root » ≠ « pas à la racine ». root est un compte, / est un dossier.",
       "examens": [
-        "PC2"
+        "E5"
       ]
     },
     {
@@ -1288,7 +1288,7 @@
       ],
       "piege": "Linux est sensible aux majuscules (Documents ≠ documents). cd /Documents cherche à la racine : erreur. pwd affiche toujours le chemin complet, qui commence par /.",
       "examens": [
-        "PC2"
+        "E5"
       ]
     },
     {
@@ -1322,7 +1322,7 @@
       ],
       "piege": "df = disque, free = mémoire. find ~ ne cherche que chez toi, find / cherche partout.",
       "examens": [
-        "PC2"
+        "E5"
       ]
     },
     {
@@ -2219,7 +2219,7 @@
       ],
       "piege": "/var est un DOSSIER, pas un fichier. Un .sh est un script (des commandes), pas une page HTML. less se lit au clavier, pas à la souris.",
       "examens": [
-        "PC2"
+        "E5"
       ]
     },
     {
@@ -3165,7 +3165,7 @@
       "id": "droits-linux",
       "theme": "Linux",
       "examens": [
-        "PC2"
+        "E5"
       ],
       "items": [
         {
@@ -3218,7 +3218,7 @@
       "theme": "Sécurité",
       "dossier": "Défenses et bonnes pratiques",
       "examens": [
-        "PC2"
+        "E5"
       ],
       "items": [
         {
@@ -3240,7 +3240,7 @@
       "id": "grep-redirections",
       "theme": "Commandes",
       "examens": [
-        "PC2"
+        "E5"
       ],
       "items": [
         {
@@ -3282,12 +3282,12 @@
       ],
       "piege": "Pas besoin d'echo : > et >> prennent la sortie de n'importe quelle commande. > efface, >> ajoute."
     },
-    {"id":"touch-mkdir","theme":"Linux","items":[{"mot":"touch","en":"create an empty file (touch)","phrase":"Crée un fichier vide.","image":"Une feuille blanche."},{"mot":"mkdir","en":"make directory (mkdir)","phrase":"Crée un dossier. Avec -p : crée aussi les dossiers intermédiaires qui manquent.","image":"Une pochette vide."},{"mot":"file","en":"file type (file)","phrase":"Dit ce qu'est vraiment un fichier, d'après son contenu et pas d'après son nom.","image":"Regarder dans la boîte au lieu de croire l'étiquette."},{"mot":"Script / programme compilé","en":"script / compiled program","phrase":"Un script est du texte lisible avec cat ; un programme compilé (ELF sous Linux) est illisible.","image":"Une recette écrite, et le plat déjà cuisiné."}],"piege":"C'est la commande qui décide, pas le nom : mkdir bandit.txt crée un DOSSIER appelé bandit.txt.","examens":["PC2"]},
-    {"id":"noms-speciaux","theme":"Linux","items":[{"mot":"./ devant un nom","en":"current directory prefix","phrase":"Désigne le fichier par son chemin : utile si son nom commence par un tiret.","image":"Dire « celui qui est ici » au lieu de son surnom ambigu."},{"mot":"\\ (barre oblique inverse)","en":"backslash, escape character","phrase":"Protège le caractère qui suit : « \\ » suivi d'un espace = cet espace fait partie du nom.","image":"Un ruban adhésif entre deux mots."},{"mot":"Guillemets","en":"quotes","phrase":"Gardent un nom avec des espaces en un seul morceau. Ils ne protègent pas du tiret.","image":"Un sac autour de plusieurs mots."},{"mot":"* (étoile)","en":"wildcard","phrase":"Remplace n'importe quel nom : file ./* examine tous les fichiers (non cachés) du dossier.","image":"« Tout le monde » au lieu d'appeler chacun."}],"piege":"/ sépare les dossiers, \\ protège le caractère suivant. Tiret au début : ./ ; espaces : guillemets ou \\.","examens":["PC2"]},
-    {"id":"ssh-connexion","theme":"Linux","items":[{"mot":"Port par défaut","en":"default port","phrase":"Le port que le programme client met tout seul si on n'écrit rien : 22 pour ssh, 443 pour https.","image":"L'entrée habituelle, quand personne n'en précise une autre."},{"mot":"ssh -p","en":"ssh port option","phrase":"Choisit un autre port : ssh -p 2222 lea@192.168.1.10.","image":"Préciser « à la porte de derrière »."},{"mot":"Empreinte du serveur","en":"host key fingerprint","phrase":"Permet de reconnaître un serveur SSH déjà visité ; une alerte s'affiche si elle change.","image":"Reconnaître la voix de quelqu'un au téléphone."},{"mot":"scp","en":"secure copy (scp)","phrase":"Copie un fichier entre deux machines en passant par SSH, donc chiffré.","image":"cp, mais entre deux PC."},{"mot":"FTP (port 21)","en":"File Transfer Protocol","phrase":"Ancien transfert de fichiers, non chiffré : le mot de passe circule en clair.","image":"Une carte postale."},{"mot":"Invite de commande","en":"prompt","phrase":"Le début de la ligne : utilisateur@machine:dossier. Elle dit où la commande va s'exécuter.","image":"Le panneau à l'entrée de la pièce."}],"piege":"Le DNS trouve l'adresse IP, il ne choisit pas le port : c'est toi, ou le programme client.","examens":["PC2"]},
-    {"id":"lire-ls-l","theme":"Linux","items":[{"mot":"ls -l","en":"long listing (ls -l)","phrase":"Format long : type, droits, propriétaire, groupe, taille, date, nom.","image":"La fiche détaillée au lieu du simple nom."},{"mot":"su -l","en":"switch user, login shell","phrase":"Change d'utilisateur et ouvre une vraie session. Ici, -l = login, pas long.","image":"Changer de badge."},{"mot":"Élévation de privilèges","en":"privilege escalation","phrase":"Passer d'un petit compte à un compte plus puissant, souvent root.","image":"Un visiteur qui obtient le passe général."}],"piege":"r sur un FICHIER = lire son contenu. r sur un DOSSIER = voir la liste des noms. Pour lire un fichier : x sur son dossier et r sur lui.","examens":["PC2"]},
-    {"id":"cp-mv-rm","theme":"Linux","items":[{"mot":"cp (copier)","en":"copy (cp)","phrase":"Copie la source vers la destination : l'original reste en place. Pour un dossier : cp -r.","image":"Une photocopie : tu gardes la feuille."},{"mot":"mv (déplacer ou renommer)","en":"move, rename (mv)","phrase":"Change le chemin du fichier : un nouveau nom le renomme, un dossier qui existe le déplace dedans.","image":"Changer l'étiquette d'un carton, ou le changer d'étagère."},{"mot":"rm (supprimer)","en":"remove (rm)","phrase":"Supprime la cible, sans corbeille. Pour un dossier : rm -r. On fait un ls avant.","image":"La déchiqueteuse, pas la poubelle."},{"mot":"Sauvegarde (.bak)","en":"backup","phrase":"La copie faite AVANT de modifier un réglage ; .bak est une habitude de nommage.","image":"Le double des clés, fait avant de les perdre."}],"piege":"Avant Entrée : quoi, vers où ? cp inversé écrase la sauvegarde, sans aucune question.","examens":["PC2"]},
-    {"id":"fichiers-caches","theme":"Linux","items":[{"mot":"Fichier caché (.nom)","en":"hidden file, dotfile","phrase":"Un nom qui commence par un point : absent d'un ls normal, mais lisible si les droits le permettent.","image":"Un objet rangé au fond du placard, pas dans un coffre."},{"mot":"ls -a","en":"list all","phrase":"Affiche tout, même les noms cachés, avec . et .. en plus.","image":"Ouvrir aussi le fond du placard."},{"mot":"ls -F","en":"list with type signs","phrase":"Ajoute un signe : / dossier, * programme, @ lien symbolique, rien pour un fichier ordinaire.","image":"Une étiquette de type sur chaque objet."},{"mot":"./","en":"current directory","phrase":"Le dossier où je suis : ./treasure lance le programme qui est ici.","image":"« Ici même »."},{"mot":"Alias","en":"alias","phrase":"Un raccourci de commande : alias ls='ls -F'. Il disparaît quand on ferme la fenêtre.","image":"Un surnom donné à une commande."}],"piege":"Caché n'est pas protégé : le point range, les droits protègent.","examens":["PC2"]}
+    {"id":"touch-mkdir","theme":"Linux","items":[{"mot":"touch","en":"create an empty file (touch)","phrase":"Crée un fichier vide.","image":"Une feuille blanche."},{"mot":"mkdir","en":"make directory (mkdir)","phrase":"Crée un dossier. Avec -p : crée aussi les dossiers intermédiaires qui manquent.","image":"Une pochette vide."},{"mot":"file","en":"file type (file)","phrase":"Dit ce qu'est vraiment un fichier, d'après son contenu et pas d'après son nom.","image":"Regarder dans la boîte au lieu de croire l'étiquette."},{"mot":"Script / programme compilé","en":"script / compiled program","phrase":"Un script est du texte lisible avec cat ; un programme compilé (ELF sous Linux) est illisible.","image":"Une recette écrite, et le plat déjà cuisiné."}],"piege":"C'est la commande qui décide, pas le nom : mkdir bandit.txt crée un DOSSIER appelé bandit.txt.","examens":["E5"]},
+    {"id":"noms-speciaux","theme":"Linux","items":[{"mot":"./ devant un nom","en":"current directory prefix","phrase":"Désigne le fichier par son chemin : utile si son nom commence par un tiret.","image":"Dire « celui qui est ici » au lieu de son surnom ambigu."},{"mot":"\\ (barre oblique inverse)","en":"backslash, escape character","phrase":"Protège le caractère qui suit : « \\ » suivi d'un espace = cet espace fait partie du nom.","image":"Un ruban adhésif entre deux mots."},{"mot":"Guillemets","en":"quotes","phrase":"Gardent un nom avec des espaces en un seul morceau. Ils ne protègent pas du tiret.","image":"Un sac autour de plusieurs mots."},{"mot":"* (étoile)","en":"wildcard","phrase":"Remplace n'importe quel nom : file ./* examine tous les fichiers (non cachés) du dossier.","image":"« Tout le monde » au lieu d'appeler chacun."}],"piege":"/ sépare les dossiers, \\ protège le caractère suivant. Tiret au début : ./ ; espaces : guillemets ou \\.","examens":["E5"]},
+    {"id":"ssh-connexion","theme":"Linux","items":[{"mot":"Port par défaut","en":"default port","phrase":"Le port que le programme client met tout seul si on n'écrit rien : 22 pour ssh, 443 pour https.","image":"L'entrée habituelle, quand personne n'en précise une autre."},{"mot":"ssh -p","en":"ssh port option","phrase":"Choisit un autre port : ssh -p 2222 lea@192.168.1.10.","image":"Préciser « à la porte de derrière »."},{"mot":"Empreinte du serveur","en":"host key fingerprint","phrase":"Permet de reconnaître un serveur SSH déjà visité ; une alerte s'affiche si elle change.","image":"Reconnaître la voix de quelqu'un au téléphone."},{"mot":"scp","en":"secure copy (scp)","phrase":"Copie un fichier entre deux machines en passant par SSH, donc chiffré.","image":"cp, mais entre deux PC."},{"mot":"FTP (port 21)","en":"File Transfer Protocol","phrase":"Ancien transfert de fichiers, non chiffré : le mot de passe circule en clair.","image":"Une carte postale."},{"mot":"Invite de commande","en":"prompt","phrase":"Le début de la ligne : utilisateur@machine:dossier. Elle dit où la commande va s'exécuter.","image":"Le panneau à l'entrée de la pièce."}],"piege":"Le DNS trouve l'adresse IP, il ne choisit pas le port : c'est toi, ou le programme client.","examens":["E5"]},
+    {"id":"lire-ls-l","theme":"Linux","items":[{"mot":"ls -l","en":"long listing (ls -l)","phrase":"Format long : type, droits, propriétaire, groupe, taille, date, nom.","image":"La fiche détaillée au lieu du simple nom."},{"mot":"su -l","en":"switch user, login shell","phrase":"Change d'utilisateur et ouvre une vraie session. Ici, -l = login, pas long.","image":"Changer de badge."},{"mot":"Élévation de privilèges","en":"privilege escalation","phrase":"Passer d'un petit compte à un compte plus puissant, souvent root.","image":"Un visiteur qui obtient le passe général."}],"piege":"r sur un FICHIER = lire son contenu. r sur un DOSSIER = voir la liste des noms. Pour lire un fichier : x sur son dossier et r sur lui.","examens":["E5"]},
+    {"id":"cp-mv-rm","theme":"Linux","items":[{"mot":"cp (copier)","en":"copy (cp)","phrase":"Copie la source vers la destination : l'original reste en place. Pour un dossier : cp -r.","image":"Une photocopie : tu gardes la feuille."},{"mot":"mv (déplacer ou renommer)","en":"move, rename (mv)","phrase":"Change le chemin du fichier : un nouveau nom le renomme, un dossier qui existe le déplace dedans.","image":"Changer l'étiquette d'un carton, ou le changer d'étagère."},{"mot":"rm (supprimer)","en":"remove (rm)","phrase":"Supprime la cible, sans corbeille. Pour un dossier : rm -r. On fait un ls avant.","image":"La déchiqueteuse, pas la poubelle."},{"mot":"Sauvegarde (.bak)","en":"backup","phrase":"La copie faite AVANT de modifier un réglage ; .bak est une habitude de nommage.","image":"Le double des clés, fait avant de les perdre."}],"piege":"Avant Entrée : quoi, vers où ? cp inversé écrase la sauvegarde, sans aucune question.","examens":["E5"]},
+    {"id":"fichiers-caches","theme":"Linux","items":[{"mot":"Fichier caché (.nom)","en":"hidden file, dotfile","phrase":"Un nom qui commence par un point : absent d'un ls normal, mais lisible si les droits le permettent.","image":"Un objet rangé au fond du placard, pas dans un coffre."},{"mot":"ls -a","en":"list all","phrase":"Affiche tout, même les noms cachés, avec . et .. en plus.","image":"Ouvrir aussi le fond du placard."},{"mot":"ls -F","en":"list with type signs","phrase":"Ajoute un signe : / dossier, * programme, @ lien symbolique, rien pour un fichier ordinaire.","image":"Une étiquette de type sur chaque objet."},{"mot":"./","en":"current directory","phrase":"Le dossier où je suis : ./treasure lance le programme qui est ici.","image":"« Ici même »."},{"mot":"Alias","en":"alias","phrase":"Un raccourci de commande : alias ls='ls -F'. Il disparaît quand on ferme la fenêtre.","image":"Un surnom donné à une commande."}],"piege":"Caché n'est pas protégé : le point range, les droits protègent.","examens":["E5"]}
   ],
   "questions": [
     {
@@ -12104,14 +12104,33 @@
       ]
     },
     {
+      "id": "E5",
+      "titre": "Linux en ligne de commande",
+      "date": "2027-01-15",
+      "quand": "Estimé vers le 15/01/2027 (date à confirmer)",
+      "programme": "Chemins, cp, mv, rm et fichiers cachés ; droits en lettres et en chiffres, chmod, chown ; chercher avec find et grep ; utilisateurs, groupes, root et sudo ; journaux ; services avec systemctl ; SSH et le principe des clés. Rappels de réseau (E1 à E4)."
+    },
+    {
+      "id": "E6",
+      "titre": "Le lab et Windows",
+      "date": "2027-01-31",
+      "quand": "Estimé vers le 31/01/2027 (date à confirmer)",
+      "programme": "Machines virtuelles, instantanés, modes réseau (NAT, interne, pont) ; Windows : comptes, UAC, services, pare-feu, dépannage d'un poste. Liste précise à l'ouverture de l'étape."
+    },
+    {
+      "id": "E7",
+      "titre": "Active Directory",
+      "date": "2027-02-20",
+      "quand": "Estimé vers le 20/02/2027 (date à confirmer)",
+      "programme": "Domaine, contrôleur de domaine, OU, utilisateurs et groupes, GPO, jonction d'un poste, DNS et DHCP sous Windows Server, partages et droits NTFS. Liste précise à l'ouverture de l'étape."
+    },
+    {
       "id": "PC2",
       "titre": "Point de contrôle n° 2 : systèmes, Active Directory et lab",
       "date": "2027-02-28",
       "quand": "Prévu fin février 2027 (date à confirmer)",
       "programme": "Linux en ligne de commande (chemins, droits, recherche dans les journaux) ; Windows et un domaine Active Directory remonté de zéro ; dépanner un poste ; lire une capture Wireshark ; VLAN et routage entre VLAN.",
-      "reprend": [
-        "PC1"
-      ]
+      "reprend": ["PC1", "E5", "E6", "E7"]
     }
   ],
   "examensMaitriser": "À maîtriser : l'expliquer seul, à l'oral, sans notes ni IA, avec le mot exact, et l'appliquer dans une mise en situation."
