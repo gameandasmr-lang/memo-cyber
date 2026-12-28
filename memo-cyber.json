@@ -3166,12 +3166,12 @@
         },
         {
           "mot": "Chiffrement hybride (TLS)",
-          "phrase": "TLS utilise l'asymétrique seulement au début, pour obtenir une clé de session symétrique commune ; ensuite tout est chiffré avec elle, dans les deux sens.",
-          "image": "Le cadenas sert une seule fois, à faire passer le double de la clé du coffre.",
+          "phrase": "TLS combine les deux. Au début, chacun garde un secret, envoie un nombre public, et les deux calculent la même clé de session, jamais envoyée ; le serveur signe avec sa clé privée. Ensuite, tout est chiffré avec cette clé, en symétrique (rapide).",
+          "image": "Chacun fabrique chez soi la même clé du coffre : aucun double ne voyage, donc rien à voler en route.",
           "en": "Hybrid encryption"
         }
       ],
-      "piege": "On dit CHIFFRER (pas « crypter »). Le contenu n'est jamais chiffré avec la clé publique : seule la clé de session passe dans le cadenas."
+      "piege": "On dit CHIFFRER (pas « crypter »). En TLS 1.3, la clé de session n'est jamais envoyée, même fermée : elle est calculée des deux côtés. La clé privée du serveur sert à signer, donc à prouver que c'est lui."
     },
     {
       "id": "droits-linux",
@@ -11806,13 +11806,13 @@
       "niveau": 2,
       "q": "Pourquoi TLS ne chiffre-t-il pas toute la conversation en asymétrique ?",
       "choix": [
-        "L'asymétrique est lent : il sert juste à obtenir la clé de session",
+        "L'asymétrique est lent : il sert au début, à préparer la clé de session",
         "L'asymétrique est moins sûr que le symétrique pour les longs messages",
         "Le navigateur n'a pas de clé publique, donc il ne peut pas répondre",
         "Le certificat interdit d'utiliser la clé publique plus d'une fois"
       ],
       "bonne": 0,
-      "pourquoi": "Chiffrement hybride : l'asymétrique au début (lent, mais sans secret partagé à l'avance), puis le symétrique avec la clé de session (rapide) pour tout le reste."
+      "pourquoi": "Chiffrement hybride : au début, des nombres publics et secrets pour calculer la même clé des deux côtés (jamais envoyée), et une signature pour prouver qui répond. Puis le symétrique avec la clé de session, rapide, pour tout le reste."
     },
     {
       "id": "q586",
