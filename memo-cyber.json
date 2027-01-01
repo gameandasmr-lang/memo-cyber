@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Données du Mémo cyber (memo-cyber.html). Une paire = deux à quatre mots faciles à confondre, avec une phrase simple et une image simple chacun. Une question est liée à une paire et a un format (champ type, qcm par défaut) : qcm (choix, bonne), saisie (reponses acceptées), ordre (etapes dans le bon ordre), erreur (texte en morceaux, faux = indice du morceau faux), associer (couples), generateur (gen = nom d’un générateur de l’appli ; pour suite-logique et suite-lettres, le niveau donne la difficulté de 1 à 3), explique (modele), terminal (invite, reponses acceptées, sortie affichée après la réponse ; casse: true = les majuscules comptent, comme sous Linux). Champ dossier (paire, facultatif) : le sous-dossier où la paire est rangée dans son thème, sur l’accueil (test ciblé) ; sans dossier, la paire est rangée directement dans le thème. Champ en (dans chaque mot d'une paire) : le terme anglais, affiché dans le lexique et utilisé par le générateur vocab-en. Champ extrait (question) : un court texte technique (sortie de commande, message d'erreur, doc, alerte) affiché avant la question. Champ lang = \"en\" (question) : question posée en anglais, avec une pastille English. Champ niveau facultatif : 1 reconnaître, 2 retrouver seul, 3 appliquer ; sans niveau, le format le donne (qcm, associer = 1 ; saisie, ordre, erreur, terminal, generateur = 2 ; explique = 3). Échelle de formats : une question jamais vue d'un niveau supérieur reste verrouillée tant que la moitié des questions des niveaux en dessous, dans la même paire, n'est pas en boîte 2 ou plus. Les choix des QCM sont mélangés par l’appli : l’ordre dans ce fichier n’a pas d’importance. Pour ajouter du vocabulaire : ajouter une paire et ses questions ici, puis republier le mémo avec ce fichier. Les identifiants (id) ne doivent jamais changer : la progression est rangée par id. Tableau entretien : les questions du mode entretien oral (id, partie, q, points clés à cocher, modele, duree visée en secondes, lang facultatif), jamais dans les révisions du jour. Examens : le tableau examens (id, titre, date de l’examen ou date prévue, quand en clair, programme) décrit chaque examen ; chaque paire porte examens = la liste des examens où elle peut tomber (posée à sa création, plusieurs possibles) ; sans ce champ, elle est « hors examen pour l'instant ».",
-  "maj": "2026-12-30",
+  "maj": "2027-01-01",
   "paires": [
     {
       "id": "http-html",
@@ -3782,6 +3782,52 @@
         }
       ],
       "piege": "uniq sans sort rate les doublons éloignés l'un de l'autre."
+    },
+    {
+      "id": "cron-apt",
+      "theme": "Commandes",
+      "examens": [
+        "E5"
+      ],
+      "items": [
+        {
+          "mot": "cron",
+          "phrase": "Lance une commande tout seul, au moment choisi : chaque nuit, chaque lundi, au démarrage…",
+          "image": "Le réveil du serveur.",
+          "en": "Cron (job scheduler)"
+        },
+        {
+          "mot": "crontab",
+          "phrase": "Le fichier où l'on écrit les tâches de cron. Une ligne dit quand, puis quoi.",
+          "image": "La feuille des tâches, avec les horaires.",
+          "en": "Crontab (cron table)"
+        },
+        {
+          "mot": "@reboot",
+          "phrase": "Dans la crontab : lancer la commande au démarrage de la machine, et seulement là.",
+          "image": "La tâche à faire en ouvrant le magasin.",
+          "en": "At reboot"
+        },
+        {
+          "mot": "apt",
+          "phrase": "Installe et met à jour les logiciels d'Ubuntu et de Debian, depuis un dépôt signé.",
+          "image": "Le magasin d'applications, au terminal.",
+          "en": "Package manager"
+        },
+        {
+          "mot": "Dépôt (de logiciels)",
+          "phrase": "Le serveur où apt va chercher les logiciels. Sa signature prouve la provenance et l'intégrité.",
+          "image": "L'entrepôt officiel, avec ses cartons scellés.",
+          "en": "Repository"
+        },
+        {
+          "mot": "apt update / apt upgrade",
+          "phrase": "update rafraîchit le catalogue sans rien installer ; upgrade met à jour les logiciels installés.",
+          "image": "Recevoir le nouveau catalogue, puis commander.",
+          "en": "Update / Upgrade"
+        }
+      ],
+      "piege": "Une sauvegarde en @reboot ne tourne jamais sur un serveur qui reste allumé des mois."
     }
   ],
   "questions": [
@@ -13571,6 +13617,187 @@
       ],
       "faux": 2,
       "pourquoi": "> jette les résultats : wc -l compterait 0. Les erreurs, c'est 2> /dev/null."
+    },
+    {
+      "id": "q679",
+      "paire": "cron-apt",
+      "niveau": 1,
+      "q": "À quoi sert cron ?",
+      "choix": [
+        "Lancer une commande au moment choisi",
+        "Copier un fichier vers un autre dossier",
+        "Lister les programmes en cours",
+        "Installer un logiciel depuis un dépôt"
+      ],
+      "bonne": 0,
+      "pourquoi": "cron dit QUAND, la commande (cp, un script…) dit QUOI."
+    },
+    {
+      "id": "q680",
+      "paire": "cron-apt",
+      "niveau": 3,
+      "q": "La sauvegarde est programmée en @reboot. Le serveur a démarré le 1er octobre et tombe en panne le 1er janvier. De quand date la dernière sauvegarde ?",
+      "choix": [
+        "De la nuit du 31 décembre",
+        "Du 1er décembre",
+        "Du 1er octobre",
+        "Il n'y en a jamais eu"
+      ],
+      "bonne": 2,
+      "pourquoi": "@reboot ne se déclenche qu'au démarrage : trois mois de données perdus."
+    },
+    {
+      "id": "q681",
+      "paire": "cron-apt",
+      "type": "saisie",
+      "niveau": 2,
+      "q": "Comment s'appelle le fichier où l'on écrit les tâches de cron ?",
+      "reponses": [
+        "crontab",
+        "la crontab"
+      ],
+      "pourquoi": "Cron table : une ligne par tâche, quand puis quoi."
+    },
+    {
+      "id": "q682",
+      "paire": "cron-apt",
+      "niveau": 2,
+      "q": "Pourquoi installer Apache avec apt plutôt que depuis un site inconnu ?",
+      "choix": [
+        "Le logiciel est plus rapide une fois installé",
+        "Le dépôt est signé : provenance et intégrité",
+        "apt chiffre le disque avant l'installation",
+        "Un site inconnu ne propose que du Windows"
+      ],
+      "bonne": 1,
+      "pourquoi": "Ubuntu signe son dépôt, la machine vérifie. Et les correctifs de sécurité arriveront ensuite."
+    },
+    {
+      "id": "q683",
+      "paire": "cron-apt",
+      "type": "associer",
+      "niveau": 2,
+      "q": "Relie chaque commande à son effet.",
+      "couples": [
+        [
+          "apt update",
+          "rafraîchit le catalogue"
+        ],
+        [
+          "apt upgrade",
+          "met à jour les logiciels installés"
+        ],
+        [
+          "apt install apache2",
+          "installe Apache"
+        ],
+        [
+          "crontab -e",
+          "ouvre la liste des tâches"
+        ]
+      ],
+      "pourquoi": "update ne change aucun logiciel : il met seulement le catalogue à jour."
+    },
+    {
+      "id": "q684",
+      "paire": "linux-inventaire",
+      "type": "terminal",
+      "niveau": 3,
+      "invite": "karim@serveur:~$",
+      "q": "En une seule ligne, affiche combien de processus contiennent le mot apache.",
+      "reponses": [
+        "ps aux | grep \"apache\" | wc -l",
+        "ps aux | grep apache | wc -l",
+        "ps aux | grep 'apache' | wc -l",
+        "ps aux | grep -c apache",
+        "ps aux | grep -c \"apache\""
+      ],
+      "sortie": "4",
+      "pourquoi": "Un métier = une commande : lister, garder, compter. Attention, grep se compte lui-même.",
+      "casse": true
+    },
+    {
+      "id": "q685",
+      "paire": "linux-inventaire",
+      "type": "erreur",
+      "niveau": 2,
+      "q": "Compter les éléments de /etc dont le nom contient conf. Touche le morceau faux.",
+      "texte": [
+        "cat /etc",
+        "| grep \"conf\"",
+        "| wc -l"
+      ],
+      "faux": 0,
+      "pourquoi": "/etc est un dossier : ls montre ses noms. cat lit le texte d'un fichier."
+    },
+    {
+      "id": "q686",
+      "paire": "linux-inventaire",
+      "type": "ordre",
+      "niveau": 2,
+      "q": "Combien de lignes du journal contiennent 403 ? Remets la chaîne dans l'ordre.",
+      "etapes": [
+        "cat access.log",
+        "| grep \"403\"",
+        "| wc -l"
+      ],
+      "pourquoi": "Lire, garder, compter."
+    },
+    {
+      "id": "q687",
+      "paire": "cp-mv-rm",
+      "type": "terminal",
+      "niveau": 3,
+      "invite": "karim@serveur:~$",
+      "q": "Sans changer de dossier, sauvegarde /var/www/site/config.php dans le même dossier, sous le nom config.php.bak.",
+      "reponses": [
+        "cp /var/www/site/config.php /var/www/site/config.php.bak"
+      ],
+      "sortie": "",
+      "pourquoi": "La source, puis la destination. Et le chemin complet des deux côtés : un nom seul est cherché là où je suis.",
+      "casse": true
+    },
+    {
+      "id": "q688",
+      "paire": "chiffrement-bases",
+      "niveau": 2,
+      "q": "Dans TLS, la clé de session est…",
+      "choix": [
+        "asymétrique : une clé ferme, l'autre ouvre",
+        "symétrique : la même clé des deux côtés",
+        "publique : elle est dans le certificat",
+        "privée : seul le serveur la possède"
+      ],
+      "bonne": 1,
+      "pourquoi": "L'asymétrique sert à la poignée de main ; la clé de session, elle, chiffre et déchiffre."
+    },
+    {
+      "id": "q689",
+      "paire": "chiffrement-bases",
+      "niveau": 2,
+      "q": "Pourquoi TLS passe-t-il au symétrique après la poignée de main ?",
+      "choix": [
+        "Parce qu'il est bien plus rapide",
+        "Parce qu'il n'a besoin d'aucune clé",
+        "Parce qu'il prouve l'identité du site",
+        "Parce que le certificat va expirer"
+      ],
+      "bonne": 0,
+      "pourquoi": "L'asymétrique demande des calculs lourds : on le garde pour le début."
+    },
+    {
+      "id": "q690",
+      "paire": "acl-lecture",
+      "niveau": 3,
+      "q": "Règles : 10 permit tcp … eq 443, puis 20 deny tcp … eq 22. Léa ouvre http://192.168.10.70. Résultat ?",
+      "choix": [
+        "Autorisé par la règle 10",
+        "Refusé par la règle 20",
+        "Refusé par le refus implicite",
+        "Autorisé, car aucune règle ne l'interdit"
+      ],
+      "bonne": 2,
+      "pourquoi": "http sans s = port 80 : aucune règle ne correspond, donc refus implicite."
     }
   ],
   "entretien": [
